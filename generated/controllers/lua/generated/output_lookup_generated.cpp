@@ -1129,6 +1129,9 @@ float getOutputValueByHash(const int hash) {
 // fan1m_state
 		case -1997175144:
 			return engine->module<FanControl1>()->m_state;
+// fan1manualSwitchOn
+		case 1016353304:
+			return engine->module<FanControl1>()->manualSwitchOn;
 // fan1radiatorFanStatus
 		case -1478067590:
 			return engine->module<FanControl1>()->radiatorFanStatus;
@@ -1171,6 +1174,9 @@ float getOutputValueByHash(const int hash) {
 // fan2m_state
 		case 1966562169:
 			return engine->module<FanControl2>()->m_state;
+// fan2manualSwitchOn
+		case -539246631:
+			return engine->module<FanControl2>()->manualSwitchOn;
 // fan2radiatorFanStatus
 		case -1778606949:
 			return engine->module<FanControl2>()->radiatorFanStatus;
