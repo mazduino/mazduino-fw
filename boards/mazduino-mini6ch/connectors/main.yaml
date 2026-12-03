@@ -12,6 +12,11 @@ pins:
     class: [switch_inputs, analog_inputs]
     ts_name: Spare Analog 3 (PA2)
 
+  # TPS on v1.0-v1.3B, knock from v1.3C
+  - id: [A3, EFI_ADC_3]
+    class: [switch_inputs, analog_inputs]
+    ts_name: TPS v1.0-v1.3B / Knock (PA3)
+
   - id: [A4, EFI_ADC_4]
     class: [switch_inputs, analog_inputs]
     ts_name: CLT (PA4)
@@ -44,6 +49,19 @@ pins:
   - id: E12
     class: switch_inputs
     ts_name: Clutch (PE12)
+
+  # Older revisions
+  - id: B10
+    class: switch_inputs
+    ts_name: Clutch v1.0-v1.2 (PB10)
+
+  - id: E13
+    class: switch_inputs
+    ts_name: Launch v1.0-v1.3 (PE13)
+
+  - id: C13
+    class: switch_inputs
+    ts_name: Pin 8 (PC13)
 
   - id: [D7, D7]
     class: [switch_inputs, event_inputs]
@@ -116,6 +134,10 @@ pins:
   - id: C5
     class: outputs
     ts_name: Main Relay (PC5)
+
+  - id: C6
+    class: outputs
+    ts_name: Main Relay v1.2 (PC6)
 
   - id: D10
     class: outputs

@@ -15,6 +15,8 @@ const char* getBoardSpecificPinName(brain_pin_e brainPin) {
 			return "Fan (PA15)";
 		case Gpio::A2:
 			return "Spare Analog 3 (PA2)";
+		case Gpio::A3:
+			return "TPS v1.0-v1.3B / Knock (PA3)";
 		case Gpio::A4:
 			return "CLT (PA4)";
 		case Gpio::A5:
@@ -27,6 +29,8 @@ const char* getBoardSpecificPinName(brain_pin_e brainPin) {
 			return "Spare Analog 1 (PB0)";
 		case Gpio::B1:
 			return "Spare Analog 2 (PB1)";
+		case Gpio::B10:
+			return "Clutch v1.0-v1.2 (PB10)";
 		case Gpio::B13:
 			return "INJ 4 (PB13)";
 		case Gpio::B14:
@@ -39,8 +43,12 @@ const char* getBoardSpecificPinName(brain_pin_e brainPin) {
 			return "ETB DIR (PB8)";
 		case Gpio::B9:
 			return "ETB DIS (PB9)";
+		case Gpio::C13:
+			return "Pin 8 (PC13)";
 		case Gpio::C5:
 			return "Main Relay (PC5)";
+		case Gpio::C6:
+			return "Main Relay v1.2 (PC6)";
 		case Gpio::C7:
 			return "AC Relay (PC7)";
 		case Gpio::C8:
@@ -85,6 +93,8 @@ const char* getBoardSpecificPinName(brain_pin_e brainPin) {
 			return "INJ 5 (PD9)";
 		case Gpio::E12:
 			return "Clutch (PE12)";
+		case Gpio::E13:
+			return "Launch v1.0-v1.3 (PE13)";
 		case Gpio::E14:
 			return "IGN 2 (PE14)";
 		case Gpio::E15:

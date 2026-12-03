@@ -19,6 +19,7 @@ Gpio GENERATED_OUTPUTS[] = {
 	Gpio::E3, // IGN 6 (PE3)
 	Gpio::C8, // Fuel Pump (PC8)
 	Gpio::C5, // Main Relay (PC5)
+	Gpio::C6, // Main Relay v1.2 (PC6)
 	Gpio::D10, // Idle Solenoid (PD10)
 	Gpio::E9, // 2nd Solenoid (PE9)
 	Gpio::A15, // Fan (PA15)
@@ -44,6 +45,7 @@ Gpio GENERATED_OUTPUTS[] = {
 // "IGN 6 (PE3)",
 // "Fuel Pump (PC8)",
 // "Main Relay (PC5)",
+// "Main Relay v1.2 (PC6)",
 // "Idle Solenoid (PD10)",
 // "2nd Solenoid (PE9)",
 // "Fan (PA15)",
