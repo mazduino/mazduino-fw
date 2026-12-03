@@ -51,7 +51,7 @@
 #define ts_show_spi4_enable false
 #define ts_show_spi5_enable false
 #define ts_show_spi6_enable false
-#define ts_show_vbatt_adc false
+#define ts_show_vbatt_adc true
 #define ts_show_idle_stepper true
 
 ! VVT target tables: 16x16 instead of the rusEFI default 8x8

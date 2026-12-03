@@ -49,7 +49,7 @@
 #define ts_show_spi4_enable false
 #define ts_show_spi5_enable false
 #define ts_show_spi6_enable false
-#define ts_show_vbatt_adc false
+#define ts_show_vbatt_adc true
 #define ts_show_idle_stepper false
 #define ts_show_hbridge_function false
 #define ts_show_dc_hardware false
