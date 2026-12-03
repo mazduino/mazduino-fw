@@ -1,5 +1,5 @@
 pins:
-  # Analog inputs - same numbering as official Proteus F4 (Analog Volt 1-11, Analog Temp 1-4)
+  # Analog inputs: Analog Volt 1-8, Analog Temp 1-4
   - id: [C0, EFI_ADC_10]
     class: [switch_inputs, analog_inputs]
     ts_name: Analog Volt 1 (PC0)
@@ -32,18 +32,6 @@ pins:
     class: [switch_inputs, analog_inputs]
     ts_name: Analog Volt 8 (PA3)
 
-  - id: [A4, EFI_ADC_4]
-    class: [switch_inputs, analog_inputs]
-    ts_name: Analog Volt 9 (PA4)
-
-  - id: [A5, EFI_ADC_5]
-    class: [switch_inputs, analog_inputs]
-    ts_name: Analog Volt 10 (PA5)
-
-  - id: [A6, EFI_ADC_6]
-    class: [switch_inputs, analog_inputs]
-    ts_name: Analog Volt 11 (PA6)
-
   - id: [C4, EFI_ADC_14]
     class: [switch_inputs, analog_inputs]
     ts_name: Analog Temp 1 (PC4)
@@ -64,7 +52,7 @@ pins:
     class: analog_inputs
     ts_name: Vbatt sense (PA7)
 
-  # Digital trigger/switch inputs - Digital 1-6, same as official Proteus F4
+  # Digital trigger/switch inputs: Digital 1-4
   - id: [C6, C6]
     class: [switch_inputs, event_inputs]
     ts_name: Digital 1 (PC6)
@@ -81,14 +69,6 @@ pins:
     class: [switch_inputs, event_inputs]
     ts_name: Digital 4 (PE14)
 
-  - id: [E13, E13]
-    class: [switch_inputs, event_inputs]
-    ts_name: Digital 5 (PE13)
-
-  - id: [E15, E15]
-    class: [switch_inputs, event_inputs]
-    ts_name: Digital 6 (PE15)
-
   # VR conditioner inputs
   - id: E7
     class: event_inputs
@@ -98,7 +78,7 @@ pins:
     class: event_inputs
     ts_name: VR 2 (PE8)
 
-  # Low-side outputs - LS 1-16, same as official Proteus F4
+  # Low-side outputs: LS 1-10 (3 A), LC 11-15 (low current)
   - id: D7
     class: outputs
     ts_name: LS 1 (PD7)
@@ -141,29 +121,25 @@ pins:
 
   - id: B7
     class: outputs
-    ts_name: LS 11 (PB7)
+    ts_name: LC 11 (PB7)
 
   - id: B8
     class: outputs
-    ts_name: LS 12 (PB8)
+    ts_name: LC 12 (PB8)
 
   - id: B9
     class: outputs
-    ts_name: LS 13 (PB9)
+    ts_name: LC 13 (PB9)
 
   - id: E0
     class: outputs
-    ts_name: LS 14 (PE0)
+    ts_name: LC 14 (PE0)
 
   - id: E1
     class: outputs
-    ts_name: LS 15 (PE1)
+    ts_name: LC 15 (PE1)
 
-  - id: E2
-    class: outputs
-    ts_name: LS 16 (PE2)
-
-  # High-side outputs - HS 1-4, same as official Proteus F4
+  # High-side outputs: HS 1-2
   - id: A9
     class: outputs
     ts_name: HS 1 (PA9)
@@ -172,15 +148,7 @@ pins:
     class: outputs
     ts_name: HS 2 (PA8)
 
-  - id: D15
-    class: outputs
-    ts_name: HS 3 (PD15)
-
-  - id: D14
-    class: outputs
-    ts_name: HS 4 (PD14)
-
-  # Ignition outputs - IGN 1-12, same as official Proteus F4
+  # Ignition outputs: IGN 1-6
   - id: D4
     class: outputs
     ts_name: IGN 1 (PD4)
@@ -205,31 +173,7 @@ pins:
     class: outputs
     ts_name: IGN 6 (PG8)
 
-  - id: G7
-    class: outputs
-    ts_name: IGN 7 (PG7)
-
-  - id: G6
-    class: outputs
-    ts_name: IGN 8 (PG6)
-
-  - id: G5
-    class: outputs
-    ts_name: IGN 9 (PG5)
-
-  - id: G4
-    class: outputs
-    ts_name: IGN 10 (PG4)
-
-  - id: G3
-    class: outputs
-    ts_name: IGN 11 (PG3)
-
-  - id: G2
-    class: outputs
-    ts_name: IGN 12 (PG2)
-
-  # Electronic throttle - TLE9201, same as official Proteus F4
+  # Electronic throttle - TLE9201
   - id: D12
     class: outputs
     ts_name: ETB1 PWM (PD12)

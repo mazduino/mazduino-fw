@@ -1,6 +1,6 @@
 /**
  * @file knock_config.h
- * Same knock hardware as official Proteus F4 - dual channel on ADC3.
+ * Dual channel knock on ADC3. PF4/PF5 reach only the carrier J6 header, not the 48-pin connector.
  */
 
 #pragma once

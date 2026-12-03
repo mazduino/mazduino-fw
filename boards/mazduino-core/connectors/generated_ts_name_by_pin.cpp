@@ -15,12 +15,6 @@ const char* getBoardSpecificPinName(brain_pin_e brainPin) {
 			return "Analog Volt 7 (PA2)";
 		case Gpio::A3:
 			return "Analog Volt 8 (PA3)";
-		case Gpio::A4:
-			return "Analog Volt 9 (PA4)";
-		case Gpio::A5:
-			return "Analog Volt 10 (PA5)";
-		case Gpio::A6:
-			return "Analog Volt 11 (PA6)";
 		case Gpio::A8:
 			return "HS 2 (PA8)";
 		case Gpio::A9:
@@ -36,11 +30,11 @@ const char* getBoardSpecificPinName(brain_pin_e brainPin) {
 		case Gpio::B6:
 			return "LS 10 (PB6)";
 		case Gpio::B7:
-			return "LS 11 (PB7)";
+			return "LC 11 (PB7)";
 		case Gpio::B8:
-			return "LS 12 (PB8)";
+			return "LC 12 (PB8)";
 		case Gpio::B9:
-			return "LS 13 (PB9)";
+			return "LC 13 (PB9)";
 		case Gpio::C0:
 			return "Analog Volt 1 (PC0)";
 		case Gpio::C1:
@@ -85,10 +79,6 @@ const char* getBoardSpecificPinName(brain_pin_e brainPin) {
 			return "ETB1 PWM (PD12)";
 		case Gpio::D13:
 			return "ETB2 PWM (PD13)";
-		case Gpio::D14:
-			return "HS 4 (PD14)";
-		case Gpio::D15:
-			return "HS 3 (PD15)";
 		case Gpio::D3:
 			return "IGN 2 (PD3)";
 		case Gpio::D4:
@@ -100,21 +90,15 @@ const char* getBoardSpecificPinName(brain_pin_e brainPin) {
 		case Gpio::D9:
 			return "ETB2 DIR (PD9)";
 		case Gpio::E0:
-			return "LS 14 (PE0)";
+			return "LC 14 (PE0)";
 		case Gpio::E1:
-			return "LS 15 (PE1)";
+			return "LC 15 (PE1)";
 		case Gpio::E11:
 			return "Digital 2 (PE11)";
 		case Gpio::E12:
 			return "Digital 3 (PE12)";
-		case Gpio::E13:
-			return "Digital 5 (PE13)";
 		case Gpio::E14:
 			return "Digital 4 (PE14)";
-		case Gpio::E15:
-			return "Digital 6 (PE15)";
-		case Gpio::E2:
-			return "LS 16 (PE2)";
 		case Gpio::E7:
 			return "VR 1 (PE7)";
 		case Gpio::E8:
@@ -129,18 +113,6 @@ const char* getBoardSpecificPinName(brain_pin_e brainPin) {
 			return "LS 6 (PG13)";
 		case Gpio::G14:
 			return "LS 7 (PG14)";
-		case Gpio::G2:
-			return "IGN 12 (PG2)";
-		case Gpio::G3:
-			return "IGN 11 (PG3)";
-		case Gpio::G4:
-			return "IGN 10 (PG4)";
-		case Gpio::G5:
-			return "IGN 9 (PG5)";
-		case Gpio::G6:
-			return "IGN 8 (PG6)";
-		case Gpio::G7:
-			return "IGN 7 (PG7)";
 		case Gpio::G8:
 			return "IGN 6 (PG8)";
 		case Gpio::G9:

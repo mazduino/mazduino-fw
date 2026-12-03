@@ -15,28 +15,19 @@ Gpio GENERATED_OUTPUTS[] = {
 	Gpio::B4, // LS 8 (PB4)
 	Gpio::B5, // LS 9 (PB5)
 	Gpio::B6, // LS 10 (PB6)
-	Gpio::B7, // LS 11 (PB7)
-	Gpio::B8, // LS 12 (PB8)
-	Gpio::B9, // LS 13 (PB9)
-	Gpio::E0, // LS 14 (PE0)
-	Gpio::E1, // LS 15 (PE1)
-	Gpio::E2, // LS 16 (PE2)
+	Gpio::B7, // LC 11 (PB7)
+	Gpio::B8, // LC 12 (PB8)
+	Gpio::B9, // LC 13 (PB9)
+	Gpio::E0, // LC 14 (PE0)
+	Gpio::E1, // LC 15 (PE1)
 	Gpio::A9, // HS 1 (PA9)
 	Gpio::A8, // HS 2 (PA8)
-	Gpio::D15, // HS 3 (PD15)
-	Gpio::D14, // HS 4 (PD14)
 	Gpio::D4, // IGN 1 (PD4)
 	Gpio::D3, // IGN 2 (PD3)
 	Gpio::C9, // IGN 3 (PC9)
 	Gpio::C8, // IGN 4 (PC8)
 	Gpio::C7, // IGN 5 (PC7)
 	Gpio::G8, // IGN 6 (PG8)
-	Gpio::G7, // IGN 7 (PG7)
-	Gpio::G6, // IGN 8 (PG6)
-	Gpio::G5, // IGN 9 (PG5)
-	Gpio::G4, // IGN 10 (PG4)
-	Gpio::G3, // IGN 11 (PG3)
-	Gpio::G2, // IGN 12 (PG2)
 	Gpio::D12, // ETB1 PWM (PD12)
 	Gpio::D10, // ETB1 DIR (PD10)
 	Gpio::D11, // ETB1 DIS (PD11)
@@ -53,28 +44,19 @@ Gpio GENERATED_OUTPUTS[] = {
 // "LS 8 (PB4)",
 // "LS 9 (PB5)",
 // "LS 10 (PB6)",
-// "LS 11 (PB7)",
-// "LS 12 (PB8)",
-// "LS 13 (PB9)",
-// "LS 14 (PE0)",
-// "LS 15 (PE1)",
-// "LS 16 (PE2)",
+// "LC 11 (PB7)",
+// "LC 12 (PB8)",
+// "LC 13 (PB9)",
+// "LC 14 (PE0)",
+// "LC 15 (PE1)",
 // "HS 1 (PA9)",
 // "HS 2 (PA8)",
-// "HS 3 (PD15)",
-// "HS 4 (PD14)",
 // "IGN 1 (PD4)",
 // "IGN 2 (PD3)",
 // "IGN 3 (PC9)",
 // "IGN 4 (PC8)",
 // "IGN 5 (PC7)",
 // "IGN 6 (PG8)",
-// "IGN 7 (PG7)",
-// "IGN 8 (PG6)",
-// "IGN 9 (PG5)",
-// "IGN 10 (PG4)",
-// "IGN 11 (PG3)",
-// "IGN 12 (PG2)",
 // "ETB1 PWM (PD12)",
 // "ETB1 DIR (PD10)",
 // "ETB1 DIS (PD11)",

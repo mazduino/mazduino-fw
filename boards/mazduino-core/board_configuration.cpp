@@ -3,60 +3,41 @@
  * Mazduino Core
  * https://wiki.mazduino.com/mazduino-core/
  *
- * Pinout is identical to the official rusEFI Proteus F4 board.
+ * Defaults follow the 48-pin connector labels of brain rev0 on carrier 48p rev1.
  */
 
 #include "pch.h"
 #include "board_overrides.h"
 
-// 12 low-side outputs, same as official Proteus F4 (LS_1..LS_12)
-static const brain_pin_e injPins[] = {
-	Gpio::D7,  // LS 1
-	Gpio::G9,  // LS 2
-	Gpio::G10, // LS 3
-	Gpio::G11, // LS 4
-	Gpio::G12, // LS 5
-	Gpio::G13, // LS 6
-	Gpio::G14, // LS 7
-	Gpio::B4,  // LS 8
-	Gpio::B5,  // LS 9
-	Gpio::B6,  // LS 10
-	Gpio::B7,  // LS 11
-	Gpio::B8,  // LS 12
-};
-
-// 12 ignition outputs, same as official Proteus F4 (IGN_1..IGN_12)
-static const brain_pin_e ignPins[] = {
-	Gpio::D4, // IGN 1
-	Gpio::D3, // IGN 2
-	Gpio::C9, // IGN 3
-	Gpio::C8, // IGN 4
-	Gpio::C7, // IGN 5
-	Gpio::G8, // IGN 6
-	Gpio::G7, // IGN 7
-	Gpio::G6, // IGN 8
-	Gpio::G5, // IGN 9
-	Gpio::G4, // IGN 10
-	Gpio::G3, // IGN 11
-	Gpio::G2, // IGN 12
-};
-
 static void setInjectorPins() {
-	copyArray(engineConfiguration->injectionPins, injPins);
+	// LS1-LS6, connector INJ1-INJ6
+	engineConfiguration->injectionPins[0] = Gpio::D7;
+	engineConfiguration->injectionPins[1] = Gpio::G9;
+	engineConfiguration->injectionPins[2] = Gpio::G10;
+	engineConfiguration->injectionPins[3] = Gpio::G11;
+	engineConfiguration->injectionPins[4] = Gpio::G12;
+	engineConfiguration->injectionPins[5] = Gpio::G13;
 }
 
 static void setIgnitionPins() {
-	copyArray(engineConfiguration->ignitionPins, ignPins);
+	// IGN1-IGN6. IGN5 and IGN6 reach the connector only when their carrier jumpers are set to IGN.
+	engineConfiguration->ignitionPins[0] = Gpio::D4;
+	engineConfiguration->ignitionPins[1] = Gpio::D3;
+	engineConfiguration->ignitionPins[2] = Gpio::C9;
+	engineConfiguration->ignitionPins[3] = Gpio::C8;
+	engineConfiguration->ignitionPins[4] = Gpio::C7;
+	engineConfiguration->ignitionPins[5] = Gpio::G8;
 }
 
 Gpio getCommsLedPin() { return Gpio::E4; }
 Gpio getRunningLedPin() { return Gpio::E5; }
-Gpio getWarningLedPin() { return Gpio::E6; }
+// no warning LED on this board
+Gpio getWarningLedPin() { return Gpio::Unassigned; }
 // PE3 is the critical error LED, configured in board.mk
 
 static void setupVbatt() {
-	// 5.6k high side/10k low side = 1.56 ratio divider
-	engineConfiguration->analogInputDividerCoefficient = 1.56f;
+	// 470R in series + 910R to ground after the input buffer = 1.5165 ratio divider
+	engineConfiguration->analogInputDividerCoefficient = 1.5165f;
 
 	// 82k high side/10k low side = 9.2
 	engineConfiguration->vbattDividerCoeff = (92.0f / 10.0f);
@@ -68,7 +49,7 @@ static void setupVbatt() {
 }
 
 static void setupEtb() {
-	// TLE9201 driver: DIR / PWM / DIS, same as official Proteus F4
+	// TLE9201 driver: DIR / PWM / DIS
 
 	// Throttle #1
 	engineConfiguration->etbIo[0].controlPin = Gpio::D12;   // PWM
@@ -90,18 +71,29 @@ static void setupEtb() {
 }
 
 static void setupDefaultSensorInputs() {
-	// Digital 1 (PC6) as default trigger input, same as official Proteus F4
+	// Hall crank on Digital 1 (PC6), cam on Digital 2 (PE11)
 	engineConfiguration->triggerInputPins[0] = Gpio::C6;
-	engineConfiguration->camInputs[0] = Gpio::Unassigned;
 	engineConfiguration->triggerInputPins[1] = Gpio::Unassigned;
+	engineConfiguration->camInputs[0] = Gpio::E11;
 
-	engineConfiguration->clt.adcChannel = EFI_ADC_8;  // PB0 - Analog Temp 3
-	engineConfiguration->iat.adcChannel = EFI_ADC_15; // PC5 - Analog Temp 2
-	engineConfiguration->tps1_1AdcChannel = EFI_ADC_11; // PC1 - Analog Volt 2
-	engineConfiguration->map.sensor.hwChannel = EFI_ADC_10; // PC0 - Analog Volt 1
+	engineConfiguration->map.sensor.hwChannel = EFI_ADC_10; // PC0 - Analog Volt 1, connector MAP
+	engineConfiguration->afr.hwChannel = EFI_ADC_11;        // PC1 - Analog Volt 2, connector O2
+	engineConfiguration->tps1_1AdcChannel = EFI_ADC_13;     // PC3 - Analog Volt 4, connector TPS
+	engineConfiguration->clt.adcChannel = EFI_ADC_14;       // PC4 - Analog Temp 1, connector CLT
+	engineConfiguration->iat.adcChannel = EFI_ADC_15;       // PC5 - Analog Temp 2, connector IAT
+}
 
-	// pin PA5 "Analog Volt 10"
-	engineConfiguration->afr.hwChannel = EFI_ADC_5;
+static void setupAuxOutputs() {
+	engineConfiguration->idle.solenoidPin = Gpio::G14;  // LS7, connector IDLE1
+	engineConfiguration->secondSolenoidPin = Gpio::B4;  // LS8, connector IDLE2
+	engineConfiguration->boostControlPin = Gpio::B5;    // LS9, connector BOOST
+	engineConfiguration->vvtPins[0] = Gpio::B6;         // LS10, connector VVT
+	engineConfiguration->tachOutputPin = Gpio::B7;      // LC11, connector TACH
+	engineConfiguration->fuelPumpPin = Gpio::B8;        // LC12, connector FUELP
+	engineConfiguration->fanPin = Gpio::B9;             // LC13, connector FAN
+	engineConfiguration->acRelayPin = Gpio::E0;         // LC14, connector AC_RELAY
+	engineConfiguration->mainRelayPin = Gpio::E1;       // LC15, connector MAIN_RELAY
+	// HS1 (PA9) and HS2 (PA8) are free for general purpose outputs
 }
 
 static void setupSdCard() {
@@ -121,6 +113,7 @@ static void customBoardDefaultConfiguration() {
 	setupSdCard();
 	setupVbatt();
 	setupDefaultSensorInputs();
+	setupAuxOutputs();
 
 	engineConfiguration->isSdCardEnabled = true;
 
@@ -136,11 +129,6 @@ static void customBoardDefaultConfiguration() {
 	// onboard LPS25 baro sensor
 	engineConfiguration->lps25BaroSensorScl = Gpio::B10;
 	engineConfiguration->lps25BaroSensorSda = Gpio::B11;
-
-	// LS 10/11/12 double as fuel pump/fan/main relay, same as official Proteus F4
-	engineConfiguration->mainRelayPin = Gpio::B8;
-	engineConfiguration->fanPin = Gpio::B7;
-	engineConfiguration->fuelPumpPin = Gpio::B6;
 }
 
 void setup_custom_board_overrides() {
