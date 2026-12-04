@@ -1632,6 +1632,9 @@ float getOutputValueByHash(const int hash) {
 // pitLimiterSpeedInvalid
 		case -2080643488:
 			return engine->module<PitLimiter>()->pitLimiterSpeedInvalid;
+// isPitLimiterRpmFallback
+		case 112859331:
+			return engine->module<PitLimiter>()->isPitLimiterRpmFallback;
 // pitLimiterTargetSpeed
 		case -614011488:
 			return engine->module<PitLimiter>()->pitLimiterTargetSpeed;
@@ -1644,6 +1647,9 @@ float getOutputValueByHash(const int hash) {
 // pitLimiterEtbMaxOut
 		case -996115711:
 			return engine->module<PitLimiter>()->pitLimiterEtbMaxOut;
+// pitLimiterRpmTarget
+		case 1560030942:
+			return engine->module<PitLimiter>()->pitLimiterRpmTarget;
 #endif
 #if EFI_MISFIRE_DETECTION
 // misfireDetectionActive
