@@ -1614,6 +1614,36 @@ float getOutputValueByHash(const int hash) {
 // rollingLaunchRampElapsed
 		case -432387355:
 			return engine->module<RollingLaunchControl>()->rollingLaunchRampElapsed;
+// isPitLimiterActive
+		case 1447762048:
+			return engine->module<PitLimiter>()->isPitLimiterActive;
+// isPitLimiterLimiting
+		case -103828191:
+			return engine->module<PitLimiter>()->isPitLimiterLimiting;
+// pitLimiterSwitchState
+		case -537245445:
+			return engine->module<PitLimiter>()->pitLimiterSwitchState;
+// luaPitLimiterState
+		case -1720318581:
+			return engine->module<PitLimiter>()->luaPitLimiterState;
+// isPitLimiterRampActive
+		case 252302544:
+			return engine->module<PitLimiter>()->isPitLimiterRampActive;
+// pitLimiterSpeedInvalid
+		case -2080643488:
+			return engine->module<PitLimiter>()->pitLimiterSpeedInvalid;
+// pitLimiterTargetSpeed
+		case -614011488:
+			return engine->module<PitLimiter>()->pitLimiterTargetSpeed;
+// pitLimiterSparkSkipRatio
+		case -1819775457:
+			return engine->module<PitLimiter>()->pitLimiterSparkSkipRatio;
+// pitLimiterTimingRetardOut
+		case -194674358:
+			return engine->module<PitLimiter>()->pitLimiterTimingRetardOut;
+// pitLimiterEtbMaxOut
+		case -996115711:
+			return engine->module<PitLimiter>()->pitLimiterEtbMaxOut;
 #endif
 #if EFI_MISFIRE_DETECTION
 // misfireDetectionActive

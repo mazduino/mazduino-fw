@@ -50,6 +50,7 @@ LDS_short_term_fuel_trim_state,
 LDS_vvl_controller_state,
 LDS_live_data_rotational_idle,
 LDS_rolling_launch_state,
+LDS_pit_limiter_state,
 } live_data_e;
 #define OUTPUT_CHANNELS_BASE_ADDRESS 0
 #define FUEL_COMPUTER_BASE_ADDRESS 952
@@ -91,3 +92,4 @@ LDS_rolling_launch_state,
 #define VVL_CONTROLLER_STATE_BASE_ADDRESS 2208
 #define LIVE_DATA_ROTATIONAL_IDLE_BASE_ADDRESS 2212
 #define ROLLING_LAUNCH_STATE_BASE_ADDRESS 2216
+#define PIT_LIMITER_STATE_BASE_ADDRESS 2240
