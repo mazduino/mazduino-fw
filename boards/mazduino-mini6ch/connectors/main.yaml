@@ -6,11 +6,11 @@ pins:
 
   - id: [A1, EFI_ADC_1]
     class: [switch_inputs, analog_inputs]
-    ts_name: AFR (PA1)
+    ts_name: AFR / TPS2 v1.3 (PA1)
 
   - id: [A2, EFI_ADC_2]
     class: [switch_inputs, analog_inputs]
-    ts_name: Spare Analog 3 (PA2)
+    ts_name: Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)
 
   # TPS on v1.0-v1.3B, knock from v1.3C
   - id: [A3, EFI_ADC_3]
@@ -25,13 +25,14 @@ pins:
     class: [switch_inputs, analog_inputs]
     ts_name: IAT (PA5)
 
+  # PA6 and PA7 are not connected on the older revisions
   - id: [A6, EFI_ADC_6]
     class: [switch_inputs, analog_inputs]
-    ts_name: TPS (PA6)
+    ts_name: TPS v1.3C+ (PA6)
 
   - id: EFI_ADC_7
     class: analog_inputs
-    ts_name: Vbatt sense (PA7)
+    ts_name: Vbatt sense v1.3B+ (PA7)
 
   # Digital switch inputs
   - id: [B0, EFI_ADC_8]
