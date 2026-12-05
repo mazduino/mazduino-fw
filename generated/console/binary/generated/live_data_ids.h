@@ -52,6 +52,7 @@ LDS_live_data_rotational_idle,
 LDS_rolling_launch_state,
 LDS_pit_limiter_state,
 LDS_can_tools_state,
+LDS_logic_outputs_state,
 } live_data_e;
 #define OUTPUT_CHANNELS_BASE_ADDRESS 0
 #define FUEL_COMPUTER_BASE_ADDRESS 952
@@ -95,3 +96,4 @@ LDS_can_tools_state,
 #define ROLLING_LAUNCH_STATE_BASE_ADDRESS 2216
 #define PIT_LIMITER_STATE_BASE_ADDRESS 2240
 #define CAN_TOOLS_STATE_BASE_ADDRESS 2264
+#define LOGIC_OUTPUTS_STATE_BASE_ADDRESS 2292

@@ -1,0 +1,35 @@
+# Logic output pins: one virtual switch input per logic output, on while that output is on.
+# The logic outputs are set in Advanced > Logic outputs.
+pins:
+  - id: LOGIC_OUTPUT_1
+    class: switch_inputs
+    ts_name: Logic Output 1
+
+  - id: LOGIC_OUTPUT_2
+    class: switch_inputs
+    ts_name: Logic Output 2
+
+  - id: LOGIC_OUTPUT_3
+    class: switch_inputs
+    ts_name: Logic Output 3
+
+  - id: LOGIC_OUTPUT_4
+    class: switch_inputs
+    ts_name: Logic Output 4
+
+  - id: LOGIC_OUTPUT_5
+    class: switch_inputs
+    ts_name: Logic Output 5
+
+  - id: LOGIC_OUTPUT_6
+    class: switch_inputs
+    ts_name: Logic Output 6
+
+  - id: LOGIC_OUTPUT_7
+    class: switch_inputs
+    ts_name: Logic Output 7
+
+  - id: LOGIC_OUTPUT_8
+    class: switch_inputs
+    ts_name: Logic Output 8
+

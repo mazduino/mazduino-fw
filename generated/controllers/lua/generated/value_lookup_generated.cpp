@@ -16,6 +16,9 @@ float getConfigValueByHash(const int hash) {
 // engineSnifferRpmThreshold
 		case 46918724:
 			return engineConfiguration->engineSnifferRpmThreshold;
+// rollingLaunchRpmWindow
+		case -422720642:
+			return engineConfiguration->rollingLaunchRpmWindow;
 // ltitEnabled
 		case 1049828813:
 			return engineConfiguration->ltitEnabled;
@@ -25,6 +28,12 @@ float getConfigValueByHash(const int hash) {
 // useLambdaOnInterface
 		case 1514634753:
 			return engineConfiguration->useLambdaOnInterface;
+// pitLimiterEnabled
+		case 839402835:
+			return engineConfiguration->pitLimiterEnabled;
+// pitLimiterToggleMode
+		case 916167759:
+			return engineConfiguration->pitLimiterToggleMode;
 // multisparkMaxRpm
 		case -775882810:
 			return engineConfiguration->multisparkMaxRpm;
@@ -34,9 +43,15 @@ float getConfigValueByHash(const int hash) {
 // maxAcTps
 		case 1569361190:
 			return engineConfiguration->maxAcTps;
+// rollingLaunchTimingRetard
+		case -13147103:
+			return engineConfiguration->rollingLaunchTimingRetard;
 // maxAcClt
 		case 1569342546:
 			return engineConfiguration->maxAcClt;
+// rollingLaunchMinArmRpm
+		case 1155403530:
+			return engineConfiguration->rollingLaunchMinArmRpm;
 // compressionRatio
 		case 355839382:
 			return engineConfiguration->compressionRatio;
@@ -64,6 +79,9 @@ float getConfigValueByHash(const int hash) {
 // ltitIgnitionOffSaveDelay
 		case 423655964:
 			return engineConfiguration->ltitIgnitionOffSaveDelay;
+// rollingLaunchMaxRpm
+		case 1702718700:
+			return engineConfiguration->rollingLaunchMaxRpm;
 // ltitClampMin
 		case -1622665645:
 			return engineConfiguration->ltitClampMin;
@@ -73,6 +91,15 @@ float getConfigValueByHash(const int hash) {
 // ltitSmoothingIntensity
 		case 341519713:
 			return engineConfiguration->ltitSmoothingIntensity;
+// pitLimiterSpeed
+		case -1528580455:
+			return engineConfiguration->pitLimiterSpeed;
+// pitLimiterSoftBand
+		case -1198601767:
+			return engineConfiguration->pitLimiterSoftBand;
+// pitLimiterCutWindow
+		case 1231053420:
+			return engineConfiguration->pitLimiterCutWindow;
 // ltitIntegratorThreshold
 		case -2065042706:
 			return engineConfiguration->ltitIntegratorThreshold;
@@ -268,6 +295,9 @@ float getConfigValueByHash(const int hash) {
 // alternator_iTermMax
 		case 107641479:
 			return engineConfiguration->alternator_iTermMax;
+// rollingLaunchMinVss
+		case 1711851159:
+			return engineConfiguration->rollingLaunchMinVss;
 // displacement
 		case -1227821282:
 			return engineConfiguration->displacement;
@@ -283,6 +313,9 @@ float getConfigValueByHash(const int hash) {
 // mapSyncThreshold
 		case 1640008461:
 			return engineConfiguration->mapSyncThreshold;
+// rollingLaunchFuelAdderPercent
+		case 791499668:
+			return engineConfiguration->rollingLaunchFuelAdderPercent;
 // cylinderBore
 		case 1425664391:
 			return engineConfiguration->cylinderBore;
@@ -571,6 +604,9 @@ float getConfigValueByHash(const int hash) {
 // useAbsolutePressureForLagTime
 		case -1155937004:
 			return engineConfiguration->useAbsolutePressureForLagTime;
+// rollingLaunchEnabled
+		case -905762494:
+			return engineConfiguration->rollingLaunchEnabled;
 // mainRelayDisableTime
 		case 2053998026:
 			return engineConfiguration->mainRelayDisableTime;
@@ -904,6 +940,15 @@ float getConfigValueByHash(const int hash) {
 // etbNeutralPosition
 		case 1664668368:
 			return engineConfiguration->etbNeutralPosition;
+// pitLimiterTimingRetard
+		case -1435127086:
+			return engineConfiguration->pitLimiterTimingRetard;
+// pitLimiterRampOutTime
+		case -591417793:
+			return engineConfiguration->pitLimiterRampOutTime;
+// pitLimiterEtbMaxPosition
+		case -1187563106:
+			return engineConfiguration->pitLimiterEtbMaxPosition;
 // isInjectionEnabled
 		case 1917301199:
 			return engineConfiguration->isInjectionEnabled;
@@ -1099,6 +1144,9 @@ float getConfigValueByHash(const int hash) {
 // airTaperRpmRange
 		case -174866119:
 			return engineConfiguration->airTaperRpmRange;
+// rollingLaunchRampOutTime
+		case -27725394:
+			return engineConfiguration->rollingLaunchRampOutTime;
 // tachPulsePerRev
 		case -2142425790:
 			return engineConfiguration->tachPulsePerRev;
@@ -1621,6 +1669,9 @@ float getConfigValueByHash(const int hash) {
 // hpfpMinAngle
 		case 1494394654:
 			return engineConfiguration->hpfpMinAngle;
+// acIdleFuelAdder
+		case -1362792973:
+			return engineConfiguration->acIdleFuelAdder;
 // hpfpPumpVolume
 		case 334494733:
 			return engineConfiguration->hpfpPumpVolume;
@@ -1963,6 +2014,18 @@ float getConfigValueByHash(const int hash) {
 // vvlControlEnabled
 		case -708922423:
 			return engineConfiguration->vvlControlEnabled;
+// canVerboseCamsFrame
+		case -564323588:
+			return engineConfiguration->canVerboseCamsFrame;
+// canVerboseEgtFrame
+		case -350689896:
+			return engineConfiguration->canVerboseEgtFrame;
+// canVerboseKnockFrame
+		case -933206994:
+			return engineConfiguration->canVerboseKnockFrame;
+// canVerbosePitLimiterFrame
+		case 1092889179:
+			return engineConfiguration->canVerbosePitLimiterFrame;
 // nitrousLuaGaugeArmingValue
 		case -1760115393:
 			return engineConfiguration->nitrousLuaGaugeArmingValue;
@@ -2062,12 +2125,33 @@ float getConfigValueByHash(const int hash) {
 // rotationalIdleController.enabled
 		case -1765427939:
 			return engineConfiguration->rotationalIdleController.enabled;
+// rotationalIdleController.stopStft
+		case 1251807385:
+			return engineConfiguration->rotationalIdleController.stopStft;
+// rotationalIdleController.addIdleAir
+		case 1885573845:
+			return engineConfiguration->rotationalIdleController.addIdleAir;
+// rotationalIdleController.minClt
+		case 644575577:
+			return engineConfiguration->rotationalIdleController.minClt;
+// rotationalIdleController.maxTpsLimit
+		case -1641167058:
+			return engineConfiguration->rotationalIdleController.maxTpsLimit;
+// rotationalIdleController.idleAirAdder
+		case 1613577068:
+			return engineConfiguration->rotationalIdleController.idleAirAdder;
 // rotationalIdleController.auto_engage
 		case 38426001:
 			return engineConfiguration->rotationalIdleController.auto_engage;
 // rotationalIdleController.max_tps
 		case -505201426:
 			return engineConfiguration->rotationalIdleController.max_tps;
+// rotationalIdleController.timing
+		case 918493978:
+			return engineConfiguration->rotationalIdleController.timing;
+// rotationalIdleController.fuelMult
+		case -2136981408:
+			return engineConfiguration->rotationalIdleController.fuelMult;
 // rotationalIdleController.auto_engage_clt_enable
 		case 203921593:
 			return engineConfiguration->rotationalIdleController.auto_engage_clt_enable;
@@ -2359,6 +2443,11 @@ bool setConfigValueByName(const char *name, float value) {
 		engineConfiguration->engineSnifferRpmThreshold = (int)value;
 		return 1;
 	}
+		case -422720642:
+	{
+		engineConfiguration->rollingLaunchRpmWindow = (int)value;
+		return 1;
+	}
 		case 1049828813:
 	{
 		engineConfiguration->ltitEnabled = (int)value;
@@ -2372,6 +2461,16 @@ bool setConfigValueByName(const char *name, float value) {
 		case 1514634753:
 	{
 		engineConfiguration->useLambdaOnInterface = (int)value;
+		return 1;
+	}
+		case 839402835:
+	{
+		engineConfiguration->pitLimiterEnabled = (int)value;
+		return 1;
+	}
+		case 916167759:
+	{
+		engineConfiguration->pitLimiterToggleMode = (int)value;
 		return 1;
 	}
 		case -775882810:
@@ -2389,9 +2488,19 @@ bool setConfigValueByName(const char *name, float value) {
 		engineConfiguration->maxAcTps = (int)value;
 		return 1;
 	}
+		case -13147103:
+	{
+		engineConfiguration->rollingLaunchTimingRetard = (int)value;
+		return 1;
+	}
 		case 1569342546:
 	{
 		engineConfiguration->maxAcClt = (int)value;
+		return 1;
+	}
+		case 1155403530:
+	{
+		engineConfiguration->rollingLaunchMinArmRpm = (int)value;
 		return 1;
 	}
 		case 355839382:
@@ -2439,6 +2548,11 @@ bool setConfigValueByName(const char *name, float value) {
 		engineConfiguration->ltitIgnitionOffSaveDelay = (int)value;
 		return 1;
 	}
+		case 1702718700:
+	{
+		engineConfiguration->rollingLaunchMaxRpm = (int)value;
+		return 1;
+	}
 		case -1622665645:
 	{
 		engineConfiguration->ltitClampMin = value;
@@ -2452,6 +2566,21 @@ bool setConfigValueByName(const char *name, float value) {
 		case 341519713:
 	{
 		engineConfiguration->ltitSmoothingIntensity = (int)value;
+		return 1;
+	}
+		case -1528580455:
+	{
+		engineConfiguration->pitLimiterSpeed = (int)value;
+		return 1;
+	}
+		case -1198601767:
+	{
+		engineConfiguration->pitLimiterSoftBand = (int)value;
+		return 1;
+	}
+		case 1231053420:
+	{
+		engineConfiguration->pitLimiterCutWindow = (int)value;
 		return 1;
 	}
 		case -2065042706:
@@ -2779,6 +2908,11 @@ bool setConfigValueByName(const char *name, float value) {
 		engineConfiguration->alternator_iTermMax = (int)value;
 		return 1;
 	}
+		case 1711851159:
+	{
+		engineConfiguration->rollingLaunchMinVss = (int)value;
+		return 1;
+	}
 		case -1227821282:
 	{
 		engineConfiguration->displacement = value;
@@ -2802,6 +2936,11 @@ bool setConfigValueByName(const char *name, float value) {
 		case 1640008461:
 	{
 		engineConfiguration->mapSyncThreshold = (int)value;
+		return 1;
+	}
+		case 791499668:
+	{
+		engineConfiguration->rollingLaunchFuelAdderPercent = (int)value;
 		return 1;
 	}
 		case 1425664391:
@@ -3282,6 +3421,11 @@ bool setConfigValueByName(const char *name, float value) {
 		case -1155937004:
 	{
 		engineConfiguration->useAbsolutePressureForLagTime = (int)value;
+		return 1;
+	}
+		case -905762494:
+	{
+		engineConfiguration->rollingLaunchEnabled = (int)value;
 		return 1;
 	}
 		case 2053998026:
@@ -3839,6 +3983,21 @@ bool setConfigValueByName(const char *name, float value) {
 		engineConfiguration->etbNeutralPosition = (int)value;
 		return 1;
 	}
+		case -1435127086:
+	{
+		engineConfiguration->pitLimiterTimingRetard = (int)value;
+		return 1;
+	}
+		case -591417793:
+	{
+		engineConfiguration->pitLimiterRampOutTime = (int)value;
+		return 1;
+	}
+		case -1187563106:
+	{
+		engineConfiguration->pitLimiterEtbMaxPosition = (int)value;
+		return 1;
+	}
 		case 1917301199:
 	{
 		engineConfiguration->isInjectionEnabled = (int)value;
@@ -4162,6 +4321,11 @@ bool setConfigValueByName(const char *name, float value) {
 		case -174866119:
 	{
 		engineConfiguration->airTaperRpmRange = (int)value;
+		return 1;
+	}
+		case -27725394:
+	{
+		engineConfiguration->rollingLaunchRampOutTime = (int)value;
 		return 1;
 	}
 		case -2142425790:
@@ -5034,6 +5198,11 @@ bool setConfigValueByName(const char *name, float value) {
 		engineConfiguration->hpfpMinAngle = (int)value;
 		return 1;
 	}
+		case -1362792973:
+	{
+		engineConfiguration->acIdleFuelAdder = (int)value;
+		return 1;
+	}
 		case 334494733:
 	{
 		engineConfiguration->hpfpPumpVolume = (int)value;
@@ -5604,6 +5773,26 @@ bool setConfigValueByName(const char *name, float value) {
 		engineConfiguration->vvlControlEnabled = (int)value;
 		return 1;
 	}
+		case -564323588:
+	{
+		engineConfiguration->canVerboseCamsFrame = (int)value;
+		return 1;
+	}
+		case -350689896:
+	{
+		engineConfiguration->canVerboseEgtFrame = (int)value;
+		return 1;
+	}
+		case -933206994:
+	{
+		engineConfiguration->canVerboseKnockFrame = (int)value;
+		return 1;
+	}
+		case 1092889179:
+	{
+		engineConfiguration->canVerbosePitLimiterFrame = (int)value;
+		return 1;
+	}
 		case -1760115393:
 	{
 		engineConfiguration->nitrousLuaGaugeArmingValue = value;
@@ -5769,6 +5958,31 @@ bool setConfigValueByName(const char *name, float value) {
 		engineConfiguration->rotationalIdleController.enabled = (int)value;
 		return 1;
 	}
+		case 1251807385:
+	{
+		engineConfiguration->rotationalIdleController.stopStft = (int)value;
+		return 1;
+	}
+		case 1885573845:
+	{
+		engineConfiguration->rotationalIdleController.addIdleAir = (int)value;
+		return 1;
+	}
+		case 644575577:
+	{
+		engineConfiguration->rotationalIdleController.minClt = (int)value;
+		return 1;
+	}
+		case -1641167058:
+	{
+		engineConfiguration->rotationalIdleController.maxTpsLimit = (int)value;
+		return 1;
+	}
+		case 1613577068:
+	{
+		engineConfiguration->rotationalIdleController.idleAirAdder = (int)value;
+		return 1;
+	}
 		case 38426001:
 	{
 		engineConfiguration->rotationalIdleController.auto_engage = (int)value;
@@ -5777,6 +5991,16 @@ bool setConfigValueByName(const char *name, float value) {
 		case -505201426:
 	{
 		engineConfiguration->rotationalIdleController.max_tps = (int)value;
+		return 1;
+	}
+		case 918493978:
+	{
+		engineConfiguration->rotationalIdleController.timing = (int)value;
+		return 1;
+	}
+		case -2136981408:
+	{
+		engineConfiguration->rotationalIdleController.fuelMult = (int)value;
 		return 1;
 	}
 		case 203921593:

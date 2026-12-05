@@ -10,6 +10,9 @@ set rpm_hard_limit X
 ### engineSnifferRpmThreshold
 Engine sniffer would be disabled above this rpm\nset engineSnifferRpmThreshold X
 
+### rollingLaunchRpmWindow
+RPM above the captured arming RPM where spark skip reaches 100%. Zero requests a hard cut at the captured RPM.
+
 ### ltitEnabled
 Enable LTIT (Long Term Idle Trim) learning
 
@@ -18,6 +21,12 @@ Enable LTIT (Long Term Idle Trim) learning
 
 ### useLambdaOnInterface
 
+
+### pitLimiterEnabled
+Hold the car at the pit lane speed while the activation switch or Lua trigger is on. If the vehicle speed is lost while on, it holds the matching RPM until the button is released.
+
+### pitLimiterToggleMode
+Hold: active only while the button is held. Toggle: each press switches the limiter on or off.
 
 ### multisparkMaxRpm
 Disable multispark above this engine speed.
@@ -28,8 +37,14 @@ Above this RPM, disable AC. Set to 0 to disable check.
 ### maxAcTps
 Above this TPS, disable AC. Set to 0 to disable check.
 
+### rollingLaunchTimingRetard
+Ignition timing removed while armed. This is relative retard, not an absolute timing target.
+
 ### maxAcClt
 Above this CLT, disable AC to prevent overheating the engine. Set to 0 to disable check.
+
+### rollingLaunchMinArmRpm
+Minimum RPM while the trigger is held. Crossing this gate can arm without another button press.
 
 ### compressionRatio
 Just for reference really, not taken into account by any logic at this point
@@ -58,6 +73,9 @@ Delay after ignition ON before LTIT learning/application
 ### ltitIgnitionOffSaveDelay
 Delay after ignition OFF before LTIT save
 
+### rollingLaunchMaxRpm
+Maximum captured target RPM. The normal rev limiter remains independent.
+
 ### ltitClampMin
 Minimum LTIT multiplicative correction value
 
@@ -66,6 +84,15 @@ Maximum LTIT multiplicative correction value
 
 ### ltitSmoothingIntensity
 LTIT table regional smoothing intensity (0=no smoothing)
+
+### pitLimiterSpeed
+Pit lane speed the limiter holds.
+
+### pitLimiterSoftBand
+Timing starts to come out this far below the target speed and is fully retarded at the target. Zero pulls the full retard only at the target.
+
+### pitLimiterCutWindow
+Spark cut rises from zero at the target speed to a full cut this far above it. Zero cuts every spark at the target.
 
 ### ltitIntegratorThreshold
 Minimum threshold of PID integrator for LTIT correction
@@ -262,6 +289,9 @@ iTerm min value
 ### alternator_iTermMax
 iTerm max value
 
+### rollingLaunchMinVss
+Minimum vehicle speed while the trigger is held. Requires valid vehicle speed.
+
 ### displacement
 @@DISPLACEMENT_TOOLTIP@@
 
@@ -276,6 +306,9 @@ null
 
 ### mapSyncThreshold
 Delta kPa/psi for MAP sync
+
+### rollingLaunchFuelAdderPercent
+Additional fuel while armed. Removed immediately when disarmed.
 
 ### cylinderBore
 @@CYLINDER_BORE_TOOLTIP@@
@@ -565,6 +598,9 @@ AEM X-Series or rusEFI Wideband
 ### useAbsolutePressureForLagTime
 
 
+### rollingLaunchEnabled
+Hold a captured RPM window while moving with the activation switch or Lua trigger held.
+
 ### mainRelayDisableTime
 Time after ignition turn-off before the main relay is disabled.
 
@@ -647,7 +683,7 @@ Enables absolute ignition timing control during launch (sets timing to the "Abso
 This property is useful if using rusEFI as TCM or BCM only
 
 ### enableCanVss
-Read VSS from OEM CAN bus according to selected CAN vehicle configuration.
+Read VSS from OEM CAN bus according to selected CAN vehicle configuration, or GPS speed from an M-Link module.
 
 ### stftIgnoreErrorMagnitude
 If enabled, adjust at a constant rate instead of a rate proportional to the current lambda error. This mode may be easier to tune, and more tolerant of sensor noise.
@@ -898,6 +934,15 @@ Where is your primary skipped wheel located?
 ### etbNeutralPosition
 Expected neutral position
 
+### pitLimiterTimingRetard
+Most ignition timing removed while limiting. This is relative retard, not an absolute timing target.
+
+### pitLimiterRampOutTime
+Time for the timing retard and the throttle cap to fade out after the limiter is switched off. Zero removes them at once.
+
+### pitLimiterEtbMaxPosition
+Electronic throttle only: largest throttle opening while limiting. Zero leaves the throttle alone.
+
 ### isInjectionEnabled
 
 
@@ -1092,6 +1137,9 @@ Output Max Duty Cycle
 
 ### airTaperRpmRange
 RPM range above upper limit for extra air taper
+
+### rollingLaunchRampOutTime
+Time for the timing retard to decay to zero after release or loss of an arming gate. Zero removes retard immediately.
 
 ### tachPulsePerRev
 
@@ -1615,6 +1663,9 @@ Low engine speed for A/C. Larger engines can survive lower values
 ### hpfpMinAngle
 If the requested activation time is below this angle, don't bother running the pump
 
+### acIdleFuelAdder
+Alpha-N only: extra fuel at idle while the A/C button is on, for the air that the A/C Idle adder lets in through a bypass idle valve. TPS does not see that air. Leave at 0 with speed density, or when idle runs on the electronic throttle.
+
 ### hpfpPumpVolume
 Size of the pump chamber in cc. Typical Bosch HDP5 has a 9.0mm diameter, typical BMW N* stroke is 4.4mm.
 
@@ -1685,7 +1736,7 @@ Set a minimum allowed target position to avoid slamming/driving against the hard
 
 
 ### ALSMaxDuration
-
+Longest single anti-lag activation, counted from the moment all activation conditions are met. Releasing any condition re-arms it. 0 = no limit
 
 ### ALSMinCLT
 
@@ -1957,6 +2008,18 @@ This is the pressure at which your injector flow is known.\nFor example if your 
 ### vvlControlEnabled
 
 
+### canVerboseCamsFrame
+Send the rusEFI CAN broadcast cams frame (base + 8): VVT actual and target. Off by default
+
+### canVerboseEgtFrame
+Send the rusEFI CAN broadcast EGT frame (base + 9). Off by default
+
+### canVerboseKnockFrame
+Send the rusEFI CAN broadcast knock frame (base + 10): knock level per cylinder. Off by default
+
+### canVerbosePitLimiterFrame
+Send the rusEFI CAN broadcast pit limiter frame (base + 12): state bits, target speed, spark cut, retard, RPM target and throttle cap. Off by default
+
 ### nitrousLuaGaugeArmingValue
 
 
@@ -2056,17 +2119,38 @@ Retard timing to remove from actual final timing (after all corrections) due to 
 ### rotationalIdleController.enabled
 rotational idle enable feature
 
+### rotationalIdleController.stopStft
+Stop short term fuel trim while rotational idle is active. A cut cylinder pumps unburnt air and fuel into the exhaust, the O2 sensor reads lean and the trim would add fuel. Long term trim stops learning too.
+
+### rotationalIdleController.addIdleAir
+Add Idle air adder to the idle valve position while rotational idle is active, to make up for the torque of the cut cylinders.
+
+### rotationalIdleController.minClt
+Rotational idle stays off below this coolant temperature, also when the switch is on.
+
+### rotationalIdleController.maxTpsLimit
+Rotational idle turns off above this Driver Intent (TPS/PPS), also when the switch is on. 0 = no limit.
+
+### rotationalIdleController.idleAirAdder
+Idle valve position added (or removed, when negative) while rotational idle is active and Add idle air is on.
+
 ### rotationalIdleController.auto_engage
 Automatic engagement of rotational idle
 
 ### rotationalIdleController.max_tps
-Engage rotational idle under this Driver Intent.
+Auto enable engages rotational idle at or below this Driver Intent (TPS/PPS).
+
+### rotationalIdleController.timing
+Ignition timing while rotational idle is active, replacing the normal timing. 0 = keep the normal timing. Negative is after TDC: -30 = 30 deg ATDC.
+
+### rotationalIdleController.fuelMult
+Multiplies the fuel of every injection while rotational idle is active. 1.00 = normal fuel, 1.20 = 20% more, 0.80 = 20% less. Range 0.50 to 2.50, below 0.50 the engine misfires or stalls. With cut mode Spark, more fuel gives more exhaust pops: the unburnt fuel burns in the exhaust and heats it.
 
 ### rotationalIdleController.auto_engage_clt_enable
 Rotational Idle Auto engage CLT
 
 ### rotationalIdleController.auto_engage_clt
-Rotational Idle Auto engage CLT.
+Auto enable engages rotational idle above this coolant temperature.
 
 ### rotationalIdleController.minRpm
 Minimum RPM for rotational idle to engage
@@ -2126,7 +2210,7 @@ Delay after engine start before CEL sensor checks run
 Master enable for CEL sensor range checking
 
 ### cel_on_not_running
-Keep CEL sensor checks active while the engine is not running
+Light the CEL while the ECU is on and the engine is not running (key-on bulb check)
 
 ### cel_battery_sensor_checking
 Check battery voltage range
