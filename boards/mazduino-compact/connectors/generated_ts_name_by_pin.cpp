@@ -15,14 +15,16 @@ const char* getBoardSpecificPinName(brain_pin_e brainPin) {
 			return "AFR (PA1)";
 		case Gpio::A15:
 			return "Fan (PA15)";
+		case Gpio::A3:
+			return "TPS v1-v2.2 / Knock (PA3)";
 		case Gpio::A4:
 			return "CLT (PA4)";
 		case Gpio::A5:
 			return "IAT (PA5)";
 		case Gpio::A6:
-			return "TPS (PA6)";
+			return "TPS v2.3+ (PA6)";
 		case Gpio::A7:
-			return "Spare Analog 2 (PA7)";
+			return "Spare Analog 2 v2.3+ (PA7)";
 		case Gpio::ANALOG_MULTI_SWITCH_1_0:
 			return "Multi-Switch 1 Pos 0";
 		case Gpio::ANALOG_MULTI_SWITCH_1_1:

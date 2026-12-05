@@ -12,6 +12,11 @@ pins:
     class: analog_inputs
     ts_name: Vbatt sense (PA2)
 
+  # TPS on v1-v2.2, knock from v2.3
+  - id: [A3, EFI_ADC_3]
+    class: [switch_inputs, analog_inputs]
+    ts_name: TPS v1-v2.2 / Knock (PA3)
+
   - id: [A4, EFI_ADC_4]
     class: [switch_inputs, analog_inputs]
     ts_name: CLT (PA4)
@@ -20,13 +25,14 @@ pins:
     class: [switch_inputs, analog_inputs]
     ts_name: IAT (PA5)
 
+  # PA6 and PA7 are knock inputs on v2.1-v2.2 and not connected before v2.1
   - id: [A6, EFI_ADC_6]
     class: [switch_inputs, analog_inputs]
-    ts_name: TPS (PA6)
+    ts_name: TPS v2.3+ (PA6)
 
   - id: [A7, EFI_ADC_7]
     class: [switch_inputs, analog_inputs]
-    ts_name: Spare Analog 2 (PA7)
+    ts_name: Spare Analog 2 v2.3+ (PA7)
 
   # Digital switch inputs
   - id: [B0, EFI_ADC_8]
