@@ -369490,3 +369490,1005 @@
  #define TS_SIMULATE_CAN '>'
  #define TS_SIMULATE_CAN_char >
  #define TS_TEST_COMMAND 't'
+--- a/../../../generated/controllers/generated/signature_mazduino-compact.h
++++ b/../../../generated/controllers/generated/signature_mazduino-compact.h
+@@ -1,5 +1,5 @@
+ //
+ //
+ 
+-#define SIGNATURE_HASH 3769374390
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-compact.3769374390"
++#define SIGNATURE_HASH 1485907631
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-compact.1485907631"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-compact.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-compact.ini
+@@ -48,7 +48,7 @@
+ [TunerStudio]
+ 	queryCommand	= "S"
+ 	versionInfo	= "V"  ; firmware version for title bar.
+-	signature= "rusEFI master.2026.08.17.mazduino-compact.3769374390" ; signature is expected to be 7 or more characters.
++	signature= "rusEFI master.2026.08.17.mazduino-compact.1485907631" ; signature is expected to be 7 or more characters.
+ 
+ 	; TS will try to use legacy temp units in some cases, showing "deg F" on a CLT gauge that's actually deg C
+ 	useLegacyFTempUnits = false
+@@ -3526,8 +3526,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+@@ -12264,7 +12264,6 @@
+ 		field = "Force O2 sensor heating", forceO2Heating
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ ;		commandButton = "Update 2023 Firmware", cmd_wideband_firmare_update, { (canWbo1_type == 0 && wb1fwOutdated) || (canWbo2_type == 0 && wb2fwOutdated) }
+-		commandButton = "Update 2023 Firmware from file", cmd_wideband_firmare_update_file
+ 		field = ""
+ 		field = ""
+ 		field = ""
+@@ -14378,7 +14377,6 @@
+ 	dialog = canReWidebandLegacyTools, "Legacy 2023 (stock) firmware"
+ 		field = "!Please connect exactly one wideband controller before pressing this button!"
+ 		field = "!Please do not use if you already have 2025+ FW in your WBO"
+-		commandButton = "Update 2023 Firmware to 2026", cmd_wideband_firmare_update
+ 
+ 	readoutPanel = canReWidebandBuildDate, 4, { 1 }
+ 		readout = canReWidebandVersion, "Version", "", 150, 255, 159, 160, 162, 162, 0, 0
+@@ -14397,8 +14395,6 @@
+ 		field = "Sensor type", canReWidebandSensorType
+ 		commandButton = "Set sensor type", cmd_set_wideband_type_by_id
+ 		field = ""
+-		commandButton = "Update to 2026-01 Firmware", cmd_set_wideband_flash_by_id
+-		commandButton = "Flash FW from SD card", cmd_set_wideband_flash_by_id_file
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ 		field = "FW version and build date:"
+ 		panel = canReWidebandBuildDate
+@@ -14419,7 +14415,6 @@
+ 	dialog = canReWidebandTools, "rusEFI Wideband Tools"
+     topicHelp = "WidebandToolsHelp"
+ 		panel = canReWidebandNewTools
+-		panel = canReWidebandLegacyTools
+ 		panel = canReWidebandIndicators
+ 		panel = canReWidebandRemap1, Center, { canWbo1_type == 0 }
+ 		panel = canReWidebandRemap2, Center, { canWbo2_type == 0 }
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-compact.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-compact.h
+@@ -2007,7 +2007,7 @@
+ #define SentInput_NONE 0
+ #define show_tcu_gauges true
+ #define show_vvt_output_pin true
+-#define SIGNATURE_HASH 3769374390
++#define SIGNATURE_HASH 1485907631
+ #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
+@@ -2623,7 +2623,7 @@
+ #define ts_show_tunerstudio_port true
+ #define ts_show_turbo_sensors true
+ #define ts_show_twoWireBatchIgnition true
+-#define ts_show_update_wbo_2023_to_2026 true
++#define ts_show_update_wbo_2023_to_2026 false
+ #define ts_show_useNoiselessTriggerDecoder true
+ #define ts_show_useRunningMathForCranking true
+ #define ts_show_useSeparateVeForIdle true
+@@ -2649,7 +2649,8 @@
+ #define ts_show_wbo_canbus_index true
+ #define ts_show_wbo_canbus_set_index true
+ #define ts_show_wbo_canbus_set_type true
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-compact.3769374390"
++#define ts_show_wbo_firmware_update false
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-compact.1485907631"
+ #define TS_SIMULATE_CAN '>'
+ #define TS_SIMULATE_CAN_char >
+ #define TS_TEST_COMMAND 't'
+--- a/../../../generated/controllers/generated/signature_mazduino-compact-bigfuel.h
++++ b/../../../generated/controllers/generated/signature_mazduino-compact-bigfuel.h
+@@ -1,5 +1,5 @@
+ //
+ //
+ 
+-#define SIGNATURE_HASH 2264869629
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-compact-bigfuel.2264869629"
++#define SIGNATURE_HASH 1052908260
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-compact-bigfuel.1052908260"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-compact-bigfuel.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-compact-bigfuel.ini
+@@ -48,7 +48,7 @@
+ [TunerStudio]
+ 	queryCommand	= "S"
+ 	versionInfo	= "V"  ; firmware version for title bar.
+-	signature= "rusEFI master.2026.08.17.mazduino-compact-bigfuel.2264869629" ; signature is expected to be 7 or more characters.
++	signature= "rusEFI master.2026.08.17.mazduino-compact-bigfuel.1052908260" ; signature is expected to be 7 or more characters.
+ 
+ 	; TS will try to use legacy temp units in some cases, showing "deg F" on a CLT gauge that's actually deg C
+ 	useLegacyFTempUnits = false
+@@ -3526,8 +3526,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+@@ -12264,7 +12264,6 @@
+ 		field = "Force O2 sensor heating", forceO2Heating
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ ;		commandButton = "Update 2023 Firmware", cmd_wideband_firmare_update, { (canWbo1_type == 0 && wb1fwOutdated) || (canWbo2_type == 0 && wb2fwOutdated) }
+-		commandButton = "Update 2023 Firmware from file", cmd_wideband_firmare_update_file
+ 		field = ""
+ 		field = ""
+ 		field = ""
+@@ -14378,7 +14377,6 @@
+ 	dialog = canReWidebandLegacyTools, "Legacy 2023 (stock) firmware"
+ 		field = "!Please connect exactly one wideband controller before pressing this button!"
+ 		field = "!Please do not use if you already have 2025+ FW in your WBO"
+-		commandButton = "Update 2023 Firmware to 2026", cmd_wideband_firmare_update
+ 
+ 	readoutPanel = canReWidebandBuildDate, 4, { 1 }
+ 		readout = canReWidebandVersion, "Version", "", 150, 255, 159, 160, 162, 162, 0, 0
+@@ -14397,8 +14395,6 @@
+ 		field = "Sensor type", canReWidebandSensorType
+ 		commandButton = "Set sensor type", cmd_set_wideband_type_by_id
+ 		field = ""
+-		commandButton = "Update to 2026-01 Firmware", cmd_set_wideband_flash_by_id
+-		commandButton = "Flash FW from SD card", cmd_set_wideband_flash_by_id_file
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ 		field = "FW version and build date:"
+ 		panel = canReWidebandBuildDate
+@@ -14419,7 +14415,6 @@
+ 	dialog = canReWidebandTools, "rusEFI Wideband Tools"
+     topicHelp = "WidebandToolsHelp"
+ 		panel = canReWidebandNewTools
+-		panel = canReWidebandLegacyTools
+ 		panel = canReWidebandIndicators
+ 		panel = canReWidebandRemap1, Center, { canWbo1_type == 0 }
+ 		panel = canReWidebandRemap2, Center, { canWbo2_type == 0 }
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-compact-bigfuel.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-compact-bigfuel.h
+@@ -2007,7 +2007,7 @@
+ #define SentInput_NONE 0
+ #define show_tcu_gauges true
+ #define show_vvt_output_pin true
+-#define SIGNATURE_HASH 2264869629
++#define SIGNATURE_HASH 1052908260
+ #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
+@@ -2623,7 +2623,7 @@
+ #define ts_show_tunerstudio_port true
+ #define ts_show_turbo_sensors true
+ #define ts_show_twoWireBatchIgnition true
+-#define ts_show_update_wbo_2023_to_2026 true
++#define ts_show_update_wbo_2023_to_2026 false
+ #define ts_show_useNoiselessTriggerDecoder true
+ #define ts_show_useRunningMathForCranking true
+ #define ts_show_useSeparateVeForIdle true
+@@ -2649,7 +2649,8 @@
+ #define ts_show_wbo_canbus_index true
+ #define ts_show_wbo_canbus_set_index true
+ #define ts_show_wbo_canbus_set_type true
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-compact-bigfuel.2264869629"
++#define ts_show_wbo_firmware_update false
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-compact-bigfuel.1052908260"
+ #define TS_SIMULATE_CAN '>'
+ #define TS_SIMULATE_CAN_char >
+ #define TS_TEST_COMMAND 't'
+--- a/../../../generated/controllers/generated/signature_mazduino-core.h
++++ b/../../../generated/controllers/generated/signature_mazduino-core.h
+@@ -1,5 +1,5 @@
+ //
+ //
+ 
+-#define SIGNATURE_HASH 4215123743
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-core.4215123743"
++#define SIGNATURE_HASH 293423898
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-core.293423898"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-core.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-core.ini
+@@ -48,7 +48,7 @@
+ [TunerStudio]
+ 	queryCommand	= "S"
+ 	versionInfo	= "V"  ; firmware version for title bar.
+-	signature= "rusEFI master.2026.08.17.mazduino-core.4215123743" ; signature is expected to be 7 or more characters.
++	signature= "rusEFI master.2026.08.17.mazduino-core.293423898" ; signature is expected to be 7 or more characters.
+ 
+ 	; TS will try to use legacy temp units in some cases, showing "deg F" on a CLT gauge that's actually deg C
+ 	useLegacyFTempUnits = false
+@@ -3530,8 +3530,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	acrPin = "https://wiki.mazduino.com/mazduino-core/?highlight=class~outputs"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead.\nhttps://wiki.mazduino.com/mazduino-core/?highlight=class~outputs"
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+@@ -12377,7 +12377,6 @@
+ 		field = "Force O2 sensor heating", forceO2Heating
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ ;		commandButton = "Update 2023 Firmware", cmd_wideband_firmare_update, { (canWbo1_type == 0 && wb1fwOutdated) || (canWbo2_type == 0 && wb2fwOutdated) }
+-		commandButton = "Update 2023 Firmware from file", cmd_wideband_firmare_update_file
+ 		field = ""
+ 		field = ""
+ 		field = ""
+@@ -14494,7 +14493,6 @@
+ 	dialog = canReWidebandLegacyTools, "Legacy 2023 (stock) firmware"
+ 		field = "!Please connect exactly one wideband controller before pressing this button!"
+ 		field = "!Please do not use if you already have 2025+ FW in your WBO"
+-		commandButton = "Update 2023 Firmware to 2026", cmd_wideband_firmare_update
+ 
+ 	readoutPanel = canReWidebandBuildDate, 4, { 1 }
+ 		readout = canReWidebandVersion, "Version", "", 150, 255, 159, 160, 162, 162, 0, 0
+@@ -14513,8 +14511,6 @@
+ 		field = "Sensor type", canReWidebandSensorType
+ 		commandButton = "Set sensor type", cmd_set_wideband_type_by_id
+ 		field = ""
+-		commandButton = "Update to 2026-01 Firmware", cmd_set_wideband_flash_by_id
+-		commandButton = "Flash FW from SD card", cmd_set_wideband_flash_by_id_file
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ 		field = "FW version and build date:"
+ 		panel = canReWidebandBuildDate
+@@ -14535,7 +14531,6 @@
+ 	dialog = canReWidebandTools, "rusEFI Wideband Tools"
+     topicHelp = "WidebandToolsHelp"
+ 		panel = canReWidebandNewTools
+-		panel = canReWidebandLegacyTools
+ 		panel = canReWidebandIndicators
+ 		panel = canReWidebandRemap1, Center, { canWbo1_type == 0 }
+ 		panel = canReWidebandRemap2, Center, { canWbo2_type == 0 }
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-core.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-core.h
+@@ -2011,7 +2011,7 @@
+ #define SentInput_NONE 0
+ #define show_tcu_gauges true
+ #define show_vvt_output_pin true
+-#define SIGNATURE_HASH 4215123743
++#define SIGNATURE_HASH 293423898
+ #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
+@@ -2112,7 +2112,7 @@
+ #define TransmissionControllerMode_SimpleTransmissionController 1
+ #define TRIGGER_COMMENT "#"
+ #define trigger_config_s_size 12
+-#define TRIGGER_CRANK_BASED trigger_type == 2 || trigger_type == 5 || trigger_type == 10 || trigger_type == 12 || trigger_type == 20 || trigger_type == 21 || trigger_type == 26 || trigger_type == 27 || trigger_type == 32 || trigger_type == 33 || trigger_type == 38 || trigger_type == 44 || trigger_type == 45 || trigger_type == 46 || trigger_type == 53 || trigger_type == 55 || trigger_type == 57 || trigger_type == 58 || trigger_type == 61 || trigger_type == 62 || trigger_type == 68 || trigger_type == 70 || trigger_type == 71 || trigger_type == 72 || trigger_type == 74 || trigger_type == 75 || trigger_type == 76 || trigger_type == 77 || trigger_type == 84 || trigger_type == 87 || trigger_type == 92 || trigger_type == 93 || trigger_type == 94 || trigger_type == 96 || trigger_type == 98
++#define TRIGGER_CRANK_BASED trigger_type == 2 || trigger_type == 5 || trigger_type == 10 || trigger_type == 12 || trigger_type == 20 || trigger_type == 21 || trigger_type == 26 || trigger_type == 27 || trigger_type == 32 || trigger_type == 33 || trigger_type == 38 || trigger_type == 44 || trigger_type == 45 || trigger_type == 46 || trigger_type == 53 || trigger_type == 55 || trigger_type == 57 || trigger_type == 58 || trigger_type == 61 || trigger_type == 62 || trigger_type == 68 || trigger_type == 70 || trigger_type == 71 || trigger_type == 72 || trigger_type == 74 || trigger_type == 75 || trigger_type == 76 || trigger_type == 77 || trigger_type == 84 || trigger_type == 87 || trigger_type == 92 || trigger_type == 93 || trigger_type == 94 || trigger_type == 96 || trigger_type == 98 || trigger_type == 99 || trigger_type == 100 || trigger_type == 101
+ #define TRIGGER_CYCLE_DURATION "cycleDuration"
+ #define TRIGGER_GAP_FROM "gapFrom"
+ #define TRIGGER_GAP_TO "gapTo"
+@@ -2414,6 +2414,7 @@
+ #define ts_show_bank2_cam1 true
+ #define ts_show_bank2_cam2 true
+ #define ts_show_baroSettings true
++#define ts_show_boardCriticalErrorLedOff false
+ #define ts_show_brake_pedal_indicator true
+ #define ts_show_brake_pedal_pin true
+ #define ts_show_cam1 true
+@@ -2626,7 +2627,7 @@
+ #define ts_show_tunerstudio_port true
+ #define ts_show_turbo_sensors true
+ #define ts_show_twoWireBatchIgnition true
+-#define ts_show_update_wbo_2023_to_2026 true
++#define ts_show_update_wbo_2023_to_2026 false
+ #define ts_show_useNoiselessTriggerDecoder true
+ #define ts_show_useRunningMathForCranking true
+ #define ts_show_useSeparateVeForIdle true
+@@ -2652,7 +2653,8 @@
+ #define ts_show_wbo_canbus_index true
+ #define ts_show_wbo_canbus_set_index true
+ #define ts_show_wbo_canbus_set_type true
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-core.4215123743"
++#define ts_show_wbo_firmware_update false
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-core.293423898"
+ #define TS_SIMULATE_CAN '>'
+ #define TS_SIMULATE_CAN_char >
+ #define TS_TEST_COMMAND 't'
+--- a/../../../generated/controllers/generated/signature_mazduino-core-bigfuel.h
++++ b/../../../generated/controllers/generated/signature_mazduino-core-bigfuel.h
+@@ -1,5 +1,5 @@
+ //
+ //
+ 
+-#define SIGNATURE_HASH 3111783020
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-core-bigfuel.3111783020"
++#define SIGNATURE_HASH 3967316407
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-core-bigfuel.3967316407"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-core-bigfuel.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-core-bigfuel.ini
+@@ -48,7 +48,7 @@
+ [TunerStudio]
+ 	queryCommand	= "S"
+ 	versionInfo	= "V"  ; firmware version for title bar.
+-	signature= "rusEFI master.2026.08.17.mazduino-core-bigfuel.1557528408" ; signature is expected to be 7 or more characters.
++	signature= "rusEFI master.2026.08.17.mazduino-core-bigfuel.3967316407" ; signature is expected to be 7 or more characters.
+ 
+ 	; TS will try to use legacy temp units in some cases, showing "deg F" on a CLT gauge that's actually deg C
+ 	useLegacyFTempUnits = false
+@@ -3530,8 +3530,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	acrPin = "https://wiki.mazduino.com/mazduino-core/?highlight=class~outputs"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead.\nhttps://wiki.mazduino.com/mazduino-core/?highlight=class~outputs"
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+@@ -12377,7 +12377,6 @@
+ 		field = "Force O2 sensor heating", forceO2Heating
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ ;		commandButton = "Update 2023 Firmware", cmd_wideband_firmare_update, { (canWbo1_type == 0 && wb1fwOutdated) || (canWbo2_type == 0 && wb2fwOutdated) }
+-		commandButton = "Update 2023 Firmware from file", cmd_wideband_firmare_update_file
+ 		field = ""
+ 		field = ""
+ 		field = ""
+@@ -14494,7 +14493,6 @@
+ 	dialog = canReWidebandLegacyTools, "Legacy 2023 (stock) firmware"
+ 		field = "!Please connect exactly one wideband controller before pressing this button!"
+ 		field = "!Please do not use if you already have 2025+ FW in your WBO"
+-		commandButton = "Update 2023 Firmware to 2026", cmd_wideband_firmare_update
+ 
+ 	readoutPanel = canReWidebandBuildDate, 4, { 1 }
+ 		readout = canReWidebandVersion, "Version", "", 150, 255, 159, 160, 162, 162, 0, 0
+@@ -14513,8 +14511,6 @@
+ 		field = "Sensor type", canReWidebandSensorType
+ 		commandButton = "Set sensor type", cmd_set_wideband_type_by_id
+ 		field = ""
+-		commandButton = "Update to 2026-01 Firmware", cmd_set_wideband_flash_by_id
+-		commandButton = "Flash FW from SD card", cmd_set_wideband_flash_by_id_file
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ 		field = "FW version and build date:"
+ 		panel = canReWidebandBuildDate
+@@ -14535,7 +14531,6 @@
+ 	dialog = canReWidebandTools, "rusEFI Wideband Tools"
+     topicHelp = "WidebandToolsHelp"
+ 		panel = canReWidebandNewTools
+-		panel = canReWidebandLegacyTools
+ 		panel = canReWidebandIndicators
+ 		panel = canReWidebandRemap1, Center, { canWbo1_type == 0 }
+ 		panel = canReWidebandRemap2, Center, { canWbo2_type == 0 }
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-core-bigfuel.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-core-bigfuel.h
+@@ -2011,7 +2011,7 @@
+ #define SentInput_NONE 0
+ #define show_tcu_gauges true
+ #define show_vvt_output_pin true
+-#define SIGNATURE_HASH 3111783020
++#define SIGNATURE_HASH 3967316407
+ #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
+@@ -2112,7 +2112,7 @@
+ #define TransmissionControllerMode_SimpleTransmissionController 1
+ #define TRIGGER_COMMENT "#"
+ #define trigger_config_s_size 12
+-#define TRIGGER_CRANK_BASED trigger_type == 2 || trigger_type == 5 || trigger_type == 10 || trigger_type == 12 || trigger_type == 20 || trigger_type == 21 || trigger_type == 26 || trigger_type == 27 || trigger_type == 32 || trigger_type == 33 || trigger_type == 38 || trigger_type == 44 || trigger_type == 45 || trigger_type == 46 || trigger_type == 53 || trigger_type == 55 || trigger_type == 57 || trigger_type == 58 || trigger_type == 61 || trigger_type == 62 || trigger_type == 68 || trigger_type == 70 || trigger_type == 71 || trigger_type == 72 || trigger_type == 74 || trigger_type == 75 || trigger_type == 76 || trigger_type == 77 || trigger_type == 84 || trigger_type == 87 || trigger_type == 92 || trigger_type == 93 || trigger_type == 94 || trigger_type == 96 || trigger_type == 98
++#define TRIGGER_CRANK_BASED trigger_type == 2 || trigger_type == 5 || trigger_type == 10 || trigger_type == 12 || trigger_type == 20 || trigger_type == 21 || trigger_type == 26 || trigger_type == 27 || trigger_type == 32 || trigger_type == 33 || trigger_type == 38 || trigger_type == 44 || trigger_type == 45 || trigger_type == 46 || trigger_type == 53 || trigger_type == 55 || trigger_type == 57 || trigger_type == 58 || trigger_type == 61 || trigger_type == 62 || trigger_type == 68 || trigger_type == 70 || trigger_type == 71 || trigger_type == 72 || trigger_type == 74 || trigger_type == 75 || trigger_type == 76 || trigger_type == 77 || trigger_type == 84 || trigger_type == 87 || trigger_type == 92 || trigger_type == 93 || trigger_type == 94 || trigger_type == 96 || trigger_type == 98 || trigger_type == 99 || trigger_type == 100 || trigger_type == 101
+ #define TRIGGER_CYCLE_DURATION "cycleDuration"
+ #define TRIGGER_GAP_FROM "gapFrom"
+ #define TRIGGER_GAP_TO "gapTo"
+@@ -2414,6 +2414,7 @@
+ #define ts_show_bank2_cam1 true
+ #define ts_show_bank2_cam2 true
+ #define ts_show_baroSettings true
++#define ts_show_boardCriticalErrorLedOff false
+ #define ts_show_brake_pedal_indicator true
+ #define ts_show_brake_pedal_pin true
+ #define ts_show_cam1 true
+@@ -2626,7 +2627,7 @@
+ #define ts_show_tunerstudio_port true
+ #define ts_show_turbo_sensors true
+ #define ts_show_twoWireBatchIgnition true
+-#define ts_show_update_wbo_2023_to_2026 true
++#define ts_show_update_wbo_2023_to_2026 false
+ #define ts_show_useNoiselessTriggerDecoder true
+ #define ts_show_useRunningMathForCranking true
+ #define ts_show_useSeparateVeForIdle true
+@@ -2652,7 +2653,8 @@
+ #define ts_show_wbo_canbus_index true
+ #define ts_show_wbo_canbus_set_index true
+ #define ts_show_wbo_canbus_set_type true
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-core-bigfuel.3111783020"
++#define ts_show_wbo_firmware_update false
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-core-bigfuel.3967316407"
+ #define TS_SIMULATE_CAN '>'
+ #define TS_SIMULATE_CAN_char >
+ #define TS_TEST_COMMAND 't'
+--- a/../../../generated/controllers/generated/signature_mazduino-mega100.h
++++ b/../../../generated/controllers/generated/signature_mazduino-mega100.h
+@@ -1,5 +1,5 @@
+ //
+ //
+ 
+-#define SIGNATURE_HASH 2555892837
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mega100.2555892837"
++#define SIGNATURE_HASH 3277126747
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mega100.3277126747"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-mega100.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-mega100.ini
+@@ -48,7 +48,7 @@
+ [TunerStudio]
+ 	queryCommand	= "S"
+ 	versionInfo	= "V"  ; firmware version for title bar.
+-	signature= "rusEFI master.2026.08.17.mazduino-mega100.2555892837" ; signature is expected to be 7 or more characters.
++	signature= "rusEFI master.2026.08.17.mazduino-mega100.3277126747" ; signature is expected to be 7 or more characters.
+ 
+ 	; TS will try to use legacy temp units in some cases, showing "deg F" on a CLT gauge that's actually deg C
+ 	useLegacyFTempUnits = false
+@@ -3524,8 +3524,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+@@ -12348,7 +12348,6 @@
+ 		field = "Force O2 sensor heating", forceO2Heating
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ ;		commandButton = "Update 2023 Firmware", cmd_wideband_firmare_update, { (canWbo1_type == 0 && wb1fwOutdated) || (canWbo2_type == 0 && wb2fwOutdated) }
+-		commandButton = "Update 2023 Firmware from file", cmd_wideband_firmare_update_file
+ 		field = ""
+ 		field = ""
+ 		field = ""
+@@ -14472,7 +14471,6 @@
+ 	dialog = canReWidebandLegacyTools, "Legacy 2023 (stock) firmware"
+ 		field = "!Please connect exactly one wideband controller before pressing this button!"
+ 		field = "!Please do not use if you already have 2025+ FW in your WBO"
+-		commandButton = "Update 2023 Firmware to 2026", cmd_wideband_firmare_update
+ 
+ 	readoutPanel = canReWidebandBuildDate, 4, { 1 }
+ 		readout = canReWidebandVersion, "Version", "", 150, 255, 159, 160, 162, 162, 0, 0
+@@ -14491,8 +14489,6 @@
+ 		field = "Sensor type", canReWidebandSensorType
+ 		commandButton = "Set sensor type", cmd_set_wideband_type_by_id
+ 		field = ""
+-		commandButton = "Update to 2026-01 Firmware", cmd_set_wideband_flash_by_id
+-		commandButton = "Flash FW from SD card", cmd_set_wideband_flash_by_id_file
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ 		field = "FW version and build date:"
+ 		panel = canReWidebandBuildDate
+@@ -14513,7 +14509,6 @@
+ 	dialog = canReWidebandTools, "rusEFI Wideband Tools"
+     topicHelp = "WidebandToolsHelp"
+ 		panel = canReWidebandNewTools
+-		panel = canReWidebandLegacyTools
+ 		panel = canReWidebandIndicators
+ 		panel = canReWidebandRemap1, Center, { canWbo1_type == 0 }
+ 		panel = canReWidebandRemap2, Center, { canWbo2_type == 0 }
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-mega100.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-mega100.h
+@@ -2007,7 +2007,7 @@
+ #define SentInput_NONE 0
+ #define show_tcu_gauges true
+ #define show_vvt_output_pin true
+-#define SIGNATURE_HASH 2555892837
++#define SIGNATURE_HASH 3277126747
+ #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
+@@ -2622,7 +2622,7 @@
+ #define ts_show_tunerstudio_port true
+ #define ts_show_turbo_sensors true
+ #define ts_show_twoWireBatchIgnition true
+-#define ts_show_update_wbo_2023_to_2026 true
++#define ts_show_update_wbo_2023_to_2026 false
+ #define ts_show_useNoiselessTriggerDecoder true
+ #define ts_show_useRunningMathForCranking true
+ #define ts_show_useSeparateVeForIdle true
+@@ -2648,7 +2648,8 @@
+ #define ts_show_wbo_canbus_index true
+ #define ts_show_wbo_canbus_set_index true
+ #define ts_show_wbo_canbus_set_type true
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mega100.2555892837"
++#define ts_show_wbo_firmware_update false
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mega100.3277126747"
+ #define TS_SIMULATE_CAN '>'
+ #define TS_SIMULATE_CAN_char >
+ #define TS_TEST_COMMAND 't'
+--- a/../../../generated/controllers/generated/signature_mazduino-mega100-512.h
++++ b/../../../generated/controllers/generated/signature_mazduino-mega100-512.h
+@@ -1,5 +1,5 @@
+ //
+ //
+ 
+-#define SIGNATURE_HASH 4170796274
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mega100-512.4170796274"
++#define SIGNATURE_HASH 785175017
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mega100-512.785175017"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-mega100-512.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-mega100-512.ini
+@@ -48,7 +48,7 @@
+ [TunerStudio]
+ 	queryCommand	= "S"
+ 	versionInfo	= "V"  ; firmware version for title bar.
+-	signature= "rusEFI master.2026.08.17.mazduino-mega100-512.4170796274" ; signature is expected to be 7 or more characters.
++	signature= "rusEFI master.2026.08.17.mazduino-mega100-512.785175017" ; signature is expected to be 7 or more characters.
+ 
+ 	; TS will try to use legacy temp units in some cases, showing "deg F" on a CLT gauge that's actually deg C
+ 	useLegacyFTempUnits = false
+@@ -3524,8 +3524,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+@@ -12272,7 +12272,6 @@
+ 		field = "Force O2 sensor heating", forceO2Heating
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ ;		commandButton = "Update 2023 Firmware", cmd_wideband_firmare_update, { (canWbo1_type == 0 && wb1fwOutdated) || (canWbo2_type == 0 && wb2fwOutdated) }
+-		commandButton = "Update 2023 Firmware from file", cmd_wideband_firmare_update_file
+ 		field = ""
+ 		field = ""
+ 		field = ""
+@@ -14388,7 +14387,6 @@
+ 	dialog = canReWidebandLegacyTools, "Legacy 2023 (stock) firmware"
+ 		field = "!Please connect exactly one wideband controller before pressing this button!"
+ 		field = "!Please do not use if you already have 2025+ FW in your WBO"
+-		commandButton = "Update 2023 Firmware to 2026", cmd_wideband_firmare_update
+ 
+ 	readoutPanel = canReWidebandBuildDate, 4, { 1 }
+ 		readout = canReWidebandVersion, "Version", "", 150, 255, 159, 160, 162, 162, 0, 0
+@@ -14407,8 +14405,6 @@
+ 		field = "Sensor type", canReWidebandSensorType
+ 		commandButton = "Set sensor type", cmd_set_wideband_type_by_id
+ 		field = ""
+-		commandButton = "Update to 2026-01 Firmware", cmd_set_wideband_flash_by_id
+-		commandButton = "Flash FW from SD card", cmd_set_wideband_flash_by_id_file
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ 		field = "FW version and build date:"
+ 		panel = canReWidebandBuildDate
+@@ -14429,7 +14425,6 @@
+ 	dialog = canReWidebandTools, "rusEFI Wideband Tools"
+     topicHelp = "WidebandToolsHelp"
+ 		panel = canReWidebandNewTools
+-		panel = canReWidebandLegacyTools
+ 		panel = canReWidebandIndicators
+ 		panel = canReWidebandRemap1, Center, { canWbo1_type == 0 }
+ 		panel = canReWidebandRemap2, Center, { canWbo2_type == 0 }
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-mega100-512.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-mega100-512.h
+@@ -2007,7 +2007,7 @@
+ #define SentInput_NONE 0
+ #define show_tcu_gauges false
+ #define show_vvt_output_pin true
+-#define SIGNATURE_HASH 4170796274
++#define SIGNATURE_HASH 785175017
+ #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
+@@ -2622,7 +2622,7 @@
+ #define ts_show_tunerstudio_port true
+ #define ts_show_turbo_sensors true
+ #define ts_show_twoWireBatchIgnition true
+-#define ts_show_update_wbo_2023_to_2026 true
++#define ts_show_update_wbo_2023_to_2026 false
+ #define ts_show_useNoiselessTriggerDecoder true
+ #define ts_show_useRunningMathForCranking true
+ #define ts_show_useSeparateVeForIdle true
+@@ -2649,7 +2649,8 @@
+ #define ts_show_wbo_canbus_index true
+ #define ts_show_wbo_canbus_set_index true
+ #define ts_show_wbo_canbus_set_type true
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mega100-512.4170796274"
++#define ts_show_wbo_firmware_update false
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mega100-512.785175017"
+ #define TS_SIMULATE_CAN '>'
+ #define TS_SIMULATE_CAN_char >
+ #define TS_TEST_COMMAND 't'
+--- a/../../../generated/controllers/generated/signature_mazduino-mini6ch.h
++++ b/../../../generated/controllers/generated/signature_mazduino-mini6ch.h
+@@ -1,5 +1,5 @@
+ //
+ //
+ 
+-#define SIGNATURE_HASH 1155434936
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mini6ch.1155434936"
++#define SIGNATURE_HASH 516140982
++#define TS_SIGNATURE "rusEFI master.2026.09.23.mazduino-mini6ch.516140982"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-mini6ch.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-mini6ch.ini
+@@ -48,7 +48,7 @@
+ [TunerStudio]
+ 	queryCommand	= "S"
+ 	versionInfo	= "V"  ; firmware version for title bar.
+-	signature= "rusEFI master.2026.09.23.mazduino-mini6ch.2111154488" ; signature is expected to be 7 or more characters.
++	signature= "rusEFI master.2026.09.23.mazduino-mini6ch.516140982" ; signature is expected to be 7 or more characters.
+ 
+ 	; TS will try to use legacy temp units in some cases, showing "deg F" on a CLT gauge that's actually deg C
+ 	useLegacyFTempUnits = false
+@@ -3525,8 +3525,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+@@ -12321,7 +12321,6 @@
+ 		field = "Force O2 sensor heating", forceO2Heating
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ ;		commandButton = "Update 2023 Firmware", cmd_wideband_firmare_update, { (canWbo1_type == 0 && wb1fwOutdated) || (canWbo2_type == 0 && wb2fwOutdated) }
+-		commandButton = "Update 2023 Firmware from file", cmd_wideband_firmare_update_file
+ 		field = ""
+ 		field = ""
+ 		field = ""
+@@ -14444,7 +14443,6 @@
+ 	dialog = canReWidebandLegacyTools, "Legacy 2023 (stock) firmware"
+ 		field = "!Please connect exactly one wideband controller before pressing this button!"
+ 		field = "!Please do not use if you already have 2025+ FW in your WBO"
+-		commandButton = "Update 2023 Firmware to 2026", cmd_wideband_firmare_update
+ 
+ 	readoutPanel = canReWidebandBuildDate, 4, { 1 }
+ 		readout = canReWidebandVersion, "Version", "", 150, 255, 159, 160, 162, 162, 0, 0
+@@ -14463,8 +14461,6 @@
+ 		field = "Sensor type", canReWidebandSensorType
+ 		commandButton = "Set sensor type", cmd_set_wideband_type_by_id
+ 		field = ""
+-		commandButton = "Update to 2026-01 Firmware", cmd_set_wideband_flash_by_id
+-		commandButton = "Flash FW from SD card", cmd_set_wideband_flash_by_id_file
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ 		field = "FW version and build date:"
+ 		panel = canReWidebandBuildDate
+@@ -14485,7 +14481,6 @@
+ 	dialog = canReWidebandTools, "rusEFI Wideband Tools"
+     topicHelp = "WidebandToolsHelp"
+ 		panel = canReWidebandNewTools
+-		panel = canReWidebandLegacyTools
+ 		panel = canReWidebandIndicators
+ 		panel = canReWidebandRemap1, Center, { canWbo1_type == 0 }
+ 		panel = canReWidebandRemap2, Center, { canWbo2_type == 0 }
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-mini6ch.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-mini6ch.h
+@@ -2009,7 +2009,7 @@
+ #define SentInput_NONE 0
+ #define show_tcu_gauges true
+ #define show_vvt_output_pin true
+-#define SIGNATURE_HASH 1155434936
++#define SIGNATURE_HASH 516140982
+ #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
+@@ -2110,7 +2110,7 @@
+ #define TransmissionControllerMode_SimpleTransmissionController 1
+ #define TRIGGER_COMMENT "#"
+ #define trigger_config_s_size 12
+-#define TRIGGER_CRANK_BASED trigger_type == 2 || trigger_type == 5 || trigger_type == 10 || trigger_type == 12 || trigger_type == 20 || trigger_type == 21 || trigger_type == 26 || trigger_type == 27 || trigger_type == 32 || trigger_type == 33 || trigger_type == 38 || trigger_type == 44 || trigger_type == 45 || trigger_type == 46 || trigger_type == 53 || trigger_type == 55 || trigger_type == 57 || trigger_type == 58 || trigger_type == 61 || trigger_type == 62 || trigger_type == 68 || trigger_type == 70 || trigger_type == 71 || trigger_type == 72 || trigger_type == 74 || trigger_type == 75 || trigger_type == 76 || trigger_type == 77 || trigger_type == 84 || trigger_type == 87 || trigger_type == 92 || trigger_type == 93 || trigger_type == 94 || trigger_type == 96 || trigger_type == 98
++#define TRIGGER_CRANK_BASED trigger_type == 2 || trigger_type == 5 || trigger_type == 10 || trigger_type == 12 || trigger_type == 20 || trigger_type == 21 || trigger_type == 26 || trigger_type == 27 || trigger_type == 32 || trigger_type == 33 || trigger_type == 38 || trigger_type == 44 || trigger_type == 45 || trigger_type == 46 || trigger_type == 53 || trigger_type == 55 || trigger_type == 57 || trigger_type == 58 || trigger_type == 61 || trigger_type == 62 || trigger_type == 68 || trigger_type == 70 || trigger_type == 71 || trigger_type == 72 || trigger_type == 74 || trigger_type == 75 || trigger_type == 76 || trigger_type == 77 || trigger_type == 84 || trigger_type == 87 || trigger_type == 92 || trigger_type == 93 || trigger_type == 94 || trigger_type == 96 || trigger_type == 98 || trigger_type == 99 || trigger_type == 100 || trigger_type == 101
+ #define TRIGGER_CYCLE_DURATION "cycleDuration"
+ #define TRIGGER_GAP_FROM "gapFrom"
+ #define TRIGGER_GAP_TO "gapTo"
+@@ -2625,7 +2625,7 @@
+ #define ts_show_tunerstudio_port true
+ #define ts_show_turbo_sensors true
+ #define ts_show_twoWireBatchIgnition true
+-#define ts_show_update_wbo_2023_to_2026 true
++#define ts_show_update_wbo_2023_to_2026 false
+ #define ts_show_useNoiselessTriggerDecoder true
+ #define ts_show_useRunningMathForCranking true
+ #define ts_show_useSeparateVeForIdle true
+@@ -2651,7 +2651,8 @@
+ #define ts_show_wbo_canbus_index true
+ #define ts_show_wbo_canbus_set_index true
+ #define ts_show_wbo_canbus_set_type true
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mini6ch.1155434936"
++#define ts_show_wbo_firmware_update false
++#define TS_SIGNATURE "rusEFI master.2026.09.23.mazduino-mini6ch.516140982"
+ #define TS_SIMULATE_CAN '>'
+ #define TS_SIMULATE_CAN_char >
+ #define TS_TEST_COMMAND 't'
+--- a/../../../generated/controllers/generated/signature_mazduino-mini6ch-bigfuel.h
++++ b/../../../generated/controllers/generated/signature_mazduino-mini6ch-bigfuel.h
+@@ -1,5 +1,5 @@
+ //
+ //
+ 
+-#define SIGNATURE_HASH 2007617183
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mini6ch-bigfuel.2007617183"
++#define SIGNATURE_HASH 1322212963
++#define TS_SIGNATURE "rusEFI master.2026.09.23.mazduino-mini6ch-bigfuel.1322212963"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-mini6ch-bigfuel.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-mini6ch-bigfuel.ini
+@@ -48,7 +48,7 @@
+ [TunerStudio]
+ 	queryCommand	= "S"
+ 	versionInfo	= "V"  ; firmware version for title bar.
+-	signature= "rusEFI master.2026.09.23.mazduino-mini6ch-bigfuel.769218797" ; signature is expected to be 7 or more characters.
++	signature= "rusEFI master.2026.09.23.mazduino-mini6ch-bigfuel.1322212963" ; signature is expected to be 7 or more characters.
+ 
+ 	; TS will try to use legacy temp units in some cases, showing "deg F" on a CLT gauge that's actually deg C
+ 	useLegacyFTempUnits = false
+@@ -3525,8 +3525,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+@@ -12321,7 +12321,6 @@
+ 		field = "Force O2 sensor heating", forceO2Heating
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ ;		commandButton = "Update 2023 Firmware", cmd_wideband_firmare_update, { (canWbo1_type == 0 && wb1fwOutdated) || (canWbo2_type == 0 && wb2fwOutdated) }
+-		commandButton = "Update 2023 Firmware from file", cmd_wideband_firmare_update_file
+ 		field = ""
+ 		field = ""
+ 		field = ""
+@@ -14444,7 +14443,6 @@
+ 	dialog = canReWidebandLegacyTools, "Legacy 2023 (stock) firmware"
+ 		field = "!Please connect exactly one wideband controller before pressing this button!"
+ 		field = "!Please do not use if you already have 2025+ FW in your WBO"
+-		commandButton = "Update 2023 Firmware to 2026", cmd_wideband_firmare_update
+ 
+ 	readoutPanel = canReWidebandBuildDate, 4, { 1 }
+ 		readout = canReWidebandVersion, "Version", "", 150, 255, 159, 160, 162, 162, 0, 0
+@@ -14463,8 +14461,6 @@
+ 		field = "Sensor type", canReWidebandSensorType
+ 		commandButton = "Set sensor type", cmd_set_wideband_type_by_id
+ 		field = ""
+-		commandButton = "Update to 2026-01 Firmware", cmd_set_wideband_flash_by_id
+-		commandButton = "Flash FW from SD card", cmd_set_wideband_flash_by_id_file
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ 		field = "FW version and build date:"
+ 		panel = canReWidebandBuildDate
+@@ -14485,7 +14481,6 @@
+ 	dialog = canReWidebandTools, "rusEFI Wideband Tools"
+     topicHelp = "WidebandToolsHelp"
+ 		panel = canReWidebandNewTools
+-		panel = canReWidebandLegacyTools
+ 		panel = canReWidebandIndicators
+ 		panel = canReWidebandRemap1, Center, { canWbo1_type == 0 }
+ 		panel = canReWidebandRemap2, Center, { canWbo2_type == 0 }
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-mini6ch-bigfuel.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-mini6ch-bigfuel.h
+@@ -2009,7 +2009,7 @@
+ #define SentInput_NONE 0
+ #define show_tcu_gauges true
+ #define show_vvt_output_pin true
+-#define SIGNATURE_HASH 2007617183
++#define SIGNATURE_HASH 1322212963
+ #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
+@@ -2110,7 +2110,7 @@
+ #define TransmissionControllerMode_SimpleTransmissionController 1
+ #define TRIGGER_COMMENT "#"
+ #define trigger_config_s_size 12
+-#define TRIGGER_CRANK_BASED trigger_type == 2 || trigger_type == 5 || trigger_type == 10 || trigger_type == 12 || trigger_type == 20 || trigger_type == 21 || trigger_type == 26 || trigger_type == 27 || trigger_type == 32 || trigger_type == 33 || trigger_type == 38 || trigger_type == 44 || trigger_type == 45 || trigger_type == 46 || trigger_type == 53 || trigger_type == 55 || trigger_type == 57 || trigger_type == 58 || trigger_type == 61 || trigger_type == 62 || trigger_type == 68 || trigger_type == 70 || trigger_type == 71 || trigger_type == 72 || trigger_type == 74 || trigger_type == 75 || trigger_type == 76 || trigger_type == 77 || trigger_type == 84 || trigger_type == 87 || trigger_type == 92 || trigger_type == 93 || trigger_type == 94 || trigger_type == 96 || trigger_type == 98
++#define TRIGGER_CRANK_BASED trigger_type == 2 || trigger_type == 5 || trigger_type == 10 || trigger_type == 12 || trigger_type == 20 || trigger_type == 21 || trigger_type == 26 || trigger_type == 27 || trigger_type == 32 || trigger_type == 33 || trigger_type == 38 || trigger_type == 44 || trigger_type == 45 || trigger_type == 46 || trigger_type == 53 || trigger_type == 55 || trigger_type == 57 || trigger_type == 58 || trigger_type == 61 || trigger_type == 62 || trigger_type == 68 || trigger_type == 70 || trigger_type == 71 || trigger_type == 72 || trigger_type == 74 || trigger_type == 75 || trigger_type == 76 || trigger_type == 77 || trigger_type == 84 || trigger_type == 87 || trigger_type == 92 || trigger_type == 93 || trigger_type == 94 || trigger_type == 96 || trigger_type == 98 || trigger_type == 99 || trigger_type == 100 || trigger_type == 101
+ #define TRIGGER_CYCLE_DURATION "cycleDuration"
+ #define TRIGGER_GAP_FROM "gapFrom"
+ #define TRIGGER_GAP_TO "gapTo"
+@@ -2625,7 +2625,7 @@
+ #define ts_show_tunerstudio_port true
+ #define ts_show_turbo_sensors true
+ #define ts_show_twoWireBatchIgnition true
+-#define ts_show_update_wbo_2023_to_2026 true
++#define ts_show_update_wbo_2023_to_2026 false
+ #define ts_show_useNoiselessTriggerDecoder true
+ #define ts_show_useRunningMathForCranking true
+ #define ts_show_useSeparateVeForIdle true
+@@ -2651,7 +2651,8 @@
+ #define ts_show_wbo_canbus_index true
+ #define ts_show_wbo_canbus_set_index true
+ #define ts_show_wbo_canbus_set_type true
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mini6ch-bigfuel.2007617183"
++#define ts_show_wbo_firmware_update false
++#define TS_SIGNATURE "rusEFI master.2026.09.23.mazduino-mini6ch-bigfuel.1322212963"
+ #define TS_SIMULATE_CAN '>'
+ #define TS_SIMULATE_CAN_char >
+ #define TS_TEST_COMMAND 't'
+--- a/../../../generated/controllers/generated/signature_mazduino-lite-bigfuel.h
++++ b/../../../generated/controllers/generated/signature_mazduino-lite-bigfuel.h
+@@ -1,5 +1,5 @@
+ //
+ //
+ 
+-#define SIGNATURE_HASH 2928485393
+-#define TS_SIGNATURE "rusEFI master.2026.09.08.mazduino-lite-bigfuel.2928485393"
++#define SIGNATURE_HASH 1561846397
++#define TS_SIGNATURE "rusEFI master.2026.09.08.mazduino-lite-bigfuel.1561846397"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-lite-bigfuel.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-lite-bigfuel.ini
+@@ -48,7 +48,7 @@
+ [TunerStudio]
+ 	queryCommand	= "S"
+ 	versionInfo	= "V"  ; firmware version for title bar.
+-	signature= "rusEFI master.2026.09.08.mazduino-lite-bigfuel.2928485393" ; signature is expected to be 7 or more characters.
++	signature= "rusEFI master.2026.09.08.mazduino-lite-bigfuel.1561846397" ; signature is expected to be 7 or more characters.
+ 
+ 	; TS will try to use legacy temp units in some cases, showing "deg F" on a CLT gauge that's actually deg C
+ 	useLegacyFTempUnits = false
+@@ -3524,8 +3524,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+@@ -12208,7 +12208,6 @@
+ 		field = "Force O2 sensor heating", forceO2Heating
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ ;		commandButton = "Update 2023 Firmware", cmd_wideband_firmare_update, { (canWbo1_type == 0 && wb1fwOutdated) || (canWbo2_type == 0 && wb2fwOutdated) }
+-		commandButton = "Update 2023 Firmware from file", cmd_wideband_firmare_update_file
+ 		field = ""
+ 		field = ""
+ 		field = ""
+@@ -14314,7 +14313,6 @@
+ 	dialog = canReWidebandLegacyTools, "Legacy 2023 (stock) firmware"
+ 		field = "!Please connect exactly one wideband controller before pressing this button!"
+ 		field = "!Please do not use if you already have 2025+ FW in your WBO"
+-		commandButton = "Update 2023 Firmware to 2026", cmd_wideband_firmare_update
+ 
+ 	readoutPanel = canReWidebandBuildDate, 4, { 1 }
+ 		readout = canReWidebandVersion, "Version", "", 150, 255, 159, 160, 162, 162, 0, 0
+@@ -14333,8 +14331,6 @@
+ 		field = "Sensor type", canReWidebandSensorType
+ 		commandButton = "Set sensor type", cmd_set_wideband_type_by_id
+ 		field = ""
+-		commandButton = "Update to 2026-01 Firmware", cmd_set_wideband_flash_by_id
+-		commandButton = "Flash FW from SD card", cmd_set_wideband_flash_by_id_file
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ 		field = "FW version and build date:"
+ 		panel = canReWidebandBuildDate
+@@ -14355,7 +14351,6 @@
+ 	dialog = canReWidebandTools, "rusEFI Wideband Tools"
+     topicHelp = "WidebandToolsHelp"
+ 		panel = canReWidebandNewTools
+-		panel = canReWidebandLegacyTools
+ 		panel = canReWidebandIndicators
+ 		panel = canReWidebandRemap1, Center, { canWbo1_type == 0 }
+ 		panel = canReWidebandRemap2, Center, { canWbo2_type == 0 }
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-lite-bigfuel.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-lite-bigfuel.h
+@@ -2009,7 +2009,7 @@
+ #define SentInput_NONE 0
+ #define show_tcu_gauges true
+ #define show_vvt_output_pin true
+-#define SIGNATURE_HASH 2928485393
++#define SIGNATURE_HASH 1561846397
+ #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
+@@ -2625,7 +2625,7 @@
+ #define ts_show_tunerstudio_port true
+ #define ts_show_turbo_sensors true
+ #define ts_show_twoWireBatchIgnition true
+-#define ts_show_update_wbo_2023_to_2026 true
++#define ts_show_update_wbo_2023_to_2026 false
+ #define ts_show_useNoiselessTriggerDecoder true
+ #define ts_show_useRunningMathForCranking true
+ #define ts_show_useSeparateVeForIdle true
+@@ -2651,7 +2651,8 @@
+ #define ts_show_wbo_canbus_index true
+ #define ts_show_wbo_canbus_set_index true
+ #define ts_show_wbo_canbus_set_type true
+-#define TS_SIGNATURE "rusEFI master.2026.09.08.mazduino-lite-bigfuel.2928485393"
++#define ts_show_wbo_firmware_update false
++#define TS_SIGNATURE "rusEFI master.2026.09.08.mazduino-lite-bigfuel.1561846397"
+ #define TS_SIMULATE_CAN '>'
+ #define TS_SIMULATE_CAN_char >
+ #define TS_TEST_COMMAND 't'
+--- a/../../../generated/controllers/generated/signature_mazduino-lite.h
++++ b/../../../generated/controllers/generated/signature_mazduino-lite.h
+@@ -1,5 +1,5 @@
+ //
+ //
+ 
+-#define SIGNATURE_HASH 503246305
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-lite.503246305"
++#define SIGNATURE_HASH 3999542157
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-lite.3999542157"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-lite.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-lite.ini
+@@ -48,7 +48,7 @@
+ [TunerStudio]
+ 	queryCommand	= "S"
+ 	versionInfo	= "V"  ; firmware version for title bar.
+-	signature= "rusEFI master.2026.08.17.mazduino-lite.503246305" ; signature is expected to be 7 or more characters.
++	signature= "rusEFI master.2026.08.17.mazduino-lite.3999542157" ; signature is expected to be 7 or more characters.
+ 
+ 	; TS will try to use legacy temp units in some cases, showing "deg F" on a CLT gauge that's actually deg C
+ 	useLegacyFTempUnits = false
+@@ -3524,8 +3524,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+@@ -12208,7 +12208,6 @@
+ 		field = "Force O2 sensor heating", forceO2Heating
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ ;		commandButton = "Update 2023 Firmware", cmd_wideband_firmare_update, { (canWbo1_type == 0 && wb1fwOutdated) || (canWbo2_type == 0 && wb2fwOutdated) }
+-		commandButton = "Update 2023 Firmware from file", cmd_wideband_firmare_update_file
+ 		field = ""
+ 		field = ""
+ 		field = ""
+@@ -14314,7 +14313,6 @@
+ 	dialog = canReWidebandLegacyTools, "Legacy 2023 (stock) firmware"
+ 		field = "!Please connect exactly one wideband controller before pressing this button!"
+ 		field = "!Please do not use if you already have 2025+ FW in your WBO"
+-		commandButton = "Update 2023 Firmware to 2026", cmd_wideband_firmare_update
+ 
+ 	readoutPanel = canReWidebandBuildDate, 4, { 1 }
+ 		readout = canReWidebandVersion, "Version", "", 150, 255, 159, 160, 162, 162, 0, 0
+@@ -14333,8 +14331,6 @@
+ 		field = "Sensor type", canReWidebandSensorType
+ 		commandButton = "Set sensor type", cmd_set_wideband_type_by_id
+ 		field = ""
+-		commandButton = "Update to 2026-01 Firmware", cmd_set_wideband_flash_by_id
+-		commandButton = "Flash FW from SD card", cmd_set_wideband_flash_by_id_file
+ 		commandButton = "Restart all WBO", cmd_restart_widebands
+ 		field = "FW version and build date:"
+ 		panel = canReWidebandBuildDate
+@@ -14355,7 +14351,6 @@
+ 	dialog = canReWidebandTools, "rusEFI Wideband Tools"
+     topicHelp = "WidebandToolsHelp"
+ 		panel = canReWidebandNewTools
+-		panel = canReWidebandLegacyTools
+ 		panel = canReWidebandIndicators
+ 		panel = canReWidebandRemap1, Center, { canWbo1_type == 0 }
+ 		panel = canReWidebandRemap2, Center, { canWbo2_type == 0 }
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-lite.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-lite.h
+@@ -2009,7 +2009,7 @@
+ #define SentInput_NONE 0
+ #define show_tcu_gauges true
+ #define show_vvt_output_pin true
+-#define SIGNATURE_HASH 503246305
++#define SIGNATURE_HASH 3999542157
+ #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
+@@ -2625,7 +2625,7 @@
+ #define ts_show_tunerstudio_port true
+ #define ts_show_turbo_sensors true
+ #define ts_show_twoWireBatchIgnition true
+-#define ts_show_update_wbo_2023_to_2026 true
++#define ts_show_update_wbo_2023_to_2026 false
+ #define ts_show_useNoiselessTriggerDecoder true
+ #define ts_show_useRunningMathForCranking true
+ #define ts_show_useSeparateVeForIdle true
+@@ -2651,7 +2651,8 @@
+ #define ts_show_wbo_canbus_index true
+ #define ts_show_wbo_canbus_set_index true
+ #define ts_show_wbo_canbus_set_type true
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-lite.503246305"
++#define ts_show_wbo_firmware_update false
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-lite.3999542157"
+ #define TS_SIMULATE_CAN '>'
+ #define TS_SIMULATE_CAN_char >
+ #define TS_TEST_COMMAND 't'

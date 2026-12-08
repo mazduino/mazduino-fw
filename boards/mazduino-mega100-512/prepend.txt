@@ -64,6 +64,9 @@
 #define ts_show_wbo_canbus_set_type true
 #define ts_show_wbo_canbus_set_index true
 #define ts_show_wbo_canbus_index true
+! EFI_WIDEBAND_FIRMWARE_UPDATE is FALSE (board.mk), and the stock WBO image does not fit the Mazduino WBO, so hide the update buttons
+#define ts_show_update_wbo_2023_to_2026 false
+#define ts_show_wbo_firmware_update false
 #define ts_show_cylinder_2 true
 #define ts_show_cylinder_3 true
 #define ts_show_cylinder_4 true
