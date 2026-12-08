@@ -97,6 +97,11 @@ static void detectBoardRevision() {
 }
 #endif // EFI_PROD_CODE
 
+// Only v1.3E wires PC1 to the crank VR1 trace (trigger_scope_config.h)
+bool boardHasTriggerScope() {
+    return boardRevisionId == BOARD_ID_MINI6CH_V13E;
+}
+
 Gpio getCommsLedPin() { return config->communityCommsLedPin; }
 Gpio getRunningLedPin() { return Gpio::Unassigned; }
 Gpio getWarningLedPin() { return Gpio::Unassigned; }
@@ -114,8 +119,19 @@ static void setupEtb() {
     engineConfiguration->etbFunctions[1] = DC_None;
 }
 
+// The critical error LED (PB4) is claimed before the configuration is loaded. v1.4 has the boost
+// output on PB4, so a tune can release it here, before the output pins are set up.
+static void customBoardInitHardware() {
+    if (config->boardCriticalErrorLedOff) {
+        disableCriticalErrorLed();
+    }
+}
+
 static void customBoardDefaultConfiguration() {
+    // Status LEDs from v1.3C: PB4 critical error (board.mk), PB6 trigger error, PB7 comms.
+    // v1.0 to v1.3B only have PB7. v1.4 uses PB4 for boost and PB6 for VVT instead.
     config->communityCommsLedPin = Gpio::B7;
+    engineConfiguration->triggerErrorPin = Gpio::B6;
 
     // Trigger inputs
     engineConfiguration->triggerInputPins[0] = Gpio::D3;   // CKP
@@ -204,6 +220,7 @@ void setup_custom_board_overrides() {
 #if EFI_PROD_CODE
     // Before the configuration is loaded, so the board defaults on a blank flash already know the revision
     custom_board_InitHardwareEarly = detectBoardRevision;
+    custom_board_InitHardware = customBoardInitHardware;
 #endif
     custom_board_DefaultConfiguration = customBoardDefaultConfiguration;
 }

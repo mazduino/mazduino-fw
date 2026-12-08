@@ -368836,3 +368836,657 @@
  	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
  	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
  	canSleepPeriodMs = "CANbus thread period in ms"
+--- a/../../../generated/controllers/generated/signature_mazduino-mini6ch.h
++++ b/../../../generated/controllers/generated/signature_mazduino-mini6ch.h
+@@ -1,5 +1,5 @@
+ //
+ //
+ 
+-#define SIGNATURE_HASH 3275081668
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mini6ch.3275081668"
++#define SIGNATURE_HASH 2111154488
++#define TS_SIGNATURE "rusEFI master.2026.09.23.mazduino-mini6ch.2111154488"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-mini6ch.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-mini6ch.ini
+@@ -48,7 +48,7 @@
+ [TunerStudio]
+ 	queryCommand	= "S"
+ 	versionInfo	= "V"  ; firmware version for title bar.
+-	signature= "rusEFI master.2026.09.23.mazduino-mini6ch.1278841731" ; signature is expected to be 7 or more characters.
++	signature= "rusEFI master.2026.09.23.mazduino-mini6ch.2111154488" ; signature is expected to be 7 or more characters.
+ 
+ 	; TS will try to use legacy temp units in some cases, showing "deg F" on a CLT gauge that's actually deg C
+ 	useLegacyFTempUnits = false
+@@ -102,7 +102,7 @@
+ 	;  name					= scalar, type, offset,			units,	scale, translate,	lo,		hi, digits
+ #define gpio_list="NONE", "INVALID", "PA0", "PA1", "PA2", "PA3", "PA4", "PA5", "PA6", "PA7", "PA8", "PA9", "PA10", "PA11", "PA12", "PA13", "PA14", "PA15", "PB0", "PB1", "PB2", "PB3", "PB4", "PB5", "PB6", "PB7", "PB8", "PB9", "PB10", "PB11", "PB12", "PB13", "PB14", "PB15", "PC0", "PC1", "PC2", "PC3", "PC4", "PC5", "PC6", "PC7", "PC8", "PC9", "PC10", "PC11", "PC12", "PC13", "PC14", "PC15", "PD0", "PD1", "PD2", "PD3", "PD4", "PD5", "PD6", "PD7", "PD8", "PD9", "PD10", "PD11", "PD12", "PD13", "PD14", "PD15", "PE0", "PE1", "PE2", "PE3", "PE4", "PE5", "PE6", "PE7", "PE8", "PE9", "PE10", "PE11", "PE12", "PE13", "PE14", "PE15", "PF0", "PF1", "PF2", "PF3", "PF4", "PF5", "PF6", "PF7", "PF8", "PF9", "PF10", "PF11", "PF12", "PF13", "PF14", "PF15", "PG0", "PG1", "PG2", "PG3", "PG4", "PG5", "PG6", "PG7", "PG8", "PG9", "PG10", "PG11", "PG12", "PG13", "PG14", "PG15", "PH0", "PH1", "PH2", "PH3", "PH4", "PH5", "PH6", "PH7", "PH8", "PH9", "PH10", "PH11", "PH12", "PH13", "PH14", "PH15", "PI0", "PI1", "PI2", "PI3", "PI4", "PI5", "PI6", "PI7", "PI8", "PI9", "PI10", "PI11", "PI12", "PI13", "PI14", "PI15", "PJ0", "PJ1", "PJ2", "PJ3", "PJ4", "PJ5", "PJ6", "PJ7", "PJ8", "PJ9", "PJ10", "PJ11", "PJ12", "PJ13", "PJ14", "PJ15", "PK0", "PK1", "PK2", "PK3", "PK4", "PK5", "PK6", "PK7", "PK8", "PK9", "PK10", "PK11", "PK12", "PK13", "PK14", "PK15"
+ #define switch_input_pin_e_list="NONE","INVALID","MAP (PA0)","AFR / TPS2 v1.3 (PA1)","Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)","TPS v1.0-v1.3B / Knock (PA3)","CLT (PA4)","IAT (PA5)","TPS v1.3C+ (PA6)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","Spare Analog 1 (PB0)","Spare Analog 2 (PB1)","INVALID","INVALID","INVALID","AC Switch (PB5)","INVALID","INVALID","INVALID","INVALID","Clutch v1.0-v1.2 (PB10)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","Pin 8 (PC13)","INVALID","INVALID","INVALID","INVALID","INVALID","CKP (PD3)","CMP (PD4)","INVALID","INVALID","VSS (PD7)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","Clutch (PE12)","Launch v1.0-v1.3 (PE13)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","CAN Switch 1","CAN Switch 2","CAN Switch 3","CAN Switch 4","CAN Switch 5","CAN Switch 6","CAN Switch 7","CAN Switch 8","Multi-Switch 1 Pos 0","Multi-Switch 1 Pos 1","Multi-Switch 1 Pos 2","Multi-Switch 1 Pos 3","Multi-Switch 1 Pos 4","Multi-Switch 1 Pos 5","Multi-Switch 1 Pos 6","Multi-Switch 1 Pos 7","Multi-Switch 1 Pos 8","Multi-Switch 1 Pos 9","Multi-Switch 1 Pos 10","Multi-Switch 1 Pos 11","Multi-Switch 1 Pos 12","Multi-Switch 1 Pos 13","Multi-Switch 1 Pos 14","Multi-Switch 1 Pos 15","Multi-Switch 2 Pos 0","Multi-Switch 2 Pos 1","Multi-Switch 2 Pos 2","Multi-Switch 2 Pos 3","Multi-Switch 2 Pos 4","Multi-Switch 2 Pos 5","Multi-Switch 2 Pos 6","Multi-Switch 2 Pos 7","Multi-Switch 2 Pos 8","Multi-Switch 2 Pos 9","Multi-Switch 2 Pos 10","Multi-Switch 2 Pos 11","Multi-Switch 2 Pos 12","Multi-Switch 2 Pos 13","Multi-Switch 2 Pos 14","Multi-Switch 2 Pos 15","Multi-Switch 3 Pos 0","Multi-Switch 3 Pos 1","Multi-Switch 3 Pos 2","Multi-Switch 3 Pos 3","Multi-Switch 3 Pos 4","Multi-Switch 3 Pos 5","Multi-Switch 3 Pos 6","Multi-Switch 3 Pos 7","Multi-Switch 3 Pos 8","Multi-Switch 3 Pos 9","Multi-Switch 3 Pos 10","Multi-Switch 3 Pos 11","Multi-Switch 3 Pos 12","Multi-Switch 3 Pos 13","Multi-Switch 3 Pos 14","Multi-Switch 3 Pos 15","Multi-Switch 4 Pos 0","Multi-Switch 4 Pos 1","Multi-Switch 4 Pos 2","Multi-Switch 4 Pos 3","Multi-Switch 4 Pos 4","Multi-Switch 4 Pos 5","Multi-Switch 4 Pos 6","Multi-Switch 4 Pos 7","Multi-Switch 4 Pos 8","Multi-Switch 4 Pos 9","Multi-Switch 4 Pos 10","Multi-Switch 4 Pos 11","Multi-Switch 4 Pos 12","Multi-Switch 4 Pos 13","Multi-Switch 4 Pos 14","Multi-Switch 4 Pos 15","Logic Output 1","Logic Output 2","Logic Output 3","Logic Output 4","Logic Output 5","Logic Output 6","Logic Output 7","Logic Output 8","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID"
+-#define output_pin_e_list="NONE","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","ETB PWM (PA8)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","Fan (PA15)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","ETB DIR (PB8)","ETB DIS (PB9)","INVALID","INVALID","INVALID","INJ 4 (PB13)","INJ 3 (PB14)","INJ 2 (PB15)","INVALID","INVALID","INVALID","INVALID","INVALID","Main Relay (PC5)","Main Relay v1.2 (PC6)","AC Relay (PC7)","Fuel Pump (PC8)","Tach (PC9)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INJ 1 (PD8)","INJ 5 (PD9)","Idle Solenoid (PD10)","INVALID","Stepper DIR (PD12)","IGN 3 (PD13)","Stepper EN (PD14)","Stepper STEP (PD15)","INVALID","INVALID","IGN 5 (PE2)","IGN 6 (PE3)","INVALID","IGN 4 (PE5)","INVALID","INVALID","INJ 6 (PE8)","2nd Solenoid (PE9)","INVALID","INVALID","INVALID","INVALID","IGN 2 (PE14)","IGN 1 (PE15)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID"
++#define output_pin_e_list="NONE","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","ETB PWM (PA8)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","Fan (PA15)","INVALID","INVALID","INVALID","INVALID","LED 1 v1.3C+ / Boost v1.4 (PB4)","INVALID","LED 2 v1.3C+ / VVT v1.4 (PB6)","Status LED (PB7)","ETB DIR (PB8)","ETB DIS (PB9)","INVALID","INVALID","INVALID","INJ 4 (PB13)","INJ 3 (PB14)","INJ 2 (PB15)","INVALID","INVALID","INVALID","INVALID","INVALID","Main Relay (PC5)","Main Relay v1.2 (PC6)","AC Relay (PC7)","Fuel Pump (PC8)","Tach (PC9)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INJ 1 (PD8)","INJ 5 (PD9)","Idle Solenoid (PD10)","INVALID","Stepper DIR (PD12)","IGN 3 (PD13)","Stepper EN (PD14)","Stepper STEP (PD15)","INVALID","INVALID","IGN 5 (PE2)","IGN 6 (PE3)","INVALID","IGN 4 (PE5)","INVALID","INVALID","INJ 6 (PE8)","2nd Solenoid (PE9)","INVALID","INVALID","INVALID","INVALID","IGN 2 (PE14)","IGN 1 (PE15)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID"
+ #define output_channel_e_list="Zero", "AC button state", "AC pressure", "AC state", "Accelerator pedal", "Accelerator pedal primary", "Accelerator pedal secondary", "AFR", "AFR 2", "Ambient temperature", "Antilag triggered", "Aux analog 1", "Aux analog 2", "Aux analog 3", "Aux analog 4", "Aux analog 5", "Aux analog 6", "Aux analog 7", "Aux analog 8", "Aux digital 1", "Aux digital 2", "Aux digital 3", "Aux digital 4", "Aux digital 5", "Aux digital 6", "Aux digital 7", "Aux digital 8", "Aux linear 1", "Aux linear 2", "Aux linear 3", "Aux linear 4", "Aux speed 1", "Aux speed 2", "Aux temp 1", "Aux temp 2", "Baro pressure", "Battery voltage", "Boost control target", "Boost output", "Brake pedal state", "CAN switch 1", "CAN switch 2", "CAN switch 3", "CAN switch 4", "CAN switch 5", "CAN switch 6", "CAN switch 7", "CAN switch 8", "CLT", "Clutch down state", "Clutch up state", "Coil duty cycle", "Compressor discharge pressure", "Compressor discharge temperature", "Detected gear", "DFCO active", "Driver throttle intent", "EGT 1", "EGT 2", "EGT 3", "EGT 4", "EGT 5", "EGT 6", "EGT 7", "EGT 8", "Engine run time", "ETB 1 duty", "ETB 1 target", "ETB 2 target", "Ethanol percent", "Fuel cut reason", "Fuel flow rate", "Fuel level", "Fuel load", "Fuel pressure", "Fuel pressure delta", "Fuel pressure high", "Fuel pressure low", "Fuel temperature", "IAT", "Idle position", "Idle target", "Ignition advance", "Ignition load", "Injection pulse width", "Injection pulse width stage 2", "Injector duty cycle", "Injector duty cycle stage 2", "Knock count", "Knock cyl 1", "Knock cyl 2", "Knock cyl 3", "Knock cyl 4", "Knock cyl 5", "Knock cyl 6", "Knock cyl 7", "Knock cyl 8", "Knock cyl 9", "Knock cyl 10", "Knock cyl 11", "Knock cyl 12", "Knock level", "Knock threshold", "Lambda 1", "Lambda 2", "Launch triggered", "Lua gauge 1", "Lua gauge 2", "Lua gauge 3", "Lua gauge 4", "Lua gauge 5", "Lua gauge 6", "Lua gauge 7", "Lua gauge 8", "MAF", "MAF 2", "MAP", "MAP 2", "MCU temperature", "Oil pressure", "Oil temp", "Raw AC pressure (V)", "Raw AFR (V)", "Raw ambient temp (V)", "Raw aux temp 1 (V)", "Raw aux temp 2 (V)", "Raw battery (V)", "Raw CLT (V)", "Raw fuel level (V)", "Raw IAT (V)", "Raw idle position sensor (V)", "Raw MAF (V)", "Raw MAF2 (V)", "Raw MAP (V)", "Raw oil pressure (V)", "Raw PPS primary (V)", "Raw PPS secondary (V)", "Raw TPS1 primary (V)", "Raw TPS1 secondary (V)", "Raw TPS2 primary (V)", "Raw TPS2 secondary (V)", "Raw wastegate position (V)", "RPM", "Seconds", "Spark cut reason", "Target AFR", "Target lambda", "Throttle effective area opening", "Throttle inlet pressure", "Throttle pressure ratio", "Total fuel cut", "Total spark cut", "TPS1", "TPS2", "Turbocharger speed", "VE current", "Vehicle speed", "Vehicle speed front left", "Vehicle speed front right", "Vehicle speed rear left", "Vehicle speed rear right", "Virtual dyno HP", "Virtual dyno torque", "VVT 1 ex actual", "VVT 1 ex target", "VVT 1 in actual", "VVT 1 in target", "VVT 2 ex actual", "VVT 2 ex target", "VVT 2 in actual", "VVT 2 in target", "Wastegate position", "Wheel slip ratio", "Analog multi-switch position 1", "Analog multi-switch position 2", "Analog multi-switch position 3", "Analog multi-switch position 4", "Analog multi-switch voltage 1", "Analog multi-switch voltage 2", "Analog multi-switch voltage 3", "Analog multi-switch voltage 4", "Fuel consumption L/100km", "Fuel consumption L/h", "Logic output 1", "Logic output 2", "Logic output 3", "Logic output 4", "Logic output 5", "Logic output 6", "Logic output 7", "Logic output 8"
+ #define brain_input_pin_e_list="NONE","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","CKP (PD3)","CMP (PD4)","INVALID","INVALID","VSS (PD7)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID"
+ #define adc_channel_e_list="NONE","MAP (PA0)","AFR / TPS2 v1.3 (PA1)","Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)","TPS v1.0-v1.3B / Knock (PA3)","CLT (PA4)","IAT (PA5)","TPS v1.3C+ (PA6)","Vbatt sense v1.3B+ (PA7)","Spare Analog 1 (PB0)","Spare Analog 2 (PB1)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","CAN Analog 1","CAN Analog 2","CAN Analog 3","CAN Analog 4","CAN Analog 5","CAN Analog 6","CAN Analog 7","CAN Analog 8","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID"
+@@ -3370,6 +3370,7 @@
+ wizardCrankTrigger = bits, U32, 27236, [3:3], "no", "yes"
+ wizardCamTrigger = bits, U32, 27236, [4:4], "no", "yes"
+ wizardInjectorFlow = bits, U32, 27236, [5:5], "no", "yes"
++boardCriticalErrorLedOff = bits, U32, 27236, [6:6], "On", "Off"
+ communityCommsLedPin = bits, U16, 27240, [0:8], $gpio_list
+ knockGainLoadBins = array, U08, 27242, [6], "", 10.0, 0, 0, 1000, 0
+ knockGainRpmBins = array, U08, 27248, [6], "RPM", 100.0, 0, 0, 25000, 0
+@@ -3524,8 +3525,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+@@ -4563,6 +4564,7 @@
+ 	torqueReductionTimeTable = "For how long after the pin has been triggered will the cut/reduction stay active. After that, even if the pin is still triggered, torque is re-introduced"
+ 	torqueReductionIgnitionRetardXaxis = "Selects the X axis to use for the table."
+ 	torqueReductionIgnitionRetardTable = "How many degrees of timing advance will be reduced during the Torque Reduction Time"
++	boardCriticalErrorLedOff = "Critical error LED on PB4 (LED 1 on Mini 6CH v1.3C and later). Turn it off on v1.4, where PB4 is the boost output, so PB4 can be used. Takes effect after a restart."
+ 	analogMultiSwitches1_channel = "Analog input channel for this multi-switch"
+ 	analogMultiSwitches1_voltageBins = "Measured voltage at each curve point (X axis, ascending)"
+ 	analogMultiSwitches1_switchNumberBins = "Switch position reported at each curve point (Y axis)"
+@@ -4688,8 +4690,8 @@
+ 		continuousRead = true
+ 
+ 		recordDef = 0, 0, 2
+-		recordField = channel1, "Channel 1", 0, 8, {6.6 / 255}, "v"
+-		recordField = channel2, "Channel 2", 8, 8, {6.6 / 255}, "v"
++		recordField = channel1, "Crank VR1 (v1.3E)", 0, 8, {6.6 / 255}, "v"
++		recordField = channel2, "Crank VR1 (v1.3E)", 8, 8, {6.6 / 255}, "v"
+ 
+ [VeAnalyze]
+ 
+@@ -10849,8 +10851,8 @@
+ 		; cam if
+ 		; two-stroke, or
+ 		; not crank trigger and ((vague trigger and cam choice) or not vague trigger)
+-		field = "Cam Sensor (Primary channel)",		triggerInputPins1, 1, {twoStroke == 1 || ( !(trigger_type == 2 || trigger_type == 5 || trigger_type == 10 || trigger_type == 12 || trigger_type == 20 || trigger_type == 21 || trigger_type == 26 || trigger_type == 27 || trigger_type == 32 || trigger_type == 33 || trigger_type == 38 || trigger_type == 44 || trigger_type == 45 || trigger_type == 46 || trigger_type == 53 || trigger_type == 55 || trigger_type == 57 || trigger_type == 58 || trigger_type == 61 || trigger_type == 62 || trigger_type == 68 || trigger_type == 70 || trigger_type == 71 || trigger_type == 72 || trigger_type == 74 || trigger_type == 75 || trigger_type == 76 || trigger_type == 77 || trigger_type == 84 || trigger_type == 87 || trigger_type == 92 || trigger_type == 93 || trigger_type == 94 || trigger_type == 96 || trigger_type == 98 || trigger_type == 99 || trigger_type == 100 || trigger_type == 101) && ( ( (trigger_type == 0 || trigger_type == 8 || trigger_type == 9 || trigger_type == 11 || trigger_type == 17 || trigger_type == 18 || trigger_type == 23 || trigger_type == 48 || trigger_type == 69 || trigger_type == 73 || trigger_type == 88 || trigger_type == 89) && skippedWheelOnCam) || !(trigger_type == 0 || trigger_type == 8 || trigger_type == 9 || trigger_type == 11 || trigger_type == 17 || trigger_type == 18 || trigger_type == 23 || trigger_type == 48 || trigger_type == 69 || trigger_type == 73 || trigger_type == 88 || trigger_type == 89)  ) )  }
+-		field = "Crank Sensor (Primary channel)",		triggerInputPins1, 1, { !(twoStroke == 1 || ( !(trigger_type == 2 || trigger_type == 5 || trigger_type == 10 || trigger_type == 12 || trigger_type == 20 || trigger_type == 21 || trigger_type == 26 || trigger_type == 27 || trigger_type == 32 || trigger_type == 33 || trigger_type == 38 || trigger_type == 44 || trigger_type == 45 || trigger_type == 46 || trigger_type == 53 || trigger_type == 55 || trigger_type == 57 || trigger_type == 58 || trigger_type == 61 || trigger_type == 62 || trigger_type == 68 || trigger_type == 70 || trigger_type == 71 || trigger_type == 72 || trigger_type == 74 || trigger_type == 75 || trigger_type == 76 || trigger_type == 77 || trigger_type == 84 || trigger_type == 87 || trigger_type == 92 || trigger_type == 93 || trigger_type == 94 || trigger_type == 96 || trigger_type == 98 || trigger_type == 99 || trigger_type == 100 || trigger_type == 101) && ( ( (trigger_type == 0 || trigger_type == 8 || trigger_type == 9 || trigger_type == 11 || trigger_type == 17 || trigger_type == 18 || trigger_type == 23 || trigger_type == 48 || trigger_type == 69 || trigger_type == 73 || trigger_type == 88 || trigger_type == 89) && skippedWheelOnCam) || !(trigger_type == 0 || trigger_type == 8 || trigger_type == 9 || trigger_type == 11 || trigger_type == 17 || trigger_type == 18 || trigger_type == 23 || trigger_type == 48 || trigger_type == 69 || trigger_type == 73 || trigger_type == 88 || trigger_type == 89)  ) )) }
++		field = "Cam Sensor (Primary channel)",		triggerInputPins1, 1, {twoStroke == 1 || ( !(trigger_type == 2 || trigger_type == 5 || trigger_type == 10 || trigger_type == 12 || trigger_type == 20 || trigger_type == 21 || trigger_type == 26 || trigger_type == 27 || trigger_type == 32 || trigger_type == 33 || trigger_type == 38 || trigger_type == 44 || trigger_type == 45 || trigger_type == 46 || trigger_type == 53 || trigger_type == 55 || trigger_type == 57 || trigger_type == 58 || trigger_type == 61 || trigger_type == 62 || trigger_type == 68 || trigger_type == 70 || trigger_type == 71 || trigger_type == 72 || trigger_type == 74 || trigger_type == 75 || trigger_type == 76 || trigger_type == 77 || trigger_type == 84 || trigger_type == 87 || trigger_type == 92 || trigger_type == 93 || trigger_type == 94 || trigger_type == 96 || trigger_type == 98) && ( ( (trigger_type == 0 || trigger_type == 8 || trigger_type == 9 || trigger_type == 11 || trigger_type == 17 || trigger_type == 18 || trigger_type == 23 || trigger_type == 48 || trigger_type == 69 || trigger_type == 73 || trigger_type == 88 || trigger_type == 89) && skippedWheelOnCam) || !(trigger_type == 0 || trigger_type == 8 || trigger_type == 9 || trigger_type == 11 || trigger_type == 17 || trigger_type == 18 || trigger_type == 23 || trigger_type == 48 || trigger_type == 69 || trigger_type == 73 || trigger_type == 88 || trigger_type == 89)  ) )  }
++		field = "Crank Sensor (Primary channel)",		triggerInputPins1, 1, { !(twoStroke == 1 || ( !(trigger_type == 2 || trigger_type == 5 || trigger_type == 10 || trigger_type == 12 || trigger_type == 20 || trigger_type == 21 || trigger_type == 26 || trigger_type == 27 || trigger_type == 32 || trigger_type == 33 || trigger_type == 38 || trigger_type == 44 || trigger_type == 45 || trigger_type == 46 || trigger_type == 53 || trigger_type == 55 || trigger_type == 57 || trigger_type == 58 || trigger_type == 61 || trigger_type == 62 || trigger_type == 68 || trigger_type == 70 || trigger_type == 71 || trigger_type == 72 || trigger_type == 74 || trigger_type == 75 || trigger_type == 76 || trigger_type == 77 || trigger_type == 84 || trigger_type == 87 || trigger_type == 92 || trigger_type == 93 || trigger_type == 94 || trigger_type == 96 || trigger_type == 98) && ( ( (trigger_type == 0 || trigger_type == 8 || trigger_type == 9 || trigger_type == 11 || trigger_type == 17 || trigger_type == 18 || trigger_type == 23 || trigger_type == 48 || trigger_type == 69 || trigger_type == 73 || trigger_type == 88 || trigger_type == 89) && skippedWheelOnCam) || !(trigger_type == 0 || trigger_type == 8 || trigger_type == 9 || trigger_type == 11 || trigger_type == 17 || trigger_type == 18 || trigger_type == 23 || trigger_type == 48 || trigger_type == 69 || trigger_type == 73 || trigger_type == 88 || trigger_type == 89)  ) )) }
+ 		field = "Primary Edge",						invertPrimaryTriggerSignal
+ 		field = "Secondary channel",					triggerInputPins2, { triggerInputPins2 != 0 || (triggerInputPins1 != 0 && (trigger_type == 1 || trigger_type == 3 || trigger_type == 15 || trigger_type == 16 || trigger_type == 19 || trigger_type == 25 || trigger_type == 31 || trigger_type == 35 || trigger_type == 36 || trigger_type == 37 || trigger_type == 40 || trigger_type == 49 || trigger_type == 54 || trigger_type == 63 || trigger_type == 64) ) }
+ 		field = "Secondary Edge",						invertSecondaryTriggerSignal, {triggerInputPins2 != 0 && (trigger_type == 1 || trigger_type == 3 || trigger_type == 15 || trigger_type == 16 || trigger_type == 19 || trigger_type == 25 || trigger_type == 31 || trigger_type == 35 || trigger_type == 36 || trigger_type == 37 || trigger_type == 40 || trigger_type == 49 || trigger_type == 54 || trigger_type == 63 || trigger_type == 64) }
+@@ -12841,6 +12843,7 @@
+ 	dialog = statusLeds, "Status LEDs"
+ 		topicHelp = "statusLedsHelp"
+     field = "Community Comms LED",   communityCommsLedPin
++		field = "Critical error LED",				boardCriticalErrorLedOff
+ 		field = "Trigger error LED",					triggerErrorPin
+ 		field = "Debug Trigger Sync",					debugTriggerSync
+ 
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-mini6ch.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-mini6ch.h
+@@ -1874,8 +1874,8 @@
+ #define output_channel_e_OUTCH_WastegatePosition 171
+ #define output_channel_e_OUTCH_WheelSlipRatio 172
+ #define output_channel_e_OUTCH_Zero 0
+-#define output_pin_e_enum 0="NONE",75="2nd Solenoid (PE9)",41="AC Relay (PC7)",26="ETB DIR (PB8)",27="ETB DIS (PB9)",10="ETB PWM (PA8)",17="Fan (PA15)",42="Fuel Pump (PC8)",81="IGN 1 (PE15)",80="IGN 2 (PE14)",63="IGN 3 (PD13)",71="IGN 4 (PE5)",68="IGN 5 (PE2)",69="IGN 6 (PE3)",58="INJ 1 (PD8)",33="INJ 2 (PB15)",32="INJ 3 (PB14)",31="INJ 4 (PB13)",59="INJ 5 (PD9)",74="INJ 6 (PE8)",60="Idle Solenoid (PD10)",39="Main Relay (PC5)",40="Main Relay v1.2 (PC6)",62="Stepper DIR (PD12)",64="Stepper EN (PD14)",65="Stepper STEP (PD15)",43="Tach (PC9)"
+-#define output_pin_e_fullenum "NONE","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","ETB PWM (PA8)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","Fan (PA15)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","ETB DIR (PB8)","ETB DIS (PB9)","INVALID","INVALID","INVALID","INJ 4 (PB13)","INJ 3 (PB14)","INJ 2 (PB15)","INVALID","INVALID","INVALID","INVALID","INVALID","Main Relay (PC5)","Main Relay v1.2 (PC6)","AC Relay (PC7)","Fuel Pump (PC8)","Tach (PC9)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INJ 1 (PD8)","INJ 5 (PD9)","Idle Solenoid (PD10)","INVALID","Stepper DIR (PD12)","IGN 3 (PD13)","Stepper EN (PD14)","Stepper STEP (PD15)","INVALID","INVALID","IGN 5 (PE2)","IGN 6 (PE3)","INVALID","IGN 4 (PE5)","INVALID","INVALID","INJ 6 (PE8)","2nd Solenoid (PE9)","INVALID","INVALID","INVALID","INVALID","IGN 2 (PE14)","IGN 1 (PE15)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID"
++#define output_pin_e_enum 0="NONE",75="2nd Solenoid (PE9)",41="AC Relay (PC7)",26="ETB DIR (PB8)",27="ETB DIS (PB9)",10="ETB PWM (PA8)",17="Fan (PA15)",42="Fuel Pump (PC8)",81="IGN 1 (PE15)",80="IGN 2 (PE14)",63="IGN 3 (PD13)",71="IGN 4 (PE5)",68="IGN 5 (PE2)",69="IGN 6 (PE3)",58="INJ 1 (PD8)",33="INJ 2 (PB15)",32="INJ 3 (PB14)",31="INJ 4 (PB13)",59="INJ 5 (PD9)",74="INJ 6 (PE8)",60="Idle Solenoid (PD10)",22="LED 1 v1.3C+ / Boost v1.4 (PB4)",24="LED 2 v1.3C+ / VVT v1.4 (PB6)",39="Main Relay (PC5)",40="Main Relay v1.2 (PC6)",25="Status LED (PB7)",62="Stepper DIR (PD12)",64="Stepper EN (PD14)",65="Stepper STEP (PD15)",43="Tach (PC9)"
++#define output_pin_e_fullenum "NONE","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","ETB PWM (PA8)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","Fan (PA15)","INVALID","INVALID","INVALID","INVALID","LED 1 v1.3C+ / Boost v1.4 (PB4)","INVALID","LED 2 v1.3C+ / VVT v1.4 (PB6)","Status LED (PB7)","ETB DIR (PB8)","ETB DIS (PB9)","INVALID","INVALID","INVALID","INJ 4 (PB13)","INJ 3 (PB14)","INJ 2 (PB15)","INVALID","INVALID","INVALID","INVALID","INVALID","Main Relay (PC5)","Main Relay v1.2 (PC6)","AC Relay (PC7)","Fuel Pump (PC8)","Tach (PC9)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INJ 1 (PD8)","INJ 5 (PD9)","Idle Solenoid (PD10)","INVALID","Stepper DIR (PD12)","IGN 3 (PD13)","Stepper EN (PD14)","Stepper STEP (PD15)","INVALID","INVALID","IGN 5 (PE2)","IGN 6 (PE3)","INVALID","IGN 4 (PE5)","INVALID","INVALID","INJ 6 (PE8)","2nd Solenoid (PE9)","INVALID","INVALID","INVALID","INVALID","IGN 2 (PE14)","IGN 1 (PE15)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID"
+ #define PACK_ADD_TEMPERATURE 40
+ #define PACK_MULT_AFR 1000
+ #define PACK_MULT_AFR_CFG 10
+@@ -2009,7 +2009,7 @@
+ #define SentInput_NONE 0
+ #define show_tcu_gauges true
+ #define show_vvt_output_pin true
+-#define SIGNATURE_HASH 3275081668
++#define SIGNATURE_HASH 2111154488
+ #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
+@@ -2412,6 +2412,7 @@
+ #define ts_show_bank2_cam1 true
+ #define ts_show_bank2_cam2 true
+ #define ts_show_baroSettings true
++#define ts_show_boardCriticalErrorLedOff true
+ #define ts_show_brake_pedal_indicator true
+ #define ts_show_brake_pedal_pin true
+ #define ts_show_cam1 true
+@@ -2650,14 +2651,14 @@
+ #define ts_show_wbo_canbus_index true
+ #define ts_show_wbo_canbus_set_index true
+ #define ts_show_wbo_canbus_set_type true
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mini6ch.3275081668"
++#define TS_SIGNATURE "rusEFI master.2026.09.23.mazduino-mini6ch.2111154488"
+ #define TS_SIMULATE_CAN '>'
+ #define TS_SIMULATE_CAN_char >
+ #define TS_TEST_COMMAND 't'
+ #define TS_TEST_COMMAND_char t
+ #define TS_TOTAL_OUTPUT_SIZE 2296
+-#define TS_TRIGGER_SCOPE_CHANNEL_1_NAME "Channel 1"
+-#define TS_TRIGGER_SCOPE_CHANNEL_2_NAME "Channel 2"
++#define TS_TRIGGER_SCOPE_CHANNEL_1_NAME "Crank VR1 (v1.3E)"
++#define TS_TRIGGER_SCOPE_CHANNEL_2_NAME "Crank VR1 (v1.3E)"
+ #define TS_TRIGGER_SCOPE_DISABLE 5
+ #define TS_TRIGGER_SCOPE_ENABLE 4
+ #define TS_TRIGGER_SCOPE_READ 6
+--- a/../../../generated/controllers/generated/signature_mazduino-compact.h
++++ b/../../../generated/controllers/generated/signature_mazduino-compact.h
+@@ -1,5 +1,5 @@
+ //
+ //
+ 
+-#define SIGNATURE_HASH 3590015592
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-compact.3590015592"
++#define SIGNATURE_HASH 3769374390
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-compact.3769374390"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-compact.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-compact.ini
+@@ -48,7 +48,7 @@
+ [TunerStudio]
+ 	queryCommand	= "S"
+ 	versionInfo	= "V"  ; firmware version for title bar.
+-	signature= "rusEFI master.2026.08.17.mazduino-compact.807862956" ; signature is expected to be 7 or more characters.
++	signature= "rusEFI master.2026.08.17.mazduino-compact.3769374390" ; signature is expected to be 7 or more characters.
+ 
+ 	; TS will try to use legacy temp units in some cases, showing "deg F" on a CLT gauge that's actually deg C
+ 	useLegacyFTempUnits = false
+@@ -3526,8 +3526,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-compact.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-compact.h
+@@ -2007,7 +2007,7 @@
+ #define SentInput_NONE 0
+ #define show_tcu_gauges true
+ #define show_vvt_output_pin true
+-#define SIGNATURE_HASH 3590015592
++#define SIGNATURE_HASH 3769374390
+ #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
+@@ -2410,6 +2410,7 @@
+ #define ts_show_bank2_cam1 true
+ #define ts_show_bank2_cam2 true
+ #define ts_show_baroSettings true
++#define ts_show_boardCriticalErrorLedOff false
+ #define ts_show_brake_pedal_indicator true
+ #define ts_show_brake_pedal_pin true
+ #define ts_show_cam1 true
+@@ -2648,7 +2649,7 @@
+ #define ts_show_wbo_canbus_index true
+ #define ts_show_wbo_canbus_set_index true
+ #define ts_show_wbo_canbus_set_type true
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-compact.3590015592"
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-compact.3769374390"
+ #define TS_SIMULATE_CAN '>'
+ #define TS_SIMULATE_CAN_char >
+ #define TS_TEST_COMMAND 't'
+--- a/../../../generated/controllers/generated/signature_mazduino-compact-bigfuel.h
++++ b/../../../generated/controllers/generated/signature_mazduino-compact-bigfuel.h
+@@ -1,5 +1,5 @@
+ //
+ //
+ 
+-#define SIGNATURE_HASH 1450458855
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-compact-bigfuel.1450458855"
++#define SIGNATURE_HASH 2264869629
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-compact-bigfuel.2264869629"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-compact-bigfuel.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-compact-bigfuel.ini
+@@ -48,7 +48,7 @@
+ [TunerStudio]
+ 	queryCommand	= "S"
+ 	versionInfo	= "V"  ; firmware version for title bar.
+-	signature= "rusEFI master.2026.08.17.mazduino-compact-bigfuel.1450458855" ; signature is expected to be 7 or more characters.
++	signature= "rusEFI master.2026.08.17.mazduino-compact-bigfuel.2264869629" ; signature is expected to be 7 or more characters.
+ 
+ 	; TS will try to use legacy temp units in some cases, showing "deg F" on a CLT gauge that's actually deg C
+ 	useLegacyFTempUnits = false
+@@ -3526,8 +3526,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-compact-bigfuel.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-compact-bigfuel.h
+@@ -2007,7 +2007,7 @@
+ #define SentInput_NONE 0
+ #define show_tcu_gauges true
+ #define show_vvt_output_pin true
+-#define SIGNATURE_HASH 1450458855
++#define SIGNATURE_HASH 2264869629
+ #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
+@@ -2410,6 +2410,7 @@
+ #define ts_show_bank2_cam1 true
+ #define ts_show_bank2_cam2 true
+ #define ts_show_baroSettings true
++#define ts_show_boardCriticalErrorLedOff false
+ #define ts_show_brake_pedal_indicator true
+ #define ts_show_brake_pedal_pin true
+ #define ts_show_cam1 true
+@@ -2648,7 +2649,7 @@
+ #define ts_show_wbo_canbus_index true
+ #define ts_show_wbo_canbus_set_index true
+ #define ts_show_wbo_canbus_set_type true
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-compact-bigfuel.1450458855"
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-compact-bigfuel.2264869629"
+ #define TS_SIMULATE_CAN '>'
+ #define TS_SIMULATE_CAN_char >
+ #define TS_TEST_COMMAND 't'
+--- a/../../../generated/controllers/generated/signature_mazduino-mega100.h
++++ b/../../../generated/controllers/generated/signature_mazduino-mega100.h
+@@ -1,5 +1,5 @@
+ //
+ //
+ 
+-#define SIGNATURE_HASH 1222426751
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mega100.1222426751"
++#define SIGNATURE_HASH 2555892837
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mega100.2555892837"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-mega100.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-mega100.ini
+@@ -48,7 +48,7 @@
+ [TunerStudio]
+ 	queryCommand	= "S"
+ 	versionInfo	= "V"  ; firmware version for title bar.
+-	signature= "rusEFI master.2026.08.17.mazduino-mega100.1222426751" ; signature is expected to be 7 or more characters.
++	signature= "rusEFI master.2026.08.17.mazduino-mega100.2555892837" ; signature is expected to be 7 or more characters.
+ 
+ 	; TS will try to use legacy temp units in some cases, showing "deg F" on a CLT gauge that's actually deg C
+ 	useLegacyFTempUnits = false
+@@ -3524,8 +3524,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-mega100.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-mega100.h
+@@ -2007,7 +2007,7 @@
+ #define SentInput_NONE 0
+ #define show_tcu_gauges true
+ #define show_vvt_output_pin true
+-#define SIGNATURE_HASH 1222426751
++#define SIGNATURE_HASH 2555892837
+ #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
+@@ -2410,6 +2410,7 @@
+ #define ts_show_bank2_cam1 true
+ #define ts_show_bank2_cam2 true
+ #define ts_show_baroSettings true
++#define ts_show_boardCriticalErrorLedOff false
+ #define ts_show_brake_pedal_indicator true
+ #define ts_show_brake_pedal_pin true
+ #define ts_show_cam1 true
+@@ -2647,7 +2648,7 @@
+ #define ts_show_wbo_canbus_index true
+ #define ts_show_wbo_canbus_set_index true
+ #define ts_show_wbo_canbus_set_type true
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mega100.1222426751"
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mega100.2555892837"
+ #define TS_SIMULATE_CAN '>'
+ #define TS_SIMULATE_CAN_char >
+ #define TS_TEST_COMMAND 't'
+--- a/../../../generated/controllers/generated/signature_mazduino-mega100-512.h
++++ b/../../../generated/controllers/generated/signature_mazduino-mega100-512.h
+@@ -1,5 +1,5 @@
+ //
+ //
+ 
+-#define SIGNATURE_HASH 672291048
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mega100-512.672291048"
++#define SIGNATURE_HASH 4170796274
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mega100-512.4170796274"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-mega100-512.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-mega100-512.ini
+@@ -48,7 +48,7 @@
+ [TunerStudio]
+ 	queryCommand	= "S"
+ 	versionInfo	= "V"  ; firmware version for title bar.
+-	signature= "rusEFI master.2026.08.17.mazduino-mega100-512.672291048" ; signature is expected to be 7 or more characters.
++	signature= "rusEFI master.2026.08.17.mazduino-mega100-512.4170796274" ; signature is expected to be 7 or more characters.
+ 
+ 	; TS will try to use legacy temp units in some cases, showing "deg F" on a CLT gauge that's actually deg C
+ 	useLegacyFTempUnits = false
+@@ -3524,8 +3524,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-mega100-512.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-mega100-512.h
+@@ -2007,7 +2007,7 @@
+ #define SentInput_NONE 0
+ #define show_tcu_gauges false
+ #define show_vvt_output_pin true
+-#define SIGNATURE_HASH 672291048
++#define SIGNATURE_HASH 4170796274
+ #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
+@@ -2410,6 +2410,7 @@
+ #define ts_show_bank2_cam1 true
+ #define ts_show_bank2_cam2 true
+ #define ts_show_baroSettings true
++#define ts_show_boardCriticalErrorLedOff false
+ #define ts_show_brake_pedal_indicator true
+ #define ts_show_brake_pedal_pin true
+ #define ts_show_cam1 true
+@@ -2648,7 +2649,7 @@
+ #define ts_show_wbo_canbus_index true
+ #define ts_show_wbo_canbus_set_index true
+ #define ts_show_wbo_canbus_set_type true
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mega100-512.672291048"
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-mega100-512.4170796274"
+ #define TS_SIMULATE_CAN '>'
+ #define TS_SIMULATE_CAN_char >
+ #define TS_TEST_COMMAND 't'
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-mini6ch.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-mini6ch.ini
+@@ -3525,8 +3525,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+@@ -10851,8 +10851,8 @@
+ 		; cam if
+ 		; two-stroke, or
+ 		; not crank trigger and ((vague trigger and cam choice) or not vague trigger)
+-		field = "Cam Sensor (Primary channel)",		triggerInputPins1, 1, {twoStroke == 1 || ( !(trigger_type == 2 || trigger_type == 5 || trigger_type == 10 || trigger_type == 12 || trigger_type == 20 || trigger_type == 21 || trigger_type == 26 || trigger_type == 27 || trigger_type == 32 || trigger_type == 33 || trigger_type == 38 || trigger_type == 44 || trigger_type == 45 || trigger_type == 46 || trigger_type == 53 || trigger_type == 55 || trigger_type == 57 || trigger_type == 58 || trigger_type == 61 || trigger_type == 62 || trigger_type == 68 || trigger_type == 70 || trigger_type == 71 || trigger_type == 72 || trigger_type == 74 || trigger_type == 75 || trigger_type == 76 || trigger_type == 77 || trigger_type == 84 || trigger_type == 87 || trigger_type == 92 || trigger_type == 93 || trigger_type == 94 || trigger_type == 96 || trigger_type == 98) && ( ( (trigger_type == 0 || trigger_type == 8 || trigger_type == 9 || trigger_type == 11 || trigger_type == 17 || trigger_type == 18 || trigger_type == 23 || trigger_type == 48 || trigger_type == 69 || trigger_type == 73 || trigger_type == 88 || trigger_type == 89) && skippedWheelOnCam) || !(trigger_type == 0 || trigger_type == 8 || trigger_type == 9 || trigger_type == 11 || trigger_type == 17 || trigger_type == 18 || trigger_type == 23 || trigger_type == 48 || trigger_type == 69 || trigger_type == 73 || trigger_type == 88 || trigger_type == 89)  ) )  }
+-		field = "Crank Sensor (Primary channel)",		triggerInputPins1, 1, { !(twoStroke == 1 || ( !(trigger_type == 2 || trigger_type == 5 || trigger_type == 10 || trigger_type == 12 || trigger_type == 20 || trigger_type == 21 || trigger_type == 26 || trigger_type == 27 || trigger_type == 32 || trigger_type == 33 || trigger_type == 38 || trigger_type == 44 || trigger_type == 45 || trigger_type == 46 || trigger_type == 53 || trigger_type == 55 || trigger_type == 57 || trigger_type == 58 || trigger_type == 61 || trigger_type == 62 || trigger_type == 68 || trigger_type == 70 || trigger_type == 71 || trigger_type == 72 || trigger_type == 74 || trigger_type == 75 || trigger_type == 76 || trigger_type == 77 || trigger_type == 84 || trigger_type == 87 || trigger_type == 92 || trigger_type == 93 || trigger_type == 94 || trigger_type == 96 || trigger_type == 98) && ( ( (trigger_type == 0 || trigger_type == 8 || trigger_type == 9 || trigger_type == 11 || trigger_type == 17 || trigger_type == 18 || trigger_type == 23 || trigger_type == 48 || trigger_type == 69 || trigger_type == 73 || trigger_type == 88 || trigger_type == 89) && skippedWheelOnCam) || !(trigger_type == 0 || trigger_type == 8 || trigger_type == 9 || trigger_type == 11 || trigger_type == 17 || trigger_type == 18 || trigger_type == 23 || trigger_type == 48 || trigger_type == 69 || trigger_type == 73 || trigger_type == 88 || trigger_type == 89)  ) )) }
++		field = "Cam Sensor (Primary channel)",		triggerInputPins1, 1, {twoStroke == 1 || ( !(trigger_type == 2 || trigger_type == 5 || trigger_type == 10 || trigger_type == 12 || trigger_type == 20 || trigger_type == 21 || trigger_type == 26 || trigger_type == 27 || trigger_type == 32 || trigger_type == 33 || trigger_type == 38 || trigger_type == 44 || trigger_type == 45 || trigger_type == 46 || trigger_type == 53 || trigger_type == 55 || trigger_type == 57 || trigger_type == 58 || trigger_type == 61 || trigger_type == 62 || trigger_type == 68 || trigger_type == 70 || trigger_type == 71 || trigger_type == 72 || trigger_type == 74 || trigger_type == 75 || trigger_type == 76 || trigger_type == 77 || trigger_type == 84 || trigger_type == 87 || trigger_type == 92 || trigger_type == 93 || trigger_type == 94 || trigger_type == 96 || trigger_type == 98 || trigger_type == 99 || trigger_type == 100 || trigger_type == 101) && ( ( (trigger_type == 0 || trigger_type == 8 || trigger_type == 9 || trigger_type == 11 || trigger_type == 17 || trigger_type == 18 || trigger_type == 23 || trigger_type == 48 || trigger_type == 69 || trigger_type == 73 || trigger_type == 88 || trigger_type == 89) && skippedWheelOnCam) || !(trigger_type == 0 || trigger_type == 8 || trigger_type == 9 || trigger_type == 11 || trigger_type == 17 || trigger_type == 18 || trigger_type == 23 || trigger_type == 48 || trigger_type == 69 || trigger_type == 73 || trigger_type == 88 || trigger_type == 89)  ) )  }
++		field = "Crank Sensor (Primary channel)",		triggerInputPins1, 1, { !(twoStroke == 1 || ( !(trigger_type == 2 || trigger_type == 5 || trigger_type == 10 || trigger_type == 12 || trigger_type == 20 || trigger_type == 21 || trigger_type == 26 || trigger_type == 27 || trigger_type == 32 || trigger_type == 33 || trigger_type == 38 || trigger_type == 44 || trigger_type == 45 || trigger_type == 46 || trigger_type == 53 || trigger_type == 55 || trigger_type == 57 || trigger_type == 58 || trigger_type == 61 || trigger_type == 62 || trigger_type == 68 || trigger_type == 70 || trigger_type == 71 || trigger_type == 72 || trigger_type == 74 || trigger_type == 75 || trigger_type == 76 || trigger_type == 77 || trigger_type == 84 || trigger_type == 87 || trigger_type == 92 || trigger_type == 93 || trigger_type == 94 || trigger_type == 96 || trigger_type == 98 || trigger_type == 99 || trigger_type == 100 || trigger_type == 101) && ( ( (trigger_type == 0 || trigger_type == 8 || trigger_type == 9 || trigger_type == 11 || trigger_type == 17 || trigger_type == 18 || trigger_type == 23 || trigger_type == 48 || trigger_type == 69 || trigger_type == 73 || trigger_type == 88 || trigger_type == 89) && skippedWheelOnCam) || !(trigger_type == 0 || trigger_type == 8 || trigger_type == 9 || trigger_type == 11 || trigger_type == 17 || trigger_type == 18 || trigger_type == 23 || trigger_type == 48 || trigger_type == 69 || trigger_type == 73 || trigger_type == 88 || trigger_type == 89)  ) )) }
+ 		field = "Primary Edge",						invertPrimaryTriggerSignal
+ 		field = "Secondary channel",					triggerInputPins2, { triggerInputPins2 != 0 || (triggerInputPins1 != 0 && (trigger_type == 1 || trigger_type == 3 || trigger_type == 15 || trigger_type == 16 || trigger_type == 19 || trigger_type == 25 || trigger_type == 31 || trigger_type == 35 || trigger_type == 36 || trigger_type == 37 || trigger_type == 40 || trigger_type == 49 || trigger_type == 54 || trigger_type == 63 || trigger_type == 64) ) }
+ 		field = "Secondary Edge",						invertSecondaryTriggerSignal, {triggerInputPins2 != 0 && (trigger_type == 1 || trigger_type == 3 || trigger_type == 15 || trigger_type == 16 || trigger_type == 19 || trigger_type == 25 || trigger_type == 31 || trigger_type == 35 || trigger_type == 36 || trigger_type == 37 || trigger_type == 40 || trigger_type == 49 || trigger_type == 54 || trigger_type == 63 || trigger_type == 64) }
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-mini6ch.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-mini6ch.h
+@@ -2110,7 +2110,7 @@
+ #define TransmissionControllerMode_SimpleTransmissionController 1
+ #define TRIGGER_COMMENT "#"
+ #define trigger_config_s_size 12
+-#define TRIGGER_CRANK_BASED trigger_type == 2 || trigger_type == 5 || trigger_type == 10 || trigger_type == 12 || trigger_type == 20 || trigger_type == 21 || trigger_type == 26 || trigger_type == 27 || trigger_type == 32 || trigger_type == 33 || trigger_type == 38 || trigger_type == 44 || trigger_type == 45 || trigger_type == 46 || trigger_type == 53 || trigger_type == 55 || trigger_type == 57 || trigger_type == 58 || trigger_type == 61 || trigger_type == 62 || trigger_type == 68 || trigger_type == 70 || trigger_type == 71 || trigger_type == 72 || trigger_type == 74 || trigger_type == 75 || trigger_type == 76 || trigger_type == 77 || trigger_type == 84 || trigger_type == 87 || trigger_type == 92 || trigger_type == 93 || trigger_type == 94 || trigger_type == 96 || trigger_type == 98
++#define TRIGGER_CRANK_BASED trigger_type == 2 || trigger_type == 5 || trigger_type == 10 || trigger_type == 12 || trigger_type == 20 || trigger_type == 21 || trigger_type == 26 || trigger_type == 27 || trigger_type == 32 || trigger_type == 33 || trigger_type == 38 || trigger_type == 44 || trigger_type == 45 || trigger_type == 46 || trigger_type == 53 || trigger_type == 55 || trigger_type == 57 || trigger_type == 58 || trigger_type == 61 || trigger_type == 62 || trigger_type == 68 || trigger_type == 70 || trigger_type == 71 || trigger_type == 72 || trigger_type == 74 || trigger_type == 75 || trigger_type == 76 || trigger_type == 77 || trigger_type == 84 || trigger_type == 87 || trigger_type == 92 || trigger_type == 93 || trigger_type == 94 || trigger_type == 96 || trigger_type == 98 || trigger_type == 99 || trigger_type == 100 || trigger_type == 101
+ #define TRIGGER_CYCLE_DURATION "cycleDuration"
+ #define TRIGGER_GAP_FROM "gapFrom"
+ #define TRIGGER_GAP_TO "gapTo"
+--- a/../../../generated/controllers/generated/signature_mazduino-mini6ch-bigfuel.h
++++ b/../../../generated/controllers/generated/signature_mazduino-mini6ch-bigfuel.h
+@@ -1,5 +1,5 @@
+ //
+ //
+ 
+-#define SIGNATURE_HASH 473260630
+-#define TS_SIGNATURE "rusEFI master.2026.09.23.mazduino-mini6ch-bigfuel.473260630"
++#define SIGNATURE_HASH 769218797
++#define TS_SIGNATURE "rusEFI master.2026.09.23.mazduino-mini6ch-bigfuel.769218797"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-mini6ch-bigfuel.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-mini6ch-bigfuel.ini
+@@ -48,7 +48,7 @@
+ [TunerStudio]
+ 	queryCommand	= "S"
+ 	versionInfo	= "V"  ; firmware version for title bar.
+-	signature= "rusEFI master.2026.09.23.mazduino-mini6ch-bigfuel.473260630" ; signature is expected to be 7 or more characters.
++	signature= "rusEFI master.2026.09.23.mazduino-mini6ch-bigfuel.769218797" ; signature is expected to be 7 or more characters.
+ 
+ 	; TS will try to use legacy temp units in some cases, showing "deg F" on a CLT gauge that's actually deg C
+ 	useLegacyFTempUnits = false
+@@ -102,7 +102,7 @@
+ 	;  name					= scalar, type, offset,			units,	scale, translate,	lo,		hi, digits
+ #define gpio_list="NONE", "INVALID", "PA0", "PA1", "PA2", "PA3", "PA4", "PA5", "PA6", "PA7", "PA8", "PA9", "PA10", "PA11", "PA12", "PA13", "PA14", "PA15", "PB0", "PB1", "PB2", "PB3", "PB4", "PB5", "PB6", "PB7", "PB8", "PB9", "PB10", "PB11", "PB12", "PB13", "PB14", "PB15", "PC0", "PC1", "PC2", "PC3", "PC4", "PC5", "PC6", "PC7", "PC8", "PC9", "PC10", "PC11", "PC12", "PC13", "PC14", "PC15", "PD0", "PD1", "PD2", "PD3", "PD4", "PD5", "PD6", "PD7", "PD8", "PD9", "PD10", "PD11", "PD12", "PD13", "PD14", "PD15", "PE0", "PE1", "PE2", "PE3", "PE4", "PE5", "PE6", "PE7", "PE8", "PE9", "PE10", "PE11", "PE12", "PE13", "PE14", "PE15", "PF0", "PF1", "PF2", "PF3", "PF4", "PF5", "PF6", "PF7", "PF8", "PF9", "PF10", "PF11", "PF12", "PF13", "PF14", "PF15", "PG0", "PG1", "PG2", "PG3", "PG4", "PG5", "PG6", "PG7", "PG8", "PG9", "PG10", "PG11", "PG12", "PG13", "PG14", "PG15", "PH0", "PH1", "PH2", "PH3", "PH4", "PH5", "PH6", "PH7", "PH8", "PH9", "PH10", "PH11", "PH12", "PH13", "PH14", "PH15", "PI0", "PI1", "PI2", "PI3", "PI4", "PI5", "PI6", "PI7", "PI8", "PI9", "PI10", "PI11", "PI12", "PI13", "PI14", "PI15", "PJ0", "PJ1", "PJ2", "PJ3", "PJ4", "PJ5", "PJ6", "PJ7", "PJ8", "PJ9", "PJ10", "PJ11", "PJ12", "PJ13", "PJ14", "PJ15", "PK0", "PK1", "PK2", "PK3", "PK4", "PK5", "PK6", "PK7", "PK8", "PK9", "PK10", "PK11", "PK12", "PK13", "PK14", "PK15"
+ #define switch_input_pin_e_list="NONE","INVALID","MAP (PA0)","AFR / TPS2 v1.3 (PA1)","Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)","TPS v1.0-v1.3B / Knock (PA3)","CLT (PA4)","IAT (PA5)","TPS v1.3C+ (PA6)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","Spare Analog 1 (PB0)","Spare Analog 2 (PB1)","INVALID","INVALID","INVALID","AC Switch (PB5)","INVALID","INVALID","INVALID","INVALID","Clutch v1.0-v1.2 (PB10)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","Pin 8 (PC13)","INVALID","INVALID","INVALID","INVALID","INVALID","CKP (PD3)","CMP (PD4)","INVALID","INVALID","VSS (PD7)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","Clutch (PE12)","Launch v1.0-v1.3 (PE13)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","CAN Switch 1","CAN Switch 2","CAN Switch 3","CAN Switch 4","CAN Switch 5","CAN Switch 6","CAN Switch 7","CAN Switch 8","Multi-Switch 1 Pos 0","Multi-Switch 1 Pos 1","Multi-Switch 1 Pos 2","Multi-Switch 1 Pos 3","Multi-Switch 1 Pos 4","Multi-Switch 1 Pos 5","Multi-Switch 1 Pos 6","Multi-Switch 1 Pos 7","Multi-Switch 1 Pos 8","Multi-Switch 1 Pos 9","Multi-Switch 1 Pos 10","Multi-Switch 1 Pos 11","Multi-Switch 1 Pos 12","Multi-Switch 1 Pos 13","Multi-Switch 1 Pos 14","Multi-Switch 1 Pos 15","Multi-Switch 2 Pos 0","Multi-Switch 2 Pos 1","Multi-Switch 2 Pos 2","Multi-Switch 2 Pos 3","Multi-Switch 2 Pos 4","Multi-Switch 2 Pos 5","Multi-Switch 2 Pos 6","Multi-Switch 2 Pos 7","Multi-Switch 2 Pos 8","Multi-Switch 2 Pos 9","Multi-Switch 2 Pos 10","Multi-Switch 2 Pos 11","Multi-Switch 2 Pos 12","Multi-Switch 2 Pos 13","Multi-Switch 2 Pos 14","Multi-Switch 2 Pos 15","Multi-Switch 3 Pos 0","Multi-Switch 3 Pos 1","Multi-Switch 3 Pos 2","Multi-Switch 3 Pos 3","Multi-Switch 3 Pos 4","Multi-Switch 3 Pos 5","Multi-Switch 3 Pos 6","Multi-Switch 3 Pos 7","Multi-Switch 3 Pos 8","Multi-Switch 3 Pos 9","Multi-Switch 3 Pos 10","Multi-Switch 3 Pos 11","Multi-Switch 3 Pos 12","Multi-Switch 3 Pos 13","Multi-Switch 3 Pos 14","Multi-Switch 3 Pos 15","Multi-Switch 4 Pos 0","Multi-Switch 4 Pos 1","Multi-Switch 4 Pos 2","Multi-Switch 4 Pos 3","Multi-Switch 4 Pos 4","Multi-Switch 4 Pos 5","Multi-Switch 4 Pos 6","Multi-Switch 4 Pos 7","Multi-Switch 4 Pos 8","Multi-Switch 4 Pos 9","Multi-Switch 4 Pos 10","Multi-Switch 4 Pos 11","Multi-Switch 4 Pos 12","Multi-Switch 4 Pos 13","Multi-Switch 4 Pos 14","Multi-Switch 4 Pos 15","Logic Output 1","Logic Output 2","Logic Output 3","Logic Output 4","Logic Output 5","Logic Output 6","Logic Output 7","Logic Output 8","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID"
+-#define output_pin_e_list="NONE","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","ETB PWM (PA8)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","Fan (PA15)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","ETB DIR (PB8)","ETB DIS (PB9)","INVALID","INVALID","INVALID","INJ 4 (PB13)","INJ 3 (PB14)","INJ 2 (PB15)","INVALID","INVALID","INVALID","INVALID","INVALID","Main Relay (PC5)","Main Relay v1.2 (PC6)","AC Relay (PC7)","Fuel Pump (PC8)","Tach (PC9)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INJ 1 (PD8)","INJ 5 (PD9)","Idle Solenoid (PD10)","INVALID","Stepper DIR (PD12)","IGN 3 (PD13)","Stepper EN (PD14)","Stepper STEP (PD15)","INVALID","INVALID","IGN 5 (PE2)","IGN 6 (PE3)","INVALID","IGN 4 (PE5)","INVALID","INVALID","INJ 6 (PE8)","2nd Solenoid (PE9)","INVALID","INVALID","INVALID","INVALID","IGN 2 (PE14)","IGN 1 (PE15)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID"
++#define output_pin_e_list="NONE","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","ETB PWM (PA8)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","Fan (PA15)","INVALID","INVALID","INVALID","INVALID","LED 1 v1.3C+ / Boost v1.4 (PB4)","INVALID","LED 2 v1.3C+ / VVT v1.4 (PB6)","Status LED (PB7)","ETB DIR (PB8)","ETB DIS (PB9)","INVALID","INVALID","INVALID","INJ 4 (PB13)","INJ 3 (PB14)","INJ 2 (PB15)","INVALID","INVALID","INVALID","INVALID","INVALID","Main Relay (PC5)","Main Relay v1.2 (PC6)","AC Relay (PC7)","Fuel Pump (PC8)","Tach (PC9)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INJ 1 (PD8)","INJ 5 (PD9)","Idle Solenoid (PD10)","INVALID","Stepper DIR (PD12)","IGN 3 (PD13)","Stepper EN (PD14)","Stepper STEP (PD15)","INVALID","INVALID","IGN 5 (PE2)","IGN 6 (PE3)","INVALID","IGN 4 (PE5)","INVALID","INVALID","INJ 6 (PE8)","2nd Solenoid (PE9)","INVALID","INVALID","INVALID","INVALID","IGN 2 (PE14)","IGN 1 (PE15)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID"
+ #define output_channel_e_list="Zero", "AC button state", "AC pressure", "AC state", "Accelerator pedal", "Accelerator pedal primary", "Accelerator pedal secondary", "AFR", "AFR 2", "Ambient temperature", "Antilag triggered", "Aux analog 1", "Aux analog 2", "Aux analog 3", "Aux analog 4", "Aux analog 5", "Aux analog 6", "Aux analog 7", "Aux analog 8", "Aux digital 1", "Aux digital 2", "Aux digital 3", "Aux digital 4", "Aux digital 5", "Aux digital 6", "Aux digital 7", "Aux digital 8", "Aux linear 1", "Aux linear 2", "Aux linear 3", "Aux linear 4", "Aux speed 1", "Aux speed 2", "Aux temp 1", "Aux temp 2", "Baro pressure", "Battery voltage", "Boost control target", "Boost output", "Brake pedal state", "CAN switch 1", "CAN switch 2", "CAN switch 3", "CAN switch 4", "CAN switch 5", "CAN switch 6", "CAN switch 7", "CAN switch 8", "CLT", "Clutch down state", "Clutch up state", "Coil duty cycle", "Compressor discharge pressure", "Compressor discharge temperature", "Detected gear", "DFCO active", "Driver throttle intent", "EGT 1", "EGT 2", "EGT 3", "EGT 4", "EGT 5", "EGT 6", "EGT 7", "EGT 8", "Engine run time", "ETB 1 duty", "ETB 1 target", "ETB 2 target", "Ethanol percent", "Fuel cut reason", "Fuel flow rate", "Fuel level", "Fuel load", "Fuel pressure", "Fuel pressure delta", "Fuel pressure high", "Fuel pressure low", "Fuel temperature", "IAT", "Idle position", "Idle target", "Ignition advance", "Ignition load", "Injection pulse width", "Injection pulse width stage 2", "Injector duty cycle", "Injector duty cycle stage 2", "Knock count", "Knock cyl 1", "Knock cyl 2", "Knock cyl 3", "Knock cyl 4", "Knock cyl 5", "Knock cyl 6", "Knock cyl 7", "Knock cyl 8", "Knock cyl 9", "Knock cyl 10", "Knock cyl 11", "Knock cyl 12", "Knock level", "Knock threshold", "Lambda 1", "Lambda 2", "Launch triggered", "Lua gauge 1", "Lua gauge 2", "Lua gauge 3", "Lua gauge 4", "Lua gauge 5", "Lua gauge 6", "Lua gauge 7", "Lua gauge 8", "MAF", "MAF 2", "MAP", "MAP 2", "MCU temperature", "Oil pressure", "Oil temp", "Raw AC pressure (V)", "Raw AFR (V)", "Raw ambient temp (V)", "Raw aux temp 1 (V)", "Raw aux temp 2 (V)", "Raw battery (V)", "Raw CLT (V)", "Raw fuel level (V)", "Raw IAT (V)", "Raw idle position sensor (V)", "Raw MAF (V)", "Raw MAF2 (V)", "Raw MAP (V)", "Raw oil pressure (V)", "Raw PPS primary (V)", "Raw PPS secondary (V)", "Raw TPS1 primary (V)", "Raw TPS1 secondary (V)", "Raw TPS2 primary (V)", "Raw TPS2 secondary (V)", "Raw wastegate position (V)", "RPM", "Seconds", "Spark cut reason", "Target AFR", "Target lambda", "Throttle effective area opening", "Throttle inlet pressure", "Throttle pressure ratio", "Total fuel cut", "Total spark cut", "TPS1", "TPS2", "Turbocharger speed", "VE current", "Vehicle speed", "Vehicle speed front left", "Vehicle speed front right", "Vehicle speed rear left", "Vehicle speed rear right", "Virtual dyno HP", "Virtual dyno torque", "VVT 1 ex actual", "VVT 1 ex target", "VVT 1 in actual", "VVT 1 in target", "VVT 2 ex actual", "VVT 2 ex target", "VVT 2 in actual", "VVT 2 in target", "Wastegate position", "Wheel slip ratio", "Analog multi-switch position 1", "Analog multi-switch position 2", "Analog multi-switch position 3", "Analog multi-switch position 4", "Analog multi-switch voltage 1", "Analog multi-switch voltage 2", "Analog multi-switch voltage 3", "Analog multi-switch voltage 4", "Fuel consumption L/100km", "Fuel consumption L/h", "Logic output 1", "Logic output 2", "Logic output 3", "Logic output 4", "Logic output 5", "Logic output 6", "Logic output 7", "Logic output 8"
+ #define brain_input_pin_e_list="NONE","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","CKP (PD3)","CMP (PD4)","INVALID","INVALID","VSS (PD7)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID"
+ #define adc_channel_e_list="NONE","MAP (PA0)","AFR / TPS2 v1.3 (PA1)","Spare Analog 3 / Vbatt v1.0-v1.3 (PA2)","TPS v1.0-v1.3B / Knock (PA3)","CLT (PA4)","IAT (PA5)","TPS v1.3C+ (PA6)","Vbatt sense v1.3B+ (PA7)","Spare Analog 1 (PB0)","Spare Analog 2 (PB1)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","CAN Analog 1","CAN Analog 2","CAN Analog 3","CAN Analog 4","CAN Analog 5","CAN Analog 6","CAN Analog 7","CAN Analog 8","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID"
+@@ -3370,6 +3370,7 @@
+ wizardCrankTrigger = bits, U32, 30436, [3:3], "no", "yes"
+ wizardCamTrigger = bits, U32, 30436, [4:4], "no", "yes"
+ wizardInjectorFlow = bits, U32, 30436, [5:5], "no", "yes"
++boardCriticalErrorLedOff = bits, U32, 30436, [6:6], "On", "Off"
+ communityCommsLedPin = bits, U16, 30440, [0:8], $gpio_list
+ knockGainLoadBins = array, U08, 30442, [6], "", 10.0, 0, 0, 1000, 0
+ knockGainRpmBins = array, U08, 30448, [6], "RPM", 100.0, 0, 0, 25000, 0
+@@ -3524,8 +3525,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+@@ -4563,6 +4564,7 @@
+ 	torqueReductionTimeTable = "For how long after the pin has been triggered will the cut/reduction stay active. After that, even if the pin is still triggered, torque is re-introduced"
+ 	torqueReductionIgnitionRetardXaxis = "Selects the X axis to use for the table."
+ 	torqueReductionIgnitionRetardTable = "How many degrees of timing advance will be reduced during the Torque Reduction Time"
++	boardCriticalErrorLedOff = "Critical error LED on PB4 (LED 1 on Mini 6CH v1.3C and later). Turn it off on v1.4, where PB4 is the boost output, so PB4 can be used. Takes effect after a restart."
+ 	analogMultiSwitches1_channel = "Analog input channel for this multi-switch"
+ 	analogMultiSwitches1_voltageBins = "Measured voltage at each curve point (X axis, ascending)"
+ 	analogMultiSwitches1_switchNumberBins = "Switch position reported at each curve point (Y axis)"
+@@ -4688,8 +4690,8 @@
+ 		continuousRead = true
+ 
+ 		recordDef = 0, 0, 2
+-		recordField = channel1, "Channel 1", 0, 8, {6.6 / 255}, "v"
+-		recordField = channel2, "Channel 2", 8, 8, {6.6 / 255}, "v"
++		recordField = channel1, "Crank VR1 (v1.3E)", 0, 8, {6.6 / 255}, "v"
++		recordField = channel2, "Crank VR1 (v1.3E)", 8, 8, {6.6 / 255}, "v"
+ 
+ [VeAnalyze]
+ 
+@@ -12841,6 +12843,7 @@
+ 	dialog = statusLeds, "Status LEDs"
+ 		topicHelp = "statusLedsHelp"
+     field = "Community Comms LED",   communityCommsLedPin
++		field = "Critical error LED",				boardCriticalErrorLedOff
+ 		field = "Trigger error LED",					triggerErrorPin
+ 		field = "Debug Trigger Sync",					debugTriggerSync
+ 
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-mini6ch-bigfuel.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-mini6ch-bigfuel.h
+@@ -1874,8 +1874,8 @@
+ #define output_channel_e_OUTCH_WastegatePosition 171
+ #define output_channel_e_OUTCH_WheelSlipRatio 172
+ #define output_channel_e_OUTCH_Zero 0
+-#define output_pin_e_enum 0="NONE",75="2nd Solenoid (PE9)",41="AC Relay (PC7)",26="ETB DIR (PB8)",27="ETB DIS (PB9)",10="ETB PWM (PA8)",17="Fan (PA15)",42="Fuel Pump (PC8)",81="IGN 1 (PE15)",80="IGN 2 (PE14)",63="IGN 3 (PD13)",71="IGN 4 (PE5)",68="IGN 5 (PE2)",69="IGN 6 (PE3)",58="INJ 1 (PD8)",33="INJ 2 (PB15)",32="INJ 3 (PB14)",31="INJ 4 (PB13)",59="INJ 5 (PD9)",74="INJ 6 (PE8)",60="Idle Solenoid (PD10)",39="Main Relay (PC5)",40="Main Relay v1.2 (PC6)",62="Stepper DIR (PD12)",64="Stepper EN (PD14)",65="Stepper STEP (PD15)",43="Tach (PC9)"
+-#define output_pin_e_fullenum "NONE","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","ETB PWM (PA8)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","Fan (PA15)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","ETB DIR (PB8)","ETB DIS (PB9)","INVALID","INVALID","INVALID","INJ 4 (PB13)","INJ 3 (PB14)","INJ 2 (PB15)","INVALID","INVALID","INVALID","INVALID","INVALID","Main Relay (PC5)","Main Relay v1.2 (PC6)","AC Relay (PC7)","Fuel Pump (PC8)","Tach (PC9)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INJ 1 (PD8)","INJ 5 (PD9)","Idle Solenoid (PD10)","INVALID","Stepper DIR (PD12)","IGN 3 (PD13)","Stepper EN (PD14)","Stepper STEP (PD15)","INVALID","INVALID","IGN 5 (PE2)","IGN 6 (PE3)","INVALID","IGN 4 (PE5)","INVALID","INVALID","INJ 6 (PE8)","2nd Solenoid (PE9)","INVALID","INVALID","INVALID","INVALID","IGN 2 (PE14)","IGN 1 (PE15)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID"
++#define output_pin_e_enum 0="NONE",75="2nd Solenoid (PE9)",41="AC Relay (PC7)",26="ETB DIR (PB8)",27="ETB DIS (PB9)",10="ETB PWM (PA8)",17="Fan (PA15)",42="Fuel Pump (PC8)",81="IGN 1 (PE15)",80="IGN 2 (PE14)",63="IGN 3 (PD13)",71="IGN 4 (PE5)",68="IGN 5 (PE2)",69="IGN 6 (PE3)",58="INJ 1 (PD8)",33="INJ 2 (PB15)",32="INJ 3 (PB14)",31="INJ 4 (PB13)",59="INJ 5 (PD9)",74="INJ 6 (PE8)",60="Idle Solenoid (PD10)",22="LED 1 v1.3C+ / Boost v1.4 (PB4)",24="LED 2 v1.3C+ / VVT v1.4 (PB6)",39="Main Relay (PC5)",40="Main Relay v1.2 (PC6)",25="Status LED (PB7)",62="Stepper DIR (PD12)",64="Stepper EN (PD14)",65="Stepper STEP (PD15)",43="Tach (PC9)"
++#define output_pin_e_fullenum "NONE","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","ETB PWM (PA8)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","Fan (PA15)","INVALID","INVALID","INVALID","INVALID","LED 1 v1.3C+ / Boost v1.4 (PB4)","INVALID","LED 2 v1.3C+ / VVT v1.4 (PB6)","Status LED (PB7)","ETB DIR (PB8)","ETB DIS (PB9)","INVALID","INVALID","INVALID","INJ 4 (PB13)","INJ 3 (PB14)","INJ 2 (PB15)","INVALID","INVALID","INVALID","INVALID","INVALID","Main Relay (PC5)","Main Relay v1.2 (PC6)","AC Relay (PC7)","Fuel Pump (PC8)","Tach (PC9)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INJ 1 (PD8)","INJ 5 (PD9)","Idle Solenoid (PD10)","INVALID","Stepper DIR (PD12)","IGN 3 (PD13)","Stepper EN (PD14)","Stepper STEP (PD15)","INVALID","INVALID","IGN 5 (PE2)","IGN 6 (PE3)","INVALID","IGN 4 (PE5)","INVALID","INVALID","INJ 6 (PE8)","2nd Solenoid (PE9)","INVALID","INVALID","INVALID","INVALID","IGN 2 (PE14)","IGN 1 (PE15)","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID","INVALID"
+ #define PACK_ADD_TEMPERATURE 40
+ #define PACK_MULT_AFR 1000
+ #define PACK_MULT_AFR_CFG 10
+@@ -2009,7 +2009,7 @@
+ #define SentInput_NONE 0
+ #define show_tcu_gauges true
+ #define show_vvt_output_pin true
+-#define SIGNATURE_HASH 473260630
++#define SIGNATURE_HASH 769218797
+ #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
+@@ -2412,6 +2412,7 @@
+ #define ts_show_bank2_cam1 true
+ #define ts_show_bank2_cam2 true
+ #define ts_show_baroSettings true
++#define ts_show_boardCriticalErrorLedOff true
+ #define ts_show_brake_pedal_indicator true
+ #define ts_show_brake_pedal_pin true
+ #define ts_show_cam1 true
+@@ -2650,14 +2651,14 @@
+ #define ts_show_wbo_canbus_index true
+ #define ts_show_wbo_canbus_set_index true
+ #define ts_show_wbo_canbus_set_type true
+-#define TS_SIGNATURE "rusEFI master.2026.09.23.mazduino-mini6ch-bigfuel.473260630"
++#define TS_SIGNATURE "rusEFI master.2026.09.23.mazduino-mini6ch-bigfuel.769218797"
+ #define TS_SIMULATE_CAN '>'
+ #define TS_SIMULATE_CAN_char >
+ #define TS_TEST_COMMAND 't'
+ #define TS_TEST_COMMAND_char t
+ #define TS_TOTAL_OUTPUT_SIZE 2296
+-#define TS_TRIGGER_SCOPE_CHANNEL_1_NAME "Channel 1"
+-#define TS_TRIGGER_SCOPE_CHANNEL_2_NAME "Channel 2"
++#define TS_TRIGGER_SCOPE_CHANNEL_1_NAME "Crank VR1 (v1.3E)"
++#define TS_TRIGGER_SCOPE_CHANNEL_2_NAME "Crank VR1 (v1.3E)"
+ #define TS_TRIGGER_SCOPE_DISABLE 5
+ #define TS_TRIGGER_SCOPE_ENABLE 4
+ #define TS_TRIGGER_SCOPE_READ 6
+--- a/../../../generated/controllers/generated/signature_mazduino-lite-bigfuel.h
++++ b/../../../generated/controllers/generated/signature_mazduino-lite-bigfuel.h
+@@ -1,5 +1,5 @@
+ //
+ //
+ 
+-#define SIGNATURE_HASH 2114334731
+-#define TS_SIGNATURE "rusEFI master.2026.09.08.mazduino-lite-bigfuel.2114334731"
++#define SIGNATURE_HASH 2928485393
++#define TS_SIGNATURE "rusEFI master.2026.09.08.mazduino-lite-bigfuel.2928485393"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-lite-bigfuel.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-lite-bigfuel.ini
+@@ -48,7 +48,7 @@
+ [TunerStudio]
+ 	queryCommand	= "S"
+ 	versionInfo	= "V"  ; firmware version for title bar.
+-	signature= "rusEFI master.2026.09.08.mazduino-lite-bigfuel.2114334731" ; signature is expected to be 7 or more characters.
++	signature= "rusEFI master.2026.09.08.mazduino-lite-bigfuel.2928485393" ; signature is expected to be 7 or more characters.
+ 
+ 	; TS will try to use legacy temp units in some cases, showing "deg F" on a CLT gauge that's actually deg C
+ 	useLegacyFTempUnits = false
+@@ -3524,8 +3524,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-lite-bigfuel.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-lite-bigfuel.h
+@@ -2009,7 +2009,7 @@
+ #define SentInput_NONE 0
+ #define show_tcu_gauges true
+ #define show_vvt_output_pin true
+-#define SIGNATURE_HASH 2114334731
++#define SIGNATURE_HASH 2928485393
+ #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
+@@ -2412,6 +2412,7 @@
+ #define ts_show_bank2_cam1 true
+ #define ts_show_bank2_cam2 true
+ #define ts_show_baroSettings true
++#define ts_show_boardCriticalErrorLedOff false
+ #define ts_show_brake_pedal_indicator true
+ #define ts_show_brake_pedal_pin true
+ #define ts_show_cam1 true
+@@ -2650,7 +2651,7 @@
+ #define ts_show_wbo_canbus_index true
+ #define ts_show_wbo_canbus_set_index true
+ #define ts_show_wbo_canbus_set_type true
+-#define TS_SIGNATURE "rusEFI master.2026.09.08.mazduino-lite-bigfuel.2114334731"
++#define TS_SIGNATURE "rusEFI master.2026.09.08.mazduino-lite-bigfuel.2928485393"
+ #define TS_SIMULATE_CAN '>'
+ #define TS_SIMULATE_CAN_char >
+ #define TS_TEST_COMMAND 't'
+--- a/../../../generated/controllers/generated/signature_mazduino-lite.h
++++ b/../../../generated/controllers/generated/signature_mazduino-lite.h
+@@ -1,5 +1,5 @@
+ //
+ //
+ 
+-#define SIGNATURE_HASH 3447060987
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-lite.3447060987"
++#define SIGNATURE_HASH 503246305
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-lite.503246305"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-lite.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-lite.ini
+@@ -48,7 +48,7 @@
+ [TunerStudio]
+ 	queryCommand	= "S"
+ 	versionInfo	= "V"  ; firmware version for title bar.
+-	signature= "rusEFI master.2026.08.17.mazduino-lite.2543358737" ; signature is expected to be 7 or more characters.
++	signature= "rusEFI master.2026.08.17.mazduino-lite.503246305" ; signature is expected to be 7 or more characters.
+ 
+ 	; TS will try to use legacy temp units in some cases, showing "deg F" on a CLT gauge that's actually deg C
+ 	useLegacyFTempUnits = false
+@@ -3524,8 +3524,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-lite.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-lite.h
+@@ -2009,7 +2009,7 @@
+ #define SentInput_NONE 0
+ #define show_tcu_gauges true
+ #define show_vvt_output_pin true
+-#define SIGNATURE_HASH 3447060987
++#define SIGNATURE_HASH 503246305
+ #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
+@@ -2412,6 +2412,7 @@
+ #define ts_show_bank2_cam1 true
+ #define ts_show_bank2_cam2 true
+ #define ts_show_baroSettings true
++#define ts_show_boardCriticalErrorLedOff false
+ #define ts_show_brake_pedal_indicator true
+ #define ts_show_brake_pedal_pin true
+ #define ts_show_cam1 true
+@@ -2650,7 +2651,7 @@
+ #define ts_show_wbo_canbus_index true
+ #define ts_show_wbo_canbus_set_index true
+ #define ts_show_wbo_canbus_set_type true
+-#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-lite.3447060987"
++#define TS_SIGNATURE "rusEFI master.2026.08.17.mazduino-lite.503246305"
+ #define TS_SIMULATE_CAN '>'
+ #define TS_SIMULATE_CAN_char >
+ #define TS_TEST_COMMAND 't'

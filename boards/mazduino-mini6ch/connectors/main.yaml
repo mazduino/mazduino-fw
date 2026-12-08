@@ -185,3 +185,16 @@ pins:
   - id: D14
     class: outputs
     ts_name: Stepper EN (PD14)
+
+  # Status LEDs from v1.3C (v1.0-v1.3B only have PB7). v1.4 uses PB4 for boost and PB6 for VVT.
+  - id: B4
+    class: outputs
+    ts_name: LED 1 v1.3C+ / Boost v1.4 (PB4)
+
+  - id: B6
+    class: outputs
+    ts_name: LED 2 v1.3C+ / VVT v1.4 (PB6)
+
+  - id: B7
+    class: outputs
+    ts_name: Status LED (PB7)

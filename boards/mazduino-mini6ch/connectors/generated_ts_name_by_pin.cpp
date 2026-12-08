@@ -167,8 +167,14 @@ const char* getBoardSpecificPinName(brain_pin_e brainPin) {
 			return "INJ 3 (PB14)";
 		case Gpio::B15:
 			return "INJ 2 (PB15)";
+		case Gpio::B4:
+			return "LED 1 v1.3C+ / Boost v1.4 (PB4)";
 		case Gpio::B5:
 			return "AC Switch (PB5)";
+		case Gpio::B6:
+			return "LED 2 v1.3C+ / VVT v1.4 (PB6)";
+		case Gpio::B7:
+			return "Status LED (PB7)";
 		case Gpio::B8:
 			return "ETB DIR (PB8)";
 		case Gpio::B9:

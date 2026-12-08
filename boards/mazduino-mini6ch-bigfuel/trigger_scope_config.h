@@ -1,0 +1,1 @@
+../mazduino-mini6ch/trigger_scope_config.h

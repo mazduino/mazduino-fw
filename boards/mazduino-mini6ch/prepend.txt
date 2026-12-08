@@ -22,6 +22,9 @@
 #define show_tcu_gauges true
 #define MAX_TPS_PPS_DISCREPANCY 10
 #define ts_show_communityCommsLedPin true
+#define ts_show_boardCriticalErrorLedOff true
+#define TS_TRIGGER_SCOPE_CHANNEL_1_NAME "Crank VR1 (v1.3E)"
+#define TS_TRIGGER_SCOPE_CHANNEL_2_NAME "Crank VR1 (v1.3E)"
 #define ts_show_tle8888 false
 #define ts_show_l9779 false
 #define ts_show_gdi_low_level false
