@@ -52,9 +52,11 @@
 #define ts_show_wbo_canbus_set_type true
 #define ts_show_wbo_canbus_set_index true
 #define ts_show_wbo_canbus_index true
-! EFI_WIDEBAND_FIRMWARE_UPDATE is FALSE (board.mk), and the stock WBO image does not fit the Mazduino WBO, so hide the update buttons
+! EFI_WIDEBAND_FIRMWARE_UPDATE is TRUE (board.mk) and flashes the Mazduino WBO image; the 2023 legacy update stays hidden
 #define ts_show_update_wbo_2023_to_2026 false
-#define ts_show_wbo_firmware_update false
+#define ts_show_wbo_firmware_update true
+! The update from SD card is not tested on Mazduino boards yet
+#define ts_show_wbo_sd_update false
 #define ts_show_mc33810_cs false
 #define ts_show_mc33810 false
 #define ts_show_spi4_enable false

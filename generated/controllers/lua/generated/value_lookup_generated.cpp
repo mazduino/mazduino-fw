@@ -2413,6 +2413,9 @@ float getConfigValueByHash(const int hash) {
 // wizardInjectorFlow
 		case -1499796020:
 			return config->wizardInjectorFlow;
+// boardCriticalErrorLedOff
+		case 2026913874:
+			return config->boardCriticalErrorLedOff;
 	}
 	return EFI_ERROR_CODE;
 }
@@ -6436,6 +6439,11 @@ bool setConfigValueByName(const char *name, float value) {
 		case -1499796020:
 	{
 		config->wizardInjectorFlow = (int)value;
+		return 1;
+	}
+		case 2026913874:
+	{
+		config->boardCriticalErrorLedOff = (int)value;
 		return 1;
 	}
 	}

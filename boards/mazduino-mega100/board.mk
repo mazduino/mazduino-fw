@@ -5,7 +5,7 @@ BOARDCPPSRC += \
 
 endif
 
-DDEFS += -DEFI_WIDEBAND_FIRMWARE_UPDATE=FALSE
+DDEFS += -DEFI_WIDEBAND_FIRMWARE_UPDATE=TRUE
 DDEFS += -DRAM_UNUSED_SIZE=100
 DDEFS += -DSTM32_ADC_USE_ADC3=TRUE
 # Software knock without the knock spectrogram (KNOCK_SPECTROGRAM, an #ifdef: leave it undefined

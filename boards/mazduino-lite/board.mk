@@ -4,7 +4,7 @@ BOARDCPPSRC += \
 
 endif
 
-DDEFS += -DEFI_WIDEBAND_FIRMWARE_UPDATE=FALSE
+DDEFS += -DEFI_WIDEBAND_FIRMWARE_UPDATE=TRUE
 DDEFS += -DRAM_UNUSED_SIZE=100
 
 # INI embedded in flash overflows the 768KB budget with CAN feature additions.

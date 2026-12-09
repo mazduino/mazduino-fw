@@ -2407,3 +2407,6 @@ Shift light flash frequency
 ### wizardInjectorFlow
 
 
+### boardCriticalErrorLedOff
+Critical error LED on PB4 (LED 1 on Mini 6CH v1.3C and later). Turn it off on v1.4, where PB4 is the boost output, so PB4 can be used. Takes effect after a restart.
+
