@@ -231,12 +231,15 @@
           const date = `${f.year}-${f.month.padStart(2,'0')}-${f.day.padStart(2,'0')}`;
           const url = `${BASE_URL}/${f.path}`;
           const filename = `${f.hash}.ini`;
+          // Browsers show .ini files as text; the download attribute saves them instead
+          // (same origin only, which holds because the page and the files are both on github.io)
+          const saveAs = `rusefi_${f.target}_${date}_${f.hash.slice(0, 8)}.ini`;
           const latestTag = idx === 0 ? '<span class="latest-label">latest</span>' : '';
           rows += `<tr>
             <td>${date}${latestTag}</td>
             <td>${branchBadge(f.branch)}</td>
             <td><span class="hash">${f.hash.slice(0, 8)}</span></td>
-            <td><a href="${url}">${escHtml(filename)}</a></td>
+            <td><a href="${url}" download="${escHtml(saveAs)}">${escHtml(filename)}</a></td>
           </tr>`;
         });
 
