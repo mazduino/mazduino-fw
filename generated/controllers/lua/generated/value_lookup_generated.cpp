@@ -2095,6 +2095,9 @@ float getConfigValueByHash(const int hash) {
 // wastegatePositionClosedVoltage
 		case 20003211:
 			return engineConfiguration->wastegatePositionClosedVoltage;
+// widebandPumpGainReduction
+		case -467908591:
+			return engineConfiguration->widebandPumpGainReduction;
 // vvlController.fuelAdderPercent
 		case 666098796:
 			return engineConfiguration->vvlController.fuelAdderPercent;
@@ -2413,9 +2416,6 @@ float getConfigValueByHash(const int hash) {
 // wizardInjectorFlow
 		case -1499796020:
 			return config->wizardInjectorFlow;
-// boardCriticalErrorLedOff
-		case 2026913874:
-			return config->boardCriticalErrorLedOff;
 	}
 	return EFI_ERROR_CODE;
 }
@@ -5911,6 +5911,11 @@ bool setConfigValueByName(const char *name, float value) {
 		engineConfiguration->wastegatePositionClosedVoltage = value;
 		return 1;
 	}
+		case -467908591:
+	{
+		engineConfiguration->widebandPumpGainReduction = (int)value;
+		return 1;
+	}
 		case 666098796:
 	{
 		engineConfiguration->vvlController.fuelAdderPercent = (int)value;
@@ -6439,11 +6444,6 @@ bool setConfigValueByName(const char *name, float value) {
 		case -1499796020:
 	{
 		config->wizardInjectorFlow = (int)value;
-		return 1;
-	}
-		case 2026913874:
-	{
-		config->boardCriticalErrorLedOff = (int)value;
 		return 1;
 	}
 	}

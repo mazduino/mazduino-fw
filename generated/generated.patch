@@ -371750,3 +371750,185 @@
  #define TS_SIMULATE_CAN '>'
  #define TS_SIMULATE_CAN_char >
  #define TS_TEST_COMMAND 't'
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-compact.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-compact.ini
+@@ -3527,8 +3527,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-compact-bigfuel.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-compact-bigfuel.ini
+@@ -3527,8 +3527,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-core.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-core.ini
+@@ -3531,8 +3531,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	acrPin = "https://wiki.mazduino.com/mazduino-core/?highlight=class~outputs"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead.\nhttps://wiki.mazduino.com/mazduino-core/?highlight=class~outputs"
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-core-bigfuel.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-core-bigfuel.ini
+@@ -3531,8 +3531,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	acrPin = "https://wiki.mazduino.com/mazduino-core/?highlight=class~outputs"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead.\nhttps://wiki.mazduino.com/mazduino-core/?highlight=class~outputs"
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-lite.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-lite.ini
+@@ -3525,8 +3525,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-lite-bigfuel.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-lite-bigfuel.ini
+@@ -3525,8 +3525,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-mega100.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-mega100.ini
+@@ -3525,8 +3525,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-mega100-512.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-mega100-512.ini
+@@ -3525,8 +3525,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-mini6ch.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-mini6ch.ini
+@@ -3526,8 +3526,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-mini6ch-bigfuel.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-mini6ch-bigfuel.ini
+@@ -3526,8 +3526,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead."
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+ 	canSleepPeriodMs = "CANbus thread period in ms"
+--- a/../../../generated/controllers/generated/signature_mazduino-core.h
++++ b/../../../generated/controllers/generated/signature_mazduino-core.h
+@@ -1,5 +1,5 @@
+ //
+ //
+ 
+-#define SIGNATURE_HASH 3835880433
+-#define TS_SIGNATURE "rusEFI master.2026.12.09.mazduino-core.3835880433"
++#define SIGNATURE_HASH 3848465067
++#define TS_SIGNATURE "rusEFI master.2026.12.13.mazduino-core.3848465067"
+--- a/../../../generated/tunerstudio/generated/rusefi_mazduino-core.ini
++++ b/../../../generated/tunerstudio/generated/rusefi_mazduino-core.ini
+@@ -48,7 +48,7 @@
+ [TunerStudio]
+ 	queryCommand	= "S"
+ 	versionInfo	= "V"  ; firmware version for title bar.
+-	signature= "rusEFI master.2026.12.09.mazduino-core.3835880433" ; signature is expected to be 7 or more characters.
++	signature= "rusEFI master.2026.12.13.mazduino-core.3848465067" ; signature is expected to be 7 or more characters.
+ 
+ 	; TS will try to use legacy temp units in some cases, showing "deg F" on a CLT gauge that's actually deg C
+ 	useLegacyFTempUnits = false
+@@ -3531,8 +3531,8 @@
+ 	fan2MaxPwm = "Maximum PWM output clamp (Fan 2)"
+ 	fan1AcAdder = "PWM adder when AC compressor is active (Fan 1)"
+ 	fan2AcAdder = "PWM adder when AC compressor is active (Fan 2)"
+-	fan1SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 1)"
+-	fan2SoftStartSec = "Soft-start ramp time ? how long to ramp from 0 to target PWM (Fan 2)"
++	fan1SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 1)"
++	fan2SoftStartSec = "Soft-start ramp time – how long to ramp from 0 to target PWM (Fan 2)"
+ 	acrPin = "https://wiki.mazduino.com/mazduino-core/?highlight=class~outputs"
+ 	pitLimiterLightPin = "On while the limiter holds the speed, blinks while it is on without a valid vehicle speed and holds the RPM instead.\nhttps://wiki.mazduino.com/mazduino-core/?highlight=class~outputs"
+ 	driveWheelRevPerKm = "Number of revolutions per kilometer for the wheels your vehicle speed sensor is connected to. Use an online calculator to determine this based on your tire size."
+--- a/../../../generated/controllers/generated/rusefi_generated_mazduino-core.h
++++ b/../../../generated/controllers/generated/rusefi_generated_mazduino-core.h
+@@ -2011,7 +2011,7 @@
+ #define SentInput_NONE 0
+ #define show_tcu_gauges true
+ #define show_vvt_output_pin true
+-#define SIGNATURE_HASH 3835880433
++#define SIGNATURE_HASH 3848465067
+ #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
+ #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
+@@ -2655,7 +2655,7 @@
+ #define ts_show_wbo_canbus_set_type true
+ #define ts_show_wbo_firmware_update true
+ #define ts_show_wbo_sd_update false
+-#define TS_SIGNATURE "rusEFI master.2026.12.09.mazduino-core.3835880433"
++#define TS_SIGNATURE "rusEFI master.2026.12.13.mazduino-core.3848465067"
+ #define TS_SIMULATE_CAN '>'
+ #define TS_SIMULATE_CAN_char >
+ #define TS_TEST_COMMAND 't'

@@ -2089,6 +2089,9 @@ Voltage when the wastegate is fully open
 ### wastegatePositionClosedVoltage
 Voltage when the wastegate is closed
 
+### widebandPumpGainReduction
+Lowers the pump gain of every rusEFI wideband on the bus, sent in the ECU status frame. 0 keeps full gain and the frame unchanged. Try 50 if the AFR reading swings around lambda 1. Needs wideband firmware from 2025-07 or newer. Older wideband firmware ignores the status frame while this is above 0, so it loses heater enable.
+
 ### vvlController.fuelAdderPercent
 
 
@@ -2406,7 +2409,4 @@ Shift light flash frequency
 
 ### wizardInjectorFlow
 
-
-### boardCriticalErrorLedOff
-Critical error LED on PB4 (LED 1 on Mini 6CH v1.3C and later). Turn it off on v1.4, where PB4 is the boost output, so PB4 can be used. Takes effect after a restart.
 
