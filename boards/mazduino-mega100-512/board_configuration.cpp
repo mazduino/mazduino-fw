@@ -12,6 +12,7 @@
 
 #include "pch.h"
 #include "board_overrides.h"
+#include "../../common/default_dwell.h"
 #include "flash_main.h"
 #include "tunerstudio.h"
 #include "../mazduino-mega100/speeduino_presets.h"
@@ -58,6 +59,8 @@ static void customBoardDefaultConfiguration() {
     engineConfiguration->canRxPin = Gpio::D0;
 
     // No SD card (EFI_FILE_LOGGING=FALSE, USE_FATFS=no in board.mk)
+
+    setMazduinoDwellDefaults();
 }
 
 // ETB is not built in. Applied after every tune load and reset, so a tune made on an ETB board

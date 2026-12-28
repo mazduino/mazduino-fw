@@ -10,6 +10,7 @@
 
 #include "pch.h"
 #include "board_overrides.h"
+#include "../../common/default_dwell.h"
 #include "flash_main.h"
 #include "tunerstudio.h"
 #include "speeduino_presets.h"
@@ -64,6 +65,8 @@ static void customBoardDefaultConfiguration() {
     engineConfiguration->isSdCardEnabled    = true;
     engineConfiguration->sdCardSpiDevice    = SPI_DEVICE_3;
     engineConfiguration->sdCardCsPin        = Gpio::D2;
+
+    setMazduinoDwellDefaults();
 }
 
 void setup_custom_board_overrides() {
