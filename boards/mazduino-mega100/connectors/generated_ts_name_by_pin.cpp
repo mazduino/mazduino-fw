@@ -10,37 +10,37 @@
 const char* getBoardSpecificPinName(brain_pin_e brainPin) {
 	switch (brainPin) {
 		case Gpio::A0:
-			return "A0 input only (PA0)";
+			return "PA0";
 		case Gpio::A1:
-			return "A1 input only (PA1)";
+			return "PA1";
 		case Gpio::A10:
-			return "D0 (PA10)";
+			return "PA10";
 		case Gpio::A11:
-			return "USB D- (PA11)";
+			return "PA11";
 		case Gpio::A12:
-			return "USB D+ (PA12)";
+			return "PA12";
 		case Gpio::A13:
-			return "SWDIO (PA13)";
+			return "PA13";
 		case Gpio::A14:
-			return "SWCLK (PA14)";
+			return "PA14";
 		case Gpio::A15:
-			return "D24 (PA15)";
+			return "PA15";
 		case Gpio::A2:
-			return "A2 input only (PA2)";
+			return "PA2";
 		case Gpio::A3:
-			return "A3 input only (PA3)";
+			return "PA3";
 		case Gpio::A4:
-			return "A4 input only (PA4)";
+			return "PA4";
 		case Gpio::A5:
-			return "A5 input only (PA5)";
+			return "PA5";
 		case Gpio::A6:
-			return "A6 input only (PA6)";
+			return "PA6";
 		case Gpio::A7:
-			return "A7 input only (PA7)";
+			return "PA7";
 		case Gpio::A8:
-			return "D12 (PA8)";
+			return "PA8";
 		case Gpio::A9:
-			return "D1 (PA9)";
+			return "PA9";
 		case Gpio::ANALOG_MULTI_SWITCH_1_0:
 			return "Multi-Switch 1 Pos 0";
 		case Gpio::ANALOG_MULTI_SWITCH_1_1:
@@ -170,69 +170,69 @@ const char* getBoardSpecificPinName(brain_pin_e brainPin) {
 		case Gpio::ANALOG_MULTI_SWITCH_4_9:
 			return "Multi-Switch 4 Pos 9";
 		case Gpio::B0:
-			return "A8 input only (PB0)";
+			return "PB0";
 		case Gpio::B1:
-			return "A9 input only (PB1)";
+			return "PB1";
 		case Gpio::B10:
-			return "D16 (PB10)";
+			return "PB10";
 		case Gpio::B11:
-			return "D17 (PB11)";
+			return "PB11";
 		case Gpio::B12:
-			return "D4 (PB12)";
+			return "PB12";
 		case Gpio::B13:
-			return "D5 (PB13)";
+			return "PB13";
 		case Gpio::B14:
-			return "D6 (PB14)";
+			return "PB14";
 		case Gpio::B15:
-			return "D7 (PB15)";
+			return "PB15";
 		case Gpio::B2:
-			return "D27 (PB2)";
+			return "PB2";
 		case Gpio::B3:
-			return "D13 (PB3)";
+			return "PB3";
 		case Gpio::B4:
-			return "D20 (PB4)";
+			return "PB4";
 		case Gpio::B5:
-			return "D25 (PB5)";
+			return "PB5";
 		case Gpio::B6:
-			return "D3 (PB6)";
+			return "PB6";
 		case Gpio::B7:
-			return "D43 status LED (PB7)";
+			return "PB7";
 		case Gpio::B8:
-			return "D51 (PB8)";
+			return "PB8";
 		case Gpio::B9:
-			return "D53 (PB9)";
+			return "PB9";
 		case Gpio::C0:
-			return "A10 input only (PC0)";
+			return "PC0";
 		case Gpio::C1:
-			return "A11 input only (PC1)";
+			return "PC1";
 		case Gpio::C10:
-			return "SD SCK (PC10)";
+			return "PC10";
 		case Gpio::C11:
-			return "SD MISO (PC11)";
+			return "PC11";
 		case Gpio::C12:
-			return "SD MOSI (PC12)";
+			return "PC12";
 		case Gpio::C13:
-			return "D52 (PC13)";
+			return "PC13";
 		case Gpio::C14:
-			return "32k crystal (PC14)";
+			return "PC14";
 		case Gpio::C15:
-			return "32k crystal (PC15)";
+			return "PC15";
 		case Gpio::C2:
-			return "A12 input only (PC2)";
+			return "PC2";
 		case Gpio::C3:
-			return "A13 input only (PC3)";
+			return "PC3";
 		case Gpio::C4:
-			return "A14 input only (PC4)";
+			return "PC4";
 		case Gpio::C5:
-			return "A15 input only (PC5)";
+			return "PC5";
 		case Gpio::C6:
-			return "D28 (PC6)";
+			return "PC6";
 		case Gpio::C7:
-			return "D26 (PC7)";
+			return "PC7";
 		case Gpio::C8:
-			return "D23 (PC8)";
+			return "PC8";
 		case Gpio::C9:
-			return "D22 (PC9)";
+			return "PC9";
 		case Gpio::CAN_INPUT_0:
 			return "CAN Switch 1";
 		case Gpio::CAN_INPUT_1:
@@ -250,73 +250,73 @@ const char* getBoardSpecificPinName(brain_pin_e brainPin) {
 		case Gpio::CAN_INPUT_7:
 			return "CAN Switch 8";
 		case Gpio::D0:
-			return "CAN RX (PD0)";
+			return "PD0";
 		case Gpio::D1:
-			return "CAN TX (PD1)";
+			return "PD1";
 		case Gpio::D10:
-			return "D10 (PD10)";
+			return "PD10";
 		case Gpio::D11:
-			return "D11 (PD11)";
+			return "PD11";
 		case Gpio::D12:
-			return "D32 (PD12)";
+			return "PD12";
 		case Gpio::D13:
-			return "D33 (PD13)";
+			return "PD13";
 		case Gpio::D14:
-			return "D30 (PD14)";
+			return "PD14";
 		case Gpio::D15:
-			return "D31 (PD15)";
+			return "PD15";
 		case Gpio::D2:
-			return "SD CS (PD2)";
+			return "PD2";
 		case Gpio::D3:
-			return "D19 (PD3)";
+			return "PD3";
 		case Gpio::D4:
-			return "D18 (PD4)";
+			return "PD4";
 		case Gpio::D5:
-			return "D14 (PD5)";
+			return "PD5";
 		case Gpio::D6:
-			return "D15 (PD6)";
+			return "PD6";
 		case Gpio::D7:
-			return "D2 (PD7)";
+			return "PD7";
 		case Gpio::D8:
-			return "D8 (PD8)";
+			return "PD8";
 		case Gpio::D9:
-			return "D9 (PD9)";
+			return "PD9";
 		case Gpio::E0:
-			return "D44 (PE0)";
+			return "PE0";
 		case Gpio::E1:
-			return "D29 (PE1)";
+			return "PE1";
 		case Gpio::E10:
-			return "D42 (PE10)";
+			return "PE10";
 		case Gpio::E11:
-			return "D45 (PE11)";
+			return "PE11";
 		case Gpio::E12:
-			return "D41 (PE12)";
+			return "PE12";
 		case Gpio::E13:
-			return "D39 (PE13)";
+			return "PE13";
 		case Gpio::E14:
-			return "D37 (PE14)";
+			return "PE14";
 		case Gpio::E15:
-			return "D35 (PE15)";
+			return "PE15";
 		case Gpio::E2:
-			return "D40 (PE2)";
+			return "PE2";
 		case Gpio::E3:
-			return "D38 (PE3)";
+			return "PE3";
 		case Gpio::E4:
-			return "D36 (PE4)";
+			return "PE4";
 		case Gpio::E5:
-			return "D34 (PE5)";
+			return "PE5";
 		case Gpio::E6:
-			return "D48 (PE6)";
+			return "PE6";
 		case Gpio::E7:
-			return "D50 (PE7)";
+			return "PE7";
 		case Gpio::E8:
-			return "D49 (PE8)";
+			return "PE8";
 		case Gpio::E9:
-			return "D47 (PE9)";
+			return "PE9";
 		case Gpio::H0:
-			return "8 MHz crystal (PH0)";
+			return "PH0";
 		case Gpio::H1:
-			return "8 MHz crystal (PH1)";
+			return "PH1";
 		case Gpio::LOGIC_OUTPUT_1:
 			return "Logic Output 1";
 		case Gpio::LOGIC_OUTPUT_2:
