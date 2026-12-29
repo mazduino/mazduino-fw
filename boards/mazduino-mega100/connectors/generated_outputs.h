@@ -7,168 +7,168 @@
 #pragma once
 
 Gpio GENERATED_OUTPUTS[] = {
-	Gpio::A0, // A0 input only (PA0)
-	Gpio::A1, // A1 input only (PA1)
-	Gpio::A2, // A2 input only (PA2)
-	Gpio::A3, // A3 input only (PA3)
-	Gpio::A4, // A4 input only (PA4)
-	Gpio::A5, // A5 input only (PA5)
-	Gpio::A6, // A6 input only (PA6)
-	Gpio::A7, // A7 input only (PA7)
-	Gpio::A8, // D12 (PA8)
-	Gpio::A9, // D1 (PA9)
-	Gpio::A10, // D0 (PA10)
-	Gpio::A11, // USB D- (PA11)
-	Gpio::A12, // USB D+ (PA12)
-	Gpio::A13, // SWDIO (PA13)
-	Gpio::A14, // SWCLK (PA14)
-	Gpio::A15, // D24 (PA15)
-	Gpio::B0, // A8 input only (PB0)
-	Gpio::B1, // A9 input only (PB1)
-	Gpio::B2, // D27 (PB2)
-	Gpio::B3, // D13 (PB3)
-	Gpio::B4, // D20 (PB4)
-	Gpio::B5, // D25 (PB5)
-	Gpio::B6, // D3 (PB6)
-	Gpio::B7, // D43 status LED (PB7)
-	Gpio::B8, // D51 (PB8)
-	Gpio::B9, // D53 (PB9)
-	Gpio::B10, // D16 (PB10)
-	Gpio::B11, // D17 (PB11)
-	Gpio::B12, // D4 (PB12)
-	Gpio::B13, // D5 (PB13)
-	Gpio::B14, // D6 (PB14)
-	Gpio::B15, // D7 (PB15)
-	Gpio::C0, // A10 input only (PC0)
-	Gpio::C1, // A11 input only (PC1)
-	Gpio::C2, // A12 input only (PC2)
-	Gpio::C3, // A13 input only (PC3)
-	Gpio::C4, // A14 input only (PC4)
-	Gpio::C5, // A15 input only (PC5)
-	Gpio::C6, // D28 (PC6)
-	Gpio::C7, // D26 (PC7)
-	Gpio::C8, // D23 (PC8)
-	Gpio::C9, // D22 (PC9)
-	Gpio::C10, // SD SCK (PC10)
-	Gpio::C11, // SD MISO (PC11)
-	Gpio::C12, // SD MOSI (PC12)
-	Gpio::C13, // D52 (PC13)
-	Gpio::C14, // 32k crystal (PC14)
-	Gpio::C15, // 32k crystal (PC15)
-	Gpio::D0, // CAN RX (PD0)
-	Gpio::D1, // CAN TX (PD1)
-	Gpio::D2, // SD CS (PD2)
-	Gpio::D3, // D19 (PD3)
-	Gpio::D4, // D18 (PD4)
-	Gpio::D5, // D14 (PD5)
-	Gpio::D6, // D15 (PD6)
-	Gpio::D7, // D2 (PD7)
-	Gpio::D8, // D8 (PD8)
-	Gpio::D9, // D9 (PD9)
-	Gpio::D10, // D10 (PD10)
-	Gpio::D11, // D11 (PD11)
-	Gpio::D12, // D32 (PD12)
-	Gpio::D13, // D33 (PD13)
-	Gpio::D14, // D30 (PD14)
-	Gpio::D15, // D31 (PD15)
-	Gpio::E0, // D44 (PE0)
-	Gpio::E1, // D29 (PE1)
-	Gpio::E2, // D40 (PE2)
-	Gpio::E3, // D38 (PE3)
-	Gpio::E4, // D36 (PE4)
-	Gpio::E5, // D34 (PE5)
-	Gpio::E6, // D48 (PE6)
-	Gpio::E7, // D50 (PE7)
-	Gpio::E8, // D49 (PE8)
-	Gpio::E9, // D47 (PE9)
-	Gpio::E10, // D42 (PE10)
-	Gpio::E11, // D45 (PE11)
-	Gpio::E12, // D41 (PE12)
-	Gpio::E13, // D39 (PE13)
-	Gpio::E14, // D37 (PE14)
-	Gpio::E15, // D35 (PE15)
-	Gpio::H0, // 8 MHz crystal (PH0)
-	Gpio::H1, // 8 MHz crystal (PH1)
-// "A0 input only (PA0)",
-// "A1 input only (PA1)",
-// "A2 input only (PA2)",
-// "A3 input only (PA3)",
-// "A4 input only (PA4)",
-// "A5 input only (PA5)",
-// "A6 input only (PA6)",
-// "A7 input only (PA7)",
-// "D12 (PA8)",
-// "D1 (PA9)",
-// "D0 (PA10)",
-// "USB D- (PA11)",
-// "USB D+ (PA12)",
-// "SWDIO (PA13)",
-// "SWCLK (PA14)",
-// "D24 (PA15)",
-// "A8 input only (PB0)",
-// "A9 input only (PB1)",
-// "D27 (PB2)",
-// "D13 (PB3)",
-// "D20 (PB4)",
-// "D25 (PB5)",
-// "D3 (PB6)",
-// "D43 status LED (PB7)",
-// "D51 (PB8)",
-// "D53 (PB9)",
-// "D16 (PB10)",
-// "D17 (PB11)",
-// "D4 (PB12)",
-// "D5 (PB13)",
-// "D6 (PB14)",
-// "D7 (PB15)",
-// "A10 input only (PC0)",
-// "A11 input only (PC1)",
-// "A12 input only (PC2)",
-// "A13 input only (PC3)",
-// "A14 input only (PC4)",
-// "A15 input only (PC5)",
-// "D28 (PC6)",
-// "D26 (PC7)",
-// "D23 (PC8)",
-// "D22 (PC9)",
-// "SD SCK (PC10)",
-// "SD MISO (PC11)",
-// "SD MOSI (PC12)",
-// "D52 (PC13)",
-// "32k crystal (PC14)",
-// "32k crystal (PC15)",
-// "CAN RX (PD0)",
-// "CAN TX (PD1)",
-// "SD CS (PD2)",
-// "D19 (PD3)",
-// "D18 (PD4)",
-// "D14 (PD5)",
-// "D15 (PD6)",
-// "D2 (PD7)",
-// "D8 (PD8)",
-// "D9 (PD9)",
-// "D10 (PD10)",
-// "D11 (PD11)",
-// "D32 (PD12)",
-// "D33 (PD13)",
-// "D30 (PD14)",
-// "D31 (PD15)",
-// "D44 (PE0)",
-// "D29 (PE1)",
-// "D40 (PE2)",
-// "D38 (PE3)",
-// "D36 (PE4)",
-// "D34 (PE5)",
-// "D48 (PE6)",
-// "D50 (PE7)",
-// "D49 (PE8)",
-// "D47 (PE9)",
-// "D42 (PE10)",
-// "D45 (PE11)",
-// "D41 (PE12)",
-// "D39 (PE13)",
-// "D37 (PE14)",
-// "D35 (PE15)",
-// "8 MHz crystal (PH0)",
-// "8 MHz crystal (PH1)",
+	Gpio::A0, // PA0
+	Gpio::A1, // PA1
+	Gpio::A2, // PA2
+	Gpio::A3, // PA3
+	Gpio::A4, // PA4
+	Gpio::A5, // PA5
+	Gpio::A6, // PA6
+	Gpio::A7, // PA7
+	Gpio::A8, // PA8
+	Gpio::A9, // PA9
+	Gpio::A10, // PA10
+	Gpio::A11, // PA11
+	Gpio::A12, // PA12
+	Gpio::A13, // PA13
+	Gpio::A14, // PA14
+	Gpio::A15, // PA15
+	Gpio::B0, // PB0
+	Gpio::B1, // PB1
+	Gpio::B2, // PB2
+	Gpio::B3, // PB3
+	Gpio::B4, // PB4
+	Gpio::B5, // PB5
+	Gpio::B6, // PB6
+	Gpio::B7, // PB7
+	Gpio::B8, // PB8
+	Gpio::B9, // PB9
+	Gpio::B10, // PB10
+	Gpio::B11, // PB11
+	Gpio::B12, // PB12
+	Gpio::B13, // PB13
+	Gpio::B14, // PB14
+	Gpio::B15, // PB15
+	Gpio::C0, // PC0
+	Gpio::C1, // PC1
+	Gpio::C2, // PC2
+	Gpio::C3, // PC3
+	Gpio::C4, // PC4
+	Gpio::C5, // PC5
+	Gpio::C6, // PC6
+	Gpio::C7, // PC7
+	Gpio::C8, // PC8
+	Gpio::C9, // PC9
+	Gpio::C10, // PC10
+	Gpio::C11, // PC11
+	Gpio::C12, // PC12
+	Gpio::C13, // PC13
+	Gpio::C14, // PC14
+	Gpio::C15, // PC15
+	Gpio::D0, // PD0
+	Gpio::D1, // PD1
+	Gpio::D2, // PD2
+	Gpio::D3, // PD3
+	Gpio::D4, // PD4
+	Gpio::D5, // PD5
+	Gpio::D6, // PD6
+	Gpio::D7, // PD7
+	Gpio::D8, // PD8
+	Gpio::D9, // PD9
+	Gpio::D10, // PD10
+	Gpio::D11, // PD11
+	Gpio::D12, // PD12
+	Gpio::D13, // PD13
+	Gpio::D14, // PD14
+	Gpio::D15, // PD15
+	Gpio::E0, // PE0
+	Gpio::E1, // PE1
+	Gpio::E2, // PE2
+	Gpio::E3, // PE3
+	Gpio::E4, // PE4
+	Gpio::E5, // PE5
+	Gpio::E6, // PE6
+	Gpio::E7, // PE7
+	Gpio::E8, // PE8
+	Gpio::E9, // PE9
+	Gpio::E10, // PE10
+	Gpio::E11, // PE11
+	Gpio::E12, // PE12
+	Gpio::E13, // PE13
+	Gpio::E14, // PE14
+	Gpio::E15, // PE15
+	Gpio::H0, // PH0
+	Gpio::H1, // PH1
+// "PA0",
+// "PA1",
+// "PA2",
+// "PA3",
+// "PA4",
+// "PA5",
+// "PA6",
+// "PA7",
+// "PA8",
+// "PA9",
+// "PA10",
+// "PA11",
+// "PA12",
+// "PA13",
+// "PA14",
+// "PA15",
+// "PB0",
+// "PB1",
+// "PB2",
+// "PB3",
+// "PB4",
+// "PB5",
+// "PB6",
+// "PB7",
+// "PB8",
+// "PB9",
+// "PB10",
+// "PB11",
+// "PB12",
+// "PB13",
+// "PB14",
+// "PB15",
+// "PC0",
+// "PC1",
+// "PC2",
+// "PC3",
+// "PC4",
+// "PC5",
+// "PC6",
+// "PC7",
+// "PC8",
+// "PC9",
+// "PC10",
+// "PC11",
+// "PC12",
+// "PC13",
+// "PC14",
+// "PC15",
+// "PD0",
+// "PD1",
+// "PD2",
+// "PD3",
+// "PD4",
+// "PD5",
+// "PD6",
+// "PD7",
+// "PD8",
+// "PD9",
+// "PD10",
+// "PD11",
+// "PD12",
+// "PD13",
+// "PD14",
+// "PD15",
+// "PE0",
+// "PE1",
+// "PE2",
+// "PE3",
+// "PE4",
+// "PE5",
+// "PE6",
+// "PE7",
+// "PE8",
+// "PE9",
+// "PE10",
+// "PE11",
+// "PE12",
+// "PE13",
+// "PE14",
+// "PE15",
+// "PH0",
+// "PH1",
 }

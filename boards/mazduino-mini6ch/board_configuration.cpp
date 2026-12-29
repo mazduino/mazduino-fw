@@ -7,6 +7,10 @@
 #include "pch.h"
 #include "board_overrides.h"
 #include "../../common/default_dwell.h"
+#if EFI_PROD_CODE
+#include "mpu_util.h"
+#include "../mazduino-mini6ch/status_led.h"
+#endif
 
 /**
  * Board revision ID on PC4 (ADC12_IN14), added in v1.3E: R144 10k from VREF+ to PC4 and R145
@@ -120,16 +124,19 @@ static void setupEtb() {
     engineConfiguration->etbFunctions[1] = DC_None;
 }
 
-// The critical error LED (PB4) is claimed before the configuration is loaded. v1.4 has the boost
-// output on PB4, so a tune can release it here, before the output pins are set up.
-static void customBoardInitHardware() {
-    if (config->boardCriticalErrorLedOff) {
-        disableCriticalErrorLed();
-    }
+#if EFI_PROD_CODE
+static void customBoardConfigOverrides() {
+    claimPb4StatusLed(boardRevisionId == BOARD_ID_MINI6CH_V13E);
 }
 
+// A tune can move the boost output away from PB4 while the ECU runs
+static void customBoardOnConfigurationChange(const engine_configuration_s * /*previousConfiguration*/) {
+    holdUnusedPb4Low();
+}
+#endif // EFI_PROD_CODE
+
 static void customBoardDefaultConfiguration() {
-    // Status LEDs from v1.3C: PB4 critical error (board.mk), PB6 trigger error, PB7 comms.
+    // Status LEDs from v1.3C: PB4 critical error (status_led.h), PB6 trigger error, PB7 comms.
     // v1.0 to v1.3B only have PB7. v1.4 uses PB4 for boost and PB6 for VVT instead.
     config->communityCommsLedPin = Gpio::B7;
     engineConfiguration->triggerErrorPin = Gpio::B6;
@@ -223,7 +230,9 @@ void setup_custom_board_overrides() {
 #if EFI_PROD_CODE
     // Before the configuration is loaded, so the board defaults on a blank flash already know the revision
     custom_board_InitHardwareEarly = detectBoardRevision;
-    custom_board_InitHardware = customBoardInitHardware;
+    custom_board_preHalInit = holdPb4Low;
+    custom_board_ConfigOverrides = customBoardConfigOverrides;
+    custom_board_OnConfigurationChange = customBoardOnConfigurationChange;
 #endif
     custom_board_DefaultConfiguration = customBoardDefaultConfiguration;
 }
