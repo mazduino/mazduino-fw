@@ -46,13 +46,10 @@ DDEFS += -DEFI_HPFP=FALSE
 # it while software knock is off, because both use ADC3.
 DDEFS += -DTRIGGER_SCOPE
 
-# Move critical-error LED off PD14: that pin is the stepper driver enable
-# (MCU-ENBL -> DRV8825 EN via JP6 for manual enable). Default rusEFI critical
-# LED is PD14, which collided with stepperEnablePin. mini6ch has 3 onboard
-# LEDs (PB4, PB6, PB7); PB7 is the comms LED, so use the dedicated PB4 LED for
-# critical error. This frees PD14 for stepper enable. On v1.4 PB4 is the boost output, so the tune
-# can release it (boardCriticalErrorLedOff, see board_configuration.cpp).
-DDEFS += -DLED_CRITICAL_ERROR_BRAIN_PIN=Gpio::B4
+# The rusEFI default for the critical-error LED is PD14, which is the stepper driver enable here
+# (MCU-ENBL -> DRV8825 EN via JP6 for manual enable). mini6ch has its LED on PB4, but on v1.4 PB4 is
+# the boost output, so rusEFI gets no LED pin and the board claims PB4 itself (status_led.h).
+DDEFS += -DLED_CRITICAL_ERROR_BRAIN_PIN=Gpio::Unassigned
 
 # Transmission control: the TunerStudio pages are on (ts_show_tcu), and without this nothing behind
 # them is built. It stays idle until tcuEnabled is set in the tune.
