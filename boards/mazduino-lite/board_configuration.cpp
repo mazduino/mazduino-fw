@@ -6,6 +6,7 @@
 
 #include "pch.h"
 #include "board_overrides.h"
+#include "../../common/default_dwell.h"
 
 Gpio getCommsLedPin() { return config->communityCommsLedPin; }
 Gpio getRunningLedPin() { return Gpio::Unassigned; }
@@ -78,6 +79,8 @@ static void customBoardDefaultConfiguration() {
     engineConfiguration->isSdCardEnabled    = true;
     engineConfiguration->sdCardSpiDevice    = SPI_DEVICE_3;
     engineConfiguration->sdCardCsPin        = Gpio::D2;
+
+    setMazduinoDwellDefaults();
 }
 
 // No H-bridge on this board. Applied after every tune load and reset, so a tune made on an ETB board

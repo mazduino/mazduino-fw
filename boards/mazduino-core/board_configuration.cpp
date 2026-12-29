@@ -8,6 +8,7 @@
 
 #include "pch.h"
 #include "board_overrides.h"
+#include "../../common/default_dwell.h"
 
 static void setInjectorPins() {
 	// LS1-LS6, connector INJ1-INJ6
@@ -129,6 +130,8 @@ static void customBoardDefaultConfiguration() {
 	// onboard LPS25 baro sensor
 	engineConfiguration->lps25BaroSensorScl = Gpio::B10;
 	engineConfiguration->lps25BaroSensorSda = Gpio::B11;
+
+	setMazduinoDwellDefaults();
 }
 
 void setup_custom_board_overrides() {

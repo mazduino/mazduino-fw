@@ -6,6 +6,7 @@
 
 #include "pch.h"
 #include "board_overrides.h"
+#include "../../common/default_dwell.h"
 
 /**
  * Board revision ID on PC4 (ADC12_IN14), added in v1.3E: R144 10k from VREF+ to PC4 and R145
@@ -214,6 +215,8 @@ static void customBoardDefaultConfiguration() {
 
     // Electronic throttle - TLE9201
     setupEtb();
+
+    setMazduinoDwellDefaults();
 }
 
 void setup_custom_board_overrides() {

@@ -1,0 +1,397 @@
+# Pin names of the Arduino Mega layout: Mega pin first, then the STM32 pin.
+# Once one pin of a kind has a name, the unnamed ones show as INVALID, so every pin of the MCU is listed.
+# A0..A15 go through the input buffers: they cannot drive anything, hence "input only".
+pins:
+  # Analog channel lists
+  - id: EFI_ADC_0
+    class: analog_inputs
+    ts_name: A0 (PA0)
+
+  - id: EFI_ADC_1
+    class: analog_inputs
+    ts_name: A1 (PA1)
+
+  - id: EFI_ADC_2
+    class: analog_inputs
+    ts_name: A2 (PA2)
+
+  - id: EFI_ADC_3
+    class: analog_inputs
+    ts_name: A3 (PA3)
+
+  - id: EFI_ADC_4
+    class: analog_inputs
+    ts_name: A4 (PA4)
+
+  - id: EFI_ADC_5
+    class: analog_inputs
+    ts_name: A5 (PA5)
+
+  - id: EFI_ADC_6
+    class: analog_inputs
+    ts_name: A6 (PA6)
+
+  - id: EFI_ADC_7
+    class: analog_inputs
+    ts_name: A7 (PA7)
+
+  - id: EFI_ADC_8
+    class: analog_inputs
+    ts_name: A8 (PB0)
+
+  - id: EFI_ADC_9
+    class: analog_inputs
+    ts_name: A9 (PB1)
+
+  - id: EFI_ADC_10
+    class: analog_inputs
+    ts_name: A10 (PC0)
+
+  - id: EFI_ADC_11
+    class: analog_inputs
+    ts_name: A11 (PC1)
+
+  - id: EFI_ADC_12
+    class: analog_inputs
+    ts_name: A12 (PC2)
+
+  - id: EFI_ADC_13
+    class: analog_inputs
+    ts_name: A13 (PC3)
+
+  - id: EFI_ADC_14
+    class: analog_inputs
+    ts_name: A14 (PC4)
+
+  - id: EFI_ADC_15
+    class: analog_inputs
+    ts_name: A15 (PC5)
+
+  # Trigger, switch and output lists
+  - id: [A0, A0, A0]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: A0 input only (PA0)
+
+  - id: [A1, A1, A1]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: A1 input only (PA1)
+
+  - id: [A2, A2, A2]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: A2 input only (PA2)
+
+  - id: [A3, A3, A3]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: A3 input only (PA3)
+
+  - id: [A4, A4, A4]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: A4 input only (PA4)
+
+  - id: [A5, A5, A5]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: A5 input only (PA5)
+
+  - id: [A6, A6, A6]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: A6 input only (PA6)
+
+  - id: [A7, A7, A7]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: A7 input only (PA7)
+
+  - id: [A8, A8, A8]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D12 (PA8)
+
+  - id: [A9, A9, A9]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D1 (PA9)
+
+  - id: [A10, A10, A10]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D0 (PA10)
+
+  - id: [A11, A11, A11]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: USB D- (PA11)
+
+  - id: [A12, A12, A12]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: USB D+ (PA12)
+
+  - id: [A13, A13, A13]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: SWDIO (PA13)
+
+  - id: [A14, A14, A14]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: SWCLK (PA14)
+
+  - id: [A15, A15, A15]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D24 (PA15)
+
+  - id: [B0, B0, B0]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: A8 input only (PB0)
+
+  - id: [B1, B1, B1]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: A9 input only (PB1)
+
+  - id: [B2, B2, B2]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D27 (PB2)
+
+  - id: [B3, B3, B3]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D13 (PB3)
+
+  - id: [B4, B4, B4]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D20 (PB4)
+
+  - id: [B5, B5, B5]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D25 (PB5)
+
+  - id: [B6, B6, B6]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D3 (PB6)
+
+  - id: [B7, B7, B7]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D43 status LED (PB7)
+
+  - id: [B8, B8, B8]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D51 (PB8)
+
+  - id: [B9, B9, B9]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D53 (PB9)
+
+  - id: [B10, B10, B10]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D16 (PB10)
+
+  - id: [B11, B11, B11]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D17 (PB11)
+
+  - id: [B12, B12, B12]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D4 (PB12)
+
+  - id: [B13, B13, B13]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D5 (PB13)
+
+  - id: [B14, B14, B14]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D6 (PB14)
+
+  - id: [B15, B15, B15]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D7 (PB15)
+
+  - id: [C0, C0, C0]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: A10 input only (PC0)
+
+  - id: [C1, C1, C1]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: A11 input only (PC1)
+
+  - id: [C2, C2, C2]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: A12 input only (PC2)
+
+  - id: [C3, C3, C3]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: A13 input only (PC3)
+
+  - id: [C4, C4, C4]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: A14 input only (PC4)
+
+  - id: [C5, C5, C5]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: A15 input only (PC5)
+
+  - id: [C6, C6, C6]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D28 (PC6)
+
+  - id: [C7, C7, C7]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D26 (PC7)
+
+  - id: [C8, C8, C8]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D23 (PC8)
+
+  - id: [C9, C9, C9]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D22 (PC9)
+
+  - id: [C10, C10, C10]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: SD SCK (PC10)
+
+  - id: [C11, C11, C11]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: SD MISO (PC11)
+
+  - id: [C12, C12, C12]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: SD MOSI (PC12)
+
+  - id: [C13, C13, C13]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D52 (PC13)
+
+  - id: [C14, C14, C14]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: 32k crystal (PC14)
+
+  - id: [C15, C15, C15]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: 32k crystal (PC15)
+
+  - id: [D0, D0, D0]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: CAN RX (PD0)
+
+  - id: [D1, D1, D1]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: CAN TX (PD1)
+
+  - id: [D2, D2, D2]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: SD CS (PD2)
+
+  - id: [D3, D3, D3]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D19 (PD3)
+
+  - id: [D4, D4, D4]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D18 (PD4)
+
+  - id: [D5, D5, D5]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D14 (PD5)
+
+  - id: [D6, D6, D6]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D15 (PD6)
+
+  - id: [D7, D7, D7]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D2 (PD7)
+
+  - id: [D8, D8, D8]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D8 (PD8)
+
+  - id: [D9, D9, D9]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D9 (PD9)
+
+  - id: [D10, D10, D10]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D10 (PD10)
+
+  - id: [D11, D11, D11]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D11 (PD11)
+
+  - id: [D12, D12, D12]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D32 (PD12)
+
+  - id: [D13, D13, D13]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D33 (PD13)
+
+  - id: [D14, D14, D14]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D30 (PD14)
+
+  - id: [D15, D15, D15]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D31 (PD15)
+
+  - id: [E0, E0, E0]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D44 (PE0)
+
+  - id: [E1, E1, E1]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D29 (PE1)
+
+  - id: [E2, E2, E2]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D40 (PE2)
+
+  - id: [E3, E3, E3]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D38 (PE3)
+
+  - id: [E4, E4, E4]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D36 (PE4)
+
+  - id: [E5, E5, E5]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D34 (PE5)
+
+  - id: [E6, E6, E6]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D48 (PE6)
+
+  - id: [E7, E7, E7]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D50 (PE7)
+
+  - id: [E8, E8, E8]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D49 (PE8)
+
+  - id: [E9, E9, E9]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D47 (PE9)
+
+  - id: [E10, E10, E10]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D42 (PE10)
+
+  - id: [E11, E11, E11]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D45 (PE11)
+
+  - id: [E12, E12, E12]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D41 (PE12)
+
+  - id: [E13, E13, E13]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D39 (PE13)
+
+  - id: [E14, E14, E14]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D37 (PE14)
+
+  - id: [E15, E15, E15]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: D35 (PE15)
+
+  - id: [H0, H0, H0]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: 8 MHz crystal (PH0)
+
+  - id: [H1, H1, H1]
+    class: [switch_inputs, event_inputs, outputs]
+    ts_name: 8 MHz crystal (PH1)

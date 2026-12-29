@@ -6,6 +6,7 @@
 
 #include "pch.h"
 #include "board_overrides.h"
+#include "../../common/default_dwell.h"
 
 /**
  * Compact v3.0 trigger inputs. Each of CKP and CMP has one Trigger+/Trigger- pair on the connector:
@@ -118,6 +119,8 @@ static void customBoardDefaultConfiguration() {
     engineConfiguration->isSdCardEnabled    = true;
     engineConfiguration->sdCardSpiDevice    = SPI_DEVICE_3;
     engineConfiguration->sdCardCsPin        = Gpio::D2;
+
+    setMazduinoDwellDefaults();
 }
 
 // Applied after every tune load and reset, so a tune made on another board still gets these settings.
